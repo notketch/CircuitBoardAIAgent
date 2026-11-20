@@ -44,15 +44,24 @@ python scripts/eval_bom.py --version 1 --reps 1 --cases C1 --tag smoke
 # v1 基线批次（6 样例 × 10 次 = 60 次调用）
 python scripts/eval_bom.py --version 1 --reps 10 --temperature 0.2 --tag baseline
 
-# v2 批次
-python scripts/eval_bom.py --version 2 --reps 10 --temperature 0.2 --tag baseline
-
-# v3 批次
-python scripts/eval_bom.py --version 3 --reps 10 --temperature 0.2 --tag baseline
+# v2 / v3 / v4 批次同理（换 --version）
+# 边际收益实验的中间版本：v31=+checklist，v32=+设计约束，v33=+选型白名单（各跑 C1+C6）
+python scripts/eval_bom.py --version 31 --reps 6 --cases C1,C6 --tag marginal1
 
 # 稳定性对照（高温 + 两个样例，验证低有效率不是低温刷出来的）
-python scripts/eval_bom.py --version 3 --reps 30 --temperature 0.7 --cases C1,C2 --tag stability
+python scripts/eval_bom.py --version 4 --reps 30 --temperature 0.7 --cases C1 --tag stability
 ```
+
+## 4b. 网关故障补跑
+
+网关（xplt.sdu.edu.cn:4000）实验期间出现多次整体故障（404 / connection failed）。失败单元格不计入有效率分母，但需补跑以保证 n=60：
+
+```bash
+python scripts/topup_runs.py --version 2 --list    # 只看缺哪些单元格
+python scripts/topup_runs.py --version 2           # 补跑 v2 失败单元格（可加 --cases 分批）
+```
+
+补跑会把失败行归档到 `experiments/api_incident_v{N}.csv`，从正式 CSV 移除后重跑对应 (version, case, rep)。
 
 ## 5. 输出物
 
@@ -71,13 +80,16 @@ python scripts/eval_bom.py --version 3 --reps 30 --temperature 0.7 --cases C1,C2
 ## 7. 常见问题
 
 **Q: 提示词正文提取不到？**
-脚本优先取 ` ```text ` 代码块（要求正文以「你是一名」开头）。若你的 v2/v3 写法不同，改 `load_prompt()` 里的判定条件即可。
+脚本优先取 ` ```text ` 代码块（要求正文以「你是一名」开头）。**注意：提示词正文里不能出现字面三个反引号**——会把围栏提前截断（v2 曾踩坑，只提取到 156 字符），要提"代码块标记"就写文字描述。
 
 **Q: 额度不够 180 次？**
-降 reps（6 样例 × 5 次 = 30 次/版）。**优先保 v3 和 stability 批次**，v1 可以只跑 C1+C4 各 10 次拿基线趋势。
+先跑冒烟（`--reps 1 --cases C1`）估算耗时与 token。本批 60 次约 60-80 分钟（2 并发）。
 
-**Q: 有效率一直上不去？**
-检查 raw 文件：如果大部分是 F2（混解释文字），v2 加"只输出 JSON"硬约束通常立刻见效；如果是 F5/F6（内容问题），说明 v1 的电路知识约束缺失，需要走 v3 的 checklist 路线。
+**Q: 网关报 404 / "All connection attempts failed"？**
+网关侧故障，不是提示词问题。等几分钟用 `python scripts/probe_api.py` 探活，恢复后用 `scripts/topup_runs.py` 补跑失败单元格。**不要超过 2 并发**——3 并发会把网关打满（实测 21/21 全失败）。
 
 **Q: `error_type` 全是 F1？**
-可能是 `max_tokens` 截断。CSV 的 `truncated` 列会标出来，调大 max_tokens 或在提示词里限制 description 长度。
+可能是 `max_tokens` 截断。CSV 的 `truncated` 列会标出来。
+
+**Q: 在线判定和离线分析结果不一致？**
+以 `scripts/analyze_runs.py` 的离线细分为准（它能区分 F3 字段问题与 F4 枚举越界，在线分类器只记首个 schema 错误）。M1 实验曾逐条对账 60 行，0 不一致。
