@@ -1,0 +1,831 @@
+{
+  "_meta": {
+    "description": "KiCad 8 符号库引脚反查表（引脚名 → 引脚号 + 库内坐标）",
+    "kicad_symbol_dir": "D:/KiCad8/share/kicad/symbols",
+    "kicad_version": "8.0.9",
+    "generator": "scripts/build_pin_map.py",
+    "notes": [
+      "pins 为列表：同一符号可能存在同名多引脚（同名多引脚返回列表，不做去重）",
+      "库内坐标为符号库定义中的原始坐标（单位 mm，Y 轴向上）",
+      "放置到原理图后的实际坐标需经 Y 翻转 + 栅格对齐换算，见 scripts/coord_transform.py"
+    ]
+  },
+  "symbols": {
+    "Device:R": {
+      "description": "电阻",
+      "pin_count": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "~",
+          "x": 0.0,
+          "y": 3.81,
+          "rotation": 270.0,
+          "length": 1.27,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "~",
+          "x": 0.0,
+          "y": -3.81,
+          "rotation": 90.0,
+          "length": 1.27,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "~": [
+          "1",
+          "2"
+        ]
+      },
+      "multi_pin_names": {
+        "~": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "Device:C": {
+      "description": "电容",
+      "pin_count": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "~",
+          "x": 0.0,
+          "y": 3.81,
+          "rotation": 270.0,
+          "length": 2.794,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "~",
+          "x": 0.0,
+          "y": -3.81,
+          "rotation": 90.0,
+          "length": 2.794,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "~": [
+          "1",
+          "2"
+        ]
+      },
+      "multi_pin_names": {
+        "~": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "Device:Crystal": {
+      "description": "晶振",
+      "pin_count": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": -3.81,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 1.27,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 3.81,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 1.27,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "1": [
+          "1"
+        ],
+        "2": [
+          "2"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "Device:LED": {
+      "description": "LED",
+      "pin_count": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "K",
+          "x": -3.81,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "A",
+          "x": 3.81,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "A": [
+          "2"
+        ],
+        "K": [
+          "1"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "Device:D": {
+      "description": "二极管",
+      "pin_count": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "K",
+          "x": -3.81,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "A",
+          "x": 3.81,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "A": [
+          "2"
+        ],
+        "K": [
+          "1"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "Device:R_Small": {
+      "description": "小电阻",
+      "pin_count": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "~",
+          "x": 0.0,
+          "y": 2.54,
+          "rotation": 270.0,
+          "length": 0.762,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "~",
+          "x": 0.0,
+          "y": -2.54,
+          "rotation": 90.0,
+          "length": 0.762,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "~": [
+          "1",
+          "2"
+        ]
+      },
+      "multi_pin_names": {
+        "~": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "MCU_Microchip_ATmega:ATmega328P-P": {
+      "description": "Arduino Uno 主控（DIP-28）",
+      "pin_count": 28,
+      "pins": [
+        {
+          "number": "1",
+          "name": "~{RESET}/PC6",
+          "x": 15.24,
+          "y": -7.62,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "10",
+          "name": "XTAL2/PB7",
+          "x": 15.24,
+          "y": 12.7,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "11",
+          "name": "PD5",
+          "x": 15.24,
+          "y": -25.4,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "12",
+          "name": "PD6",
+          "x": 15.24,
+          "y": -27.94,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "13",
+          "name": "PD7",
+          "x": 15.24,
+          "y": -30.48,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "14",
+          "name": "PB0",
+          "x": 15.24,
+          "y": 30.48,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "15",
+          "name": "PB1",
+          "x": 15.24,
+          "y": 27.94,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "16",
+          "name": "PB2",
+          "x": 15.24,
+          "y": 25.4,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "17",
+          "name": "PB3",
+          "x": 15.24,
+          "y": 22.86,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "18",
+          "name": "PB4",
+          "x": 15.24,
+          "y": 20.32,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "19",
+          "name": "PB5",
+          "x": 15.24,
+          "y": 17.78,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "2",
+          "name": "PD0",
+          "x": 15.24,
+          "y": -12.7,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "20",
+          "name": "AVCC",
+          "x": 2.54,
+          "y": 38.1,
+          "rotation": 270.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "21",
+          "name": "AREF",
+          "x": -15.24,
+          "y": 30.48,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "22",
+          "name": "GND",
+          "x": 0.0,
+          "y": -38.1,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "23",
+          "name": "PC0",
+          "x": 15.24,
+          "y": 7.62,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "24",
+          "name": "PC1",
+          "x": 15.24,
+          "y": 5.08,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "25",
+          "name": "PC2",
+          "x": 15.24,
+          "y": 2.54,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "26",
+          "name": "PC3",
+          "x": 15.24,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "27",
+          "name": "PC4",
+          "x": 15.24,
+          "y": -2.54,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "28",
+          "name": "PC5",
+          "x": 15.24,
+          "y": -5.08,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "3",
+          "name": "PD1",
+          "x": 15.24,
+          "y": -15.24,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "4",
+          "name": "PD2",
+          "x": 15.24,
+          "y": -17.78,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "5",
+          "name": "PD3",
+          "x": 15.24,
+          "y": -20.32,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "6",
+          "name": "PD4",
+          "x": 15.24,
+          "y": -22.86,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "7",
+          "name": "VCC",
+          "x": 0.0,
+          "y": 38.1,
+          "rotation": 270.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "8",
+          "name": "GND",
+          "x": 0.0,
+          "y": -38.1,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "9",
+          "name": "XTAL1/PB6",
+          "x": 15.24,
+          "y": 15.24,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        }
+      ],
+      "name_to_numbers": {
+        "AREF": [
+          "21"
+        ],
+        "AVCC": [
+          "20"
+        ],
+        "GND": [
+          "22",
+          "8"
+        ],
+        "PB0": [
+          "14"
+        ],
+        "PB1": [
+          "15"
+        ],
+        "PB2": [
+          "16"
+        ],
+        "PB3": [
+          "17"
+        ],
+        "PB4": [
+          "18"
+        ],
+        "PB5": [
+          "19"
+        ],
+        "PC0": [
+          "23"
+        ],
+        "PC1": [
+          "24"
+        ],
+        "PC2": [
+          "25"
+        ],
+        "PC3": [
+          "26"
+        ],
+        "PC4": [
+          "27"
+        ],
+        "PC5": [
+          "28"
+        ],
+        "PD0": [
+          "2"
+        ],
+        "PD1": [
+          "3"
+        ],
+        "PD2": [
+          "4"
+        ],
+        "PD3": [
+          "5"
+        ],
+        "PD4": [
+          "6"
+        ],
+        "PD5": [
+          "11"
+        ],
+        "PD6": [
+          "12"
+        ],
+        "PD7": [
+          "13"
+        ],
+        "VCC": [
+          "7"
+        ],
+        "XTAL1/PB6": [
+          "9"
+        ],
+        "XTAL2/PB7": [
+          "10"
+        ],
+        "~{RESET}/PC6": [
+          "1"
+        ]
+      },
+      "multi_pin_names": {
+        "GND": [
+          "22",
+          "8"
+        ]
+      }
+    },
+    "Regulator_Linear:AMS1117-3.3": {
+      "description": "3.3V 线性稳压",
+      "pin_count": 3,
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "x": 0.0,
+          "y": -7.62,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "2",
+          "name": "VO",
+          "x": 7.62,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_OUT"
+        },
+        {
+          "number": "3",
+          "name": "VI",
+          "x": -7.62,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        }
+      ],
+      "name_to_numbers": {
+        "GND": [
+          "1"
+        ],
+        "VI": [
+          "3"
+        ],
+        "VO": [
+          "2"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "Switch:SW_Push": {
+      "description": "按钮",
+      "pin_count": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": -5.08,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 5.08,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "1": [
+          "1"
+        ],
+        "2": [
+          "2"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "Connector_Generic:Conn_01x02": {
+      "description": "2Pin 连接器",
+      "pin_count": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "x": -5.08,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "Pin_2",
+          "x": -5.08,
+          "y": -2.54,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "Pin_1": [
+          "1"
+        ],
+        "Pin_2": [
+          "2"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "Connector_Generic:Conn_01x08": {
+      "description": "排针",
+      "pin_count": 8,
+      "pins": [
+        {
+          "number": "1",
+          "name": "Pin_1",
+          "x": -5.08,
+          "y": 7.62,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "Pin_2",
+          "x": -5.08,
+          "y": 5.08,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "3",
+          "name": "Pin_3",
+          "x": -5.08,
+          "y": 2.54,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "4",
+          "name": "Pin_4",
+          "x": -5.08,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "5",
+          "name": "Pin_5",
+          "x": -5.08,
+          "y": -2.54,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "6",
+          "name": "Pin_6",
+          "x": -5.08,
+          "y": -5.08,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "7",
+          "name": "Pin_7",
+          "x": -5.08,
+          "y": -7.62,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "8",
+          "name": "Pin_8",
+          "x": -5.08,
+          "y": -10.16,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "Pin_1": [
+          "1"
+        ],
+        "Pin_2": [
+          "2"
+        ],
+        "Pin_3": [
+          "3"
+        ],
+        "Pin_4": [
+          "4"
+        ],
+        "Pin_5": [
+          "5"
+        ],
+        "Pin_6": [
+          "6"
+        ],
+        "Pin_7": [
+          "7"
+        ],
+        "Pin_8": [
+          "8"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "Transistor_FET:2N7000": {
+      "description": "MOSFET",
+      "pin_count": 3,
+      "pins": [
+        {
+          "number": "1",
+          "name": "S",
+          "x": 2.54,
+          "y": -5.08,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "2",
+          "name": "G",
+          "x": -5.08,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "3",
+          "name": "D",
+          "x": 2.54,
+          "y": 5.08,
+          "rotation": 270.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "D": [
+          "3"
+        ],
+        "G": [
+          "2"
+        ],
+        "S": [
+          "1"
+        ]
+      },
+      "multi_pin_names": {}
+    }
+  }
+}

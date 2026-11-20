@@ -1,0 +1,105 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-20T19:31:34+0800",
+    "kicad_version": "8.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/60d71386-88a1-40ae-b050-dce7959407ad",
+            "violations": [
+                {
+                    "description": "引脚未连接",
+                    "items": [
+                        {
+                            "description": "Symbol R1 引脚 1 [无源, 图线]",
+                            "pos": {
+                                "x": 1.0033,
+                                "y": 0.9652
+                            },
+                            "uuid": "46b617a9-06c5-4144-a746-ef0f6c9c1e96"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "引脚未连接",
+                    "items": [
+                        {
+                            "description": "Symbol R1 引脚 2 [无源, 图线]",
+                            "pos": {
+                                "x": 1.0033,
+                                "y": 1.0414
+                            },
+                            "uuid": "28b0be7b-b0c1-49a2-8f6b-44dd1f4ea199"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "引脚未连接",
+                    "items": [
+                        {
+                            "description": "Symbol C1 引脚 1 [无源, 图线]",
+                            "pos": {
+                                "x": 1.0033,
+                                "y": 1.1557
+                            },
+                            "uuid": "e4a183b2-9b63-477d-9a59-a4eaba901f2c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "引脚未连接",
+                    "items": [
+                        {
+                            "description": "Symbol C1 引脚 2 [无源, 图线]",
+                            "pos": {
+                                "x": 1.0033,
+                                "y": 1.2319
+                            },
+                            "uuid": "8043fbcb-e449-4574-b871-4e771af1bebe"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "当前配置不包含库 'Device'",
+                    "items": [
+                        {
+                            "description": "符号 R1 [R]",
+                            "pos": {
+                                "x": 1.0033,
+                                "y": 1.0033
+                            },
+                            "uuid": "a16dd32a-4f5a-41f2-8bb0-05b5cc05d56b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含库 'Device'",
+                    "items": [
+                        {
+                            "description": "符号 C1 [C]",
+                            "pos": {
+                                "x": 1.0033,
+                                "y": 1.1938
+                            },
+                            "uuid": "e430edee-03a0-49c7-b64e-859b4640c3bb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        }
+    ],
+    "source": "pipeline_k8.kicad_sch"
+}

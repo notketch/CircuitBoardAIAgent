@@ -1,0 +1,97 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-20T19:19:12",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/a9c3dd1c-747d-4437-9484-821ec143864a",
+            "violations": [
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "标签 'VCC'",
+                            "pos": {
+                                "x": 100.0,
+                                "y": 90.0
+                            },
+                            "uuid": "ed9e3bd2-13c8-4221-bba8-987398ce8c0c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Label not connected",
+                    "items": [
+                        {
+                            "description": "标签 'GND'",
+                            "pos": {
+                                "x": 100.0,
+                                "y": 140.0
+                            },
+                            "uuid": "0532f4c6-601e-49cd-9c59-c4b25b249604"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "label_dangling"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol R1 引脚 2 [Passive, Line]",
+                            "pos": {
+                                "x": 100.33,
+                                "y": 104.14
+                            },
+                            "uuid": "8ca51831-36bb-4cd6-94a7-107679b17664"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol C1 引脚 2 [Passive, Line]",
+                            "pos": {
+                                "x": 100.33,
+                                "y": 133.35
+                            },
+                            "uuid": "96d330ec-d902-40c1-9a7f-7fe9ea6983e9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                }
+            ]
+        }
+    ],
+    "source": "specimen_K8.kicad_sch"
+}

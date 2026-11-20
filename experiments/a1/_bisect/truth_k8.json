@@ -1,0 +1,75 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-20T19:24:51+0800",
+    "kicad_version": "8.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/5bb98eb3-8b03-49a1-b446-29b77e970e0d",
+            "violations": [
+                {
+                    "description": "引脚未连接",
+                    "items": [
+                        {
+                            "description": "Symbol R1 引脚 2 [无源, 图线]",
+                            "pos": {
+                                "x": 1.0033,
+                                "y": 1.0414
+                            },
+                            "uuid": "80c3eea7-80db-4d80-897a-7bb5d34d4cc4"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "引脚未连接",
+                    "items": [
+                        {
+                            "description": "Symbol C1 引脚 2 [无源, 图线]",
+                            "pos": {
+                                "x": 1.1938,
+                                "y": 1.2319
+                            },
+                            "uuid": "295861e9-3a0a-49ac-9537-fec1f1c05fc1"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "当前配置不包含库 'Device'",
+                    "items": [
+                        {
+                            "description": "符号 R1 [R]",
+                            "pos": {
+                                "x": 1.0033,
+                                "y": 1.0033
+                            },
+                            "uuid": "d7cbebe0-634e-4300-8039-3feef877a71d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含库 'Device'",
+                    "items": [
+                        {
+                            "description": "符号 C1 [C]",
+                            "pos": {
+                                "x": 1.1938,
+                                "y": 1.1938
+                            },
+                            "uuid": "c1687fea-4b92-455e-b64f-499a36f6fa97"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        }
+    ],
+    "source": "truth_k8.kicad_sch"
+}
