@@ -44,26 +44,33 @@
 
 | 层级 | 名称 | 判定 | v1 | v2 | v3 |
 |---|---|---|---|---|---|
-| L1 | 严格 JSON 率 | 原始输出直接 `json.loads` | | | |
-| L2 | 宽松解析率 | 剥围栏 + 截最外层 `{...}` 后可解析 | | | |
-| L3 | **Schema 合格率（主指标）** | L2 且通过 `bom_schema.json` | | | |
-| L4 | **内容合格率（验收指标）** | L3 且覆盖必需元件类别 | | | |
+| L1 | 严格 JSON 率 | 原始输出直接 `json.loads` | **100%** | | |
+| L2 | 宽松解析率 | 剥围栏 + 截最外层 `{...}` 后可解析 | **100%** | | |
+| L3 | **Schema 合格率（主指标）** | L2 且通过 `bom_schema.json` | **1.7%** (1/60) | | |
+| L4 | **内容合格率（验收指标）** | L3 且覆盖必需元件类别 | **1.7%** (1/60) | | |
 
 **排除项**（不计入有效率分母，单独统计）：
-- API 失败：__ 次（__%）
-- 截断：__ 次（__%）
+- API 失败：0 次（0.0%）
+- 截断：0 次（0.0%）
+
+> 对账记录：在线判定与离线规则脚本（`scripts/analyze_runs.py`）逐条复核 60 行，**0 条不一致**。
+> 唯一一次全通过：C1#4。
 
 **实验元信息**：
 
 | 项 | 值 |
 |---|---|
-| 模型 | ⏸ 待定（课程 API，v1/v2/v3 全程固定同一模型） |
-| API base_url | ⏸ 待定 |
+| 模型 | ByteDance-volcengine/Doubao-Seed-2.0-pro（经山大小额 API 网关 xplt.sdu.edu.cn:4000） |
+| API base_url | https://xplt.sdu.edu.cn:4000/v1 |
 | 温度（主批次） | 0.2 |
 | 温度（稳定性批次） | 0.7 |
 | max_tokens | 4000 |
 | 每版调用次数 | 60（6 样例 × 10 次） |
-| 测试日期 | ⏸ 待定 |
+| 测试日期 | 2026-11-20 |
+| v1 token 均值 | prompt 725 / completion 5202 |
+| v1 延迟均值 | 120s/次（2 并发下） |
+
+> 模型选型记录：探测了 4 个候选（`experiments/probe_result.log`）——Qwen3-235B 输出不可解析（3/3 FAIL）、Qwen3.5-Plus 平均 180s 过慢、GLM-5 上游宕机（0/3）、Doubao-Seed-2.0-pro 3/3 稳定且输出裸 JSON，故锁定 Doubao。v1/v2/v3 全程固定同一模型。
 
 ---
 
@@ -71,14 +78,14 @@
 
 | ID | 需求 | 必需类别 | v1 L4 | v2 L4 | v3 L4 |
 |---|---|---|---|---|---|
-| C1 | Arduino 最小系统板 | MCU/CRYSTAL/CAP/REGULATOR/USB + RES | | | |
-| C2 | Arduino Nano 兼容开发板 | 同上 | | | |
-| C3 | ESP32-WROOM-32 最小系统板 | MCU/CAP/REGULATOR/USB | | | |
-| C4 | Arduino Uno，CH340G 代替 FT232RL | 同 C1 + IC | | | |
-| C5 | 3.3V / 8MHz Arduino Pro Mini | 同 C1 | | | |
-| C6 | Arduino 最小系统板 + 电源指示 LED | 同 C1 + LED | | | |
+| C1 | Arduino 最小系统板 | MCU/CRYSTAL/CAP/REGULATOR/USB + RES | 1/10 (10%) | | |
+| C2 | Arduino Nano 兼容开发板 | 同上 | 0/10 | | |
+| C3 | ESP32-WROOM-32 最小系统板 | MCU/CAP/REGULATOR/USB | 0/10 | | |
+| C4 | Arduino Uno，CH340G 代替 FT232RL | 同 C1 + IC | 0/10 | | |
+| C5 | 3.3V / 8MHz Arduino Pro Mini | 同 C1 | 0/10 | | |
+| C6 | Arduino 最小系统板 + 电源指示 LED | 同 C1 + LED | 0/10 | | |
 
-**观察**：哪类需求最难？带约束的（C4/C5）是否掉分明显？→ 这一条直接进报告。
+**观察**：C1 作为最经典的需求有 1 次侥幸通过，其余样例 0 通过。v1 的失败是**全局性**的（与样例无关），说明问题在提示词本身而不在特定需求——这正是 v2 要修的。
 
 ---
 
@@ -102,15 +109,39 @@
 
 | 版本 | F1 | F2 | F3 | F4 | F5 | F6 | F7 | 其他 |
 |---|---|---|---|---|---|---|---|---|
-| v1 | | | | | | | | |
+| v1 | 0 | 0 | **19** | **40** | 0 | 0 | 0 | OK 1 |
+
+> 分类口径：F3/F4 由离线规则脚本 `analyze_runs.py` 按 schema 错误类型细分（在线分类器只记首个错误、无法区分 F3/F4）；F5–F7 为内容类问题，被 L3 挡在门外后无法观测（59 次失败全部是结构类），需在 v2 修复结构后复测。
+> 明细：`experiments/failure_analysis.csv`（60 行逐条）。
 
 **典型失败样例原文**（从 `experiments/runs/` 粘贴，**必须贴原始输出**）：
 
+F4 枚举越界（`v1_C1_10_baseline.raw.txt`，模型自创类型名）：
+```json
+{
+    "id": "SW1",
+    "type": "BUTTON",                    ← 枚举里只有 SWITCH
+    "value": "6x6mm轻触按键",
+    "footprint": "Tactile_Switch_6x6mm_ThroughHole",
+    ...
+}
 ```
-<粘贴 raw 文件内容>
+同类越界值 TOP：`USB_TO_UART`(10)、`BUTTON`(7)、`DC_CONNECTOR`(5)、`CAP_ELECTROLYTIC`(4)、`CONN_HEADER`(4)、`PIN_HEADER`(3)、`SWITCH_TACT`(2)、`PUSH_BUTTON`(2)。
+
+F3 位号非法（`v1_C1_1_baseline.raw.txt`，把多个元件合并成一个"分组位号"）：
+```json
+{
+    "id": "C1/C2",                       ← 位号正则只允许 C + 数字
+    "type": "CAP",
+    "value": "22pF",
+    "footprint": "0805_2012Metric",
+    ...
+}
 ```
+同类问题：`C3/C4`、`R2/R3/R4`、`C5/C6/C8`；另有 `X1/X2`（KiCad 惯例晶振用 `Y` 前缀）。
 
 **失败原因解读**（用自己的话，不要抄错误码）：
+v1 只给了字段的**自然语言描述**和一个不完整的例子，模型就按"硬件工程师的直觉"自由发挥：类型名用描述性词汇（BUTTON、USB_TO_UART）而不是受控枚举；位号按原理图分组习惯写（C1/C2）。这两类都是**结构类**失败——模型完全不懂"输出要被程序消费"这件事。有趣的是 L1 高达 100%：Doubao 在 v1 的"输出 JSON"指令下就能给出裸 JSON，说明**格式层面的"输出 JSON"已足够，缺的是"输出合规 JSON"的契约**。因此 v2 的改进空间全部在 schema 合规层（F3/F4），这为"结构类约束的贡献"提供了干净的归因实验。
 
 ---
 

@@ -1,0 +1,61 @@
+﻿version,case_id,rep,tag,error_type,detail,file
+1,C1,10,baseline,F4,"components/5/type: 'BUTTON' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL', 'DI",v1_C1_10_baseline.raw.txt
+1,C1,1,baseline,F3,components/2/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C1_1_baseline.raw.txt
+1,C1,2,baseline,F4,"components/5/type: 'SWITCH_TACT' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C1_2_baseline.raw.txt
+1,C1,3,baseline,F4,"components/5/type: 'BUTTON' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL', 'DI",v1_C1_3_baseline.raw.txt
+1,C1,4,baseline,OK,,v1_C1_4_baseline.raw.txt
+1,C1,5,baseline,F4,"components/5/type: 'PUSH_BUTTON' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C1_5_baseline.raw.txt
+1,C1,6,baseline,F3,components/2/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C1_6_baseline.raw.txt
+1,C1,7,baseline,F4,"components/5/type: 'SWITCH_TACT' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C1_7_baseline.raw.txt
+1,C1,8,baseline,F4,"components/10/type: 'CAP_ELECTROLYTIC' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRY",v1_C1_8_baseline.raw.txt
+1,C1,9,baseline,F4,"components/5/type: 'BUTTON' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL', 'DI",v1_C1_9_baseline.raw.txt
+1,C2,10,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_10_baseline.raw.txt
+1,C2,1,baseline,F4,"components/2/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_1_baseline.raw.txt
+1,C2,2,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_2_baseline.raw.txt
+1,C2,3,baseline,F3,components/2/id: 'C7/C8' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C2_3_baseline.raw.txt
+1,C2,4,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_4_baseline.raw.txt
+1,C2,5,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_5_baseline.raw.txt
+1,C2,6,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_6_baseline.raw.txt
+1,C2,7,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_7_baseline.raw.txt
+1,C2,8,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_8_baseline.raw.txt
+1,C2,9,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C2_9_baseline.raw.txt
+1,C3,10,baseline,F4,"components/2/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C3_10_baseline.raw.txt
+1,C3,1,baseline,F4,"components/0/type: 'MCU_MODULE' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL',",v1_C3_1_baseline.raw.txt
+1,C3,2,baseline,F4,"components/11/type: 'BJT_NPN' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL', 'D",v1_C3_2_baseline.raw.txt
+1,C3,3,baseline,F4,"components/3/type: 'USB_UART_BRIDGE' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYS",v1_C3_3_baseline.raw.txt
+1,C3,4,baseline,F4,"components/0/type: 'MCU_MODULE' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL',",v1_C3_4_baseline.raw.txt
+1,C3,5,baseline,F4,"components/0/type: 'MCU_MODULE' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL',",v1_C3_5_baseline.raw.txt
+1,C3,6,baseline,F4,"components/3/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C3_6_baseline.raw.txt
+1,C3,7,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C3_7_baseline.raw.txt
+1,C3,8,baseline,F4,"components/7/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C3_8_baseline.raw.txt
+1,C3,9,baseline,F4,"components/3/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C3_9_baseline.raw.txt
+1,C4,10,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_10_baseline.raw.txt
+1,C4,1,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_1_baseline.raw.txt
+1,C4,2,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_2_baseline.raw.txt
+1,C4,3,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_3_baseline.raw.txt
+1,C4,4,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_4_baseline.raw.txt
+1,C4,5,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_5_baseline.raw.txt
+1,C4,6,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_6_baseline.raw.txt
+1,C4,7,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_7_baseline.raw.txt
+1,C4,8,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_8_baseline.raw.txt
+1,C4,9,baseline,F4,"components/1/type: 'USB_TO_UART' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C4_9_baseline.raw.txt
+1,C5,10,baseline,F3,"components/2/id: 'C1,C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$'",v1_C5_10_baseline.raw.txt
+1,C5,1,baseline,F3,components/3/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C5_1_baseline.raw.txt
+1,C5,2,baseline,F3,"components/2/id: 'C1,C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$'",v1_C5_2_baseline.raw.txt
+1,C5,3,baseline,F3,components/2/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C5_3_baseline.raw.txt
+1,C5,4,baseline,F3,"components/2/id: 'C1,C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$'",v1_C5_4_baseline.raw.txt
+1,C5,5,baseline,F3,components/3/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C5_5_baseline.raw.txt
+1,C5,6,baseline,F3,"components/2/id: 'C1,C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$'",v1_C5_6_baseline.raw.txt
+1,C5,7,baseline,F3,components/3/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C5_7_baseline.raw.txt
+1,C5,8,baseline,F3,"components/2/id: 'C1,C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$'",v1_C5_8_baseline.raw.txt
+1,C5,9,baseline,F3,"components/2/id: 'C1,C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$'",v1_C5_9_baseline.raw.txt
+1,C6,10,baseline,F4,"components/6/type: 'DC_JACK' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL', 'D",v1_C6_10_baseline.raw.txt
+1,C6,1,baseline,F3,components/2/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C6_1_baseline.raw.txt
+1,C6,2,baseline,F4,"components/4/type: 'BUTTON' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL', 'DI",v1_C6_2_baseline.raw.txt
+1,C6,3,baseline,F3,components/2/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C6_3_baseline.raw.txt
+1,C6,4,baseline,F3,components/2/id: 'C1、C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C6_4_baseline.raw.txt
+1,C6,5,baseline,F3,components/6/id: 'S1' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C6_5_baseline.raw.txt
+1,C6,6,baseline,F3,components/6/id: 'S1' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C6_6_baseline.raw.txt
+1,C6,7,baseline,F3,components/2/id: 'C1/C2' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',v1_C6_7_baseline.raw.txt
+1,C6,8,baseline,F4,"components/11/type: 'SWITCH_TACT' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL'",v1_C6_8_baseline.raw.txt
+1,C6,9,baseline,F4,"components/6/type: 'BUTTON' is not one of ['MCU', 'IC', 'REGULATOR', 'CAP', 'RES', 'INDUCTOR', 'CRYSTAL', 'DI",v1_C6_9_baseline.raw.txt
