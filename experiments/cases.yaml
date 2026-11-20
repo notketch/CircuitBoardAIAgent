@@ -28,9 +28,9 @@
 
 - id: C5
   requirement: "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板"
-  required_types: [MCU, CRYSTAL, CAP, REGULATOR, USB_CONNECTOR]
+  required_types: [MCU, CRYSTAL, CAP, REGULATOR]
   required_any: [RES]
-  notes: "多参数约束（电压/频率），考察是否会漏改晶振频率与稳压型号"
+  notes: "多参数约束（电压/频率），考察是否会漏改晶振频率与稳压型号。注意：Pro Mini 无板载 USB 接口（外部 FTDI 下载），故不要求 USB_CONNECTOR——2026-11-20 修正，原要求 USB_CONNECTOR 是样例集定义错误（v2 批次 10/10 因此误判 F5）"
 
 - id: C6
   requirement: "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED"
