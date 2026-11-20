@@ -1,0 +1,234 @@
+{
+  "project": "arduino_minimal",
+  "requirement": "帮我设计一块 Arduino 最小系统板",
+  "assumptions": [
+    "通过 USB 5V 供电，未做外部电源自动切换（省略 LM358 比较器与 PMOS 选电电路）",
+    "使用外部 16MHz 无源晶振作为 MCU 时钟",
+    "USB 转串口使用 FT232RL，需外接 16MHz 晶振",
+    "复位按键直接接 RESET 网络，省略 DTR 自动复位电容之外的复杂复位逻辑"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P",
+      "manufacturer": "Microchip",
+      "mpn": "ATmega328P-PU",
+      "footprint": "DIP-28_W7.62mm",
+      "quantity": 1,
+      "description": "8 位 AVR 主控，16MHz",
+      "pins": [
+        { "number": null, "name": "VCC", "role": "power" },
+        { "number": null, "name": "AVCC", "role": "power" },
+        { "number": null, "name": "GND", "role": "ground" },
+        { "number": null, "name": "RESET", "role": "reset" },
+        { "number": null, "name": "XTAL1", "role": "clock_in" },
+        { "number": null, "name": "XTAL2", "role": "clock_out" }
+      ],
+      "notes": "选 DIP 封装便于课程演示与插拔"
+    },
+    {
+      "id": "U2",
+      "type": "IC",
+      "value": "FT232RL",
+      "manufacturer": "FTDI",
+      "mpn": "FT232RL",
+      "footprint": "SSOP-28_5.3x9.2mm",
+      "quantity": 1,
+      "description": "USB 转串口桥接芯片",
+      "pins": [
+        { "number": null, "name": "VCC", "role": "power" },
+        { "number": null, "name": "VCCIO", "role": "power" },
+        { "number": null, "name": "GND", "role": "ground" },
+        { "number": null, "name": "USBDP", "role": "usb_dp" },
+        { "number": null, "name": "USBDM", "role": "usb_dm" },
+        { "number": null, "name": "TXD", "role": "io" },
+        { "number": null, "name": "RXD", "role": "io" }
+      ],
+      "notes": "Arduino Uno R3 原装 USB 串口方案"
+    },
+    {
+      "id": "U3",
+      "type": "REGULATOR",
+      "value": "AMS1117-3.3",
+      "manufacturer": "Advanced Monolithic Systems",
+      "mpn": "AMS1117-3.3",
+      "footprint": "SOT-223",
+      "quantity": 1,
+      "description": "3.3V 线性稳压器",
+      "pins": [
+        { "number": null, "name": "VIN", "role": "power" },
+        { "number": null, "name": "GND", "role": "ground" },
+        { "number": null, "name": "VOUT", "role": "power" }
+      ],
+      "notes": "为 3.3V 外设供电；输入输出各配 10uF"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "SMD-3224",
+      "quantity": 1,
+      "description": "MCU 外部时钟晶振",
+      "pins": [
+        { "number": null, "name": "XTAL1", "role": "clock_in" },
+        { "number": null, "name": "XTAL2", "role": "clock_out" }
+      ],
+      "notes": "Arduino 经典 16MHz，配 22pF 负载电容"
+    },
+    {
+      "id": "Y2",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "SMD-3224",
+      "quantity": 1,
+      "description": "FT232RL 时钟晶振",
+      "pins": [
+        { "number": null, "name": "XTAL1", "role": "clock_in" },
+        { "number": null, "name": "XTAL2", "role": "clock_out" }
+      ],
+      "notes": "FT232RL 需外部 16MHz 晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "MCU VCC 去耦电容",
+      "notes": "靠近 U1 电源脚放置"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "MCU AVCC 去耦电容",
+      "notes": "模拟电源去耦"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "FT232RL VCC 去耦电容",
+      "notes": "USB 桥接芯片电源退耦"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "FT232RL VCCIO 去耦电容",
+      "notes": "IO 电源退耦"
+    },
+    {
+      "id": "C5",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "Y1 晶振负载电容",
+      "notes": "接 XTAL1 与 GND 之间"
+    },
+    {
+      "id": "C6",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "Y1 晶振负载电容",
+      "notes": "接 XTAL2 与 GND 之间"
+    },
+    {
+      "id": "C7",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "Y2 晶振负载电容",
+      "notes": "FT232RL 晶振匹配"
+    },
+    {
+      "id": "C8",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "Y2 晶振负载电容",
+      "notes": "FT232RL 晶振匹配"
+    },
+    {
+      "id": "C9",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "稳压器输入电容",
+      "notes": "AMS1117 输入端"
+    },
+    {
+      "id": "C10",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "稳压器输出电容",
+      "notes": "AMS1117 输出端"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10k",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "RESET 上拉电阻",
+      "notes": "保证复位引脚默认高电平"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "1k",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "电源指示 LED 限流电阻",
+      "notes": "5V 下约 4mA 电流"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "电源指示灯",
+      "notes": "上电常亮，与 R2 串联接 5V"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "USB-B 母座",
+      "footprint": "USB_B_Vertical",
+      "quantity": 1,
+      "description": "USB 供电与通信接口",
+      "pins": [
+        { "number": null, "name": "VBUS", "role": "power" },
+        { "number": null, "name": "D+", "role": "usb_dp" },
+        { "number": null, "name": "D-", "role": "usb_dm" },
+        { "number": null, "name": "GND", "role": "ground" }
+      ],
+      "notes": "Arduino Uno 经典 USB-B 接口"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触按键",
+      "footprint": "SW_PUSH_6mm",
+      "quantity": 1,
+      "description": "手动复位按键",
+      "notes": "按下时将 RESET 拉低"
+    }
+  ]
+}
