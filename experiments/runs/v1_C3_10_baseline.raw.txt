@@ -1,0 +1,176 @@
+{
+    "project": "esp32_wroom_32_minimal_system_board",
+    "requirement": "帮我设计一块基于 ESP32-WROOM-32 的最小系统板",
+    "assumptions": [
+        "采用USB Type-C接口实现5V供电和串口固件下载/调试",
+        "集成自动下载电路，无需手动触发BOOT和复位按键即可下载固件",
+        "集成电源指示灯和用户可编程指示灯",
+        "所有可用GPIO通过2.54mm间距排针引出，方便二次开发",
+        "工作环境为常温常压，无特殊三防要求"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ESP32-WROOM-32",
+            "footprint": "SMD-38_Pitch1.27mm_18x25.5mm",
+            "quantity": 1,
+            "description": "WiFi&蓝牙双模主控模组，负责核心运算、无线通信功能",
+            "pins": [
+                {"number": "2", "name": "VCC3V3"},
+                {"number": "1", "name": "GND"},
+                {"number": "3", "name": "EN"},
+                {"number": "25", "name": "GPIO0"},
+                {"number": "35", "name": "TXD0"},
+                {"number": "34", "name": "RXD0"}
+            ],
+            "notes": "乐鑫官方量产模组，内置40MHz晶振、4MB SPI Flash，外围电路简单，兼容性和稳定性高"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "线性稳压器，将USB输入的5V转换为3.3V给整个系统供电",
+            "pins": [
+                {"number": "1", "name": "VIN(5V)"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT(3.3V)"}
+            ],
+            "notes": "最大输出电流1A，足够覆盖ESP32满负载工作的电流需求，成本低易采购"
+        },
+        {
+            "id": "U3",
+            "type": "USB_TO_UART",
+            "value": "CH340C",
+            "footprint": "SOP-16_150mil",
+            "quantity": 1,
+            "description": "USB转串口芯片，实现电脑USB接口和ESP32串口的通信，用于固件下载和串口调试",
+            "pins": [
+                {"number": "16", "name": "VCC"},
+                {"number": "15", "name": "GND"},
+                {"number": "2", "name": "TXD"},
+                {"number": "3", "name": "RXD"},
+                {"number": "4", "name": "D+"},
+                {"number": "5", "name": "D-"},
+                {"number": "13", "name": "RTS"},
+                {"number": "12", "name": "DTR"}
+            ],
+            "notes": "内置晶振，外围电路极简，成本低，驱动兼容性好"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "USB Type-C 6Pin母座",
+            "footprint": "SMD_6.5x9.5mm",
+            "quantity": 1,
+            "description": "供电和数据接口，连接电脑实现5V供电、固件下载和串口调试",
+            "pins": [
+                {"number": "A1/A12", "name": "VBUS(5V)"},
+                {"number": "A4/A9", "name": "GND"},
+                {"number": "A6", "name": "D+"},
+                {"number": "A7", "name": "D-"}
+            ]
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输入滤波电容，滤除5V输入的纹波",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 3,
+            "description": "去耦电容，分别用于LDO输入、LDO输出、CH340电源、ESP32电源的高频噪声滤除",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输出滤波电容，稳定3.3V输出电压",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "上拉电阻，分别用于EN引脚和GPIO0引脚的默认电平上拉",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 4,
+            "description": "限流电阻，分别用于串口信号限流、LED指示灯限流",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "22Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "USB信号阻抗匹配电阻，提高D+D-信号传输稳定性",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "Q1",
+            "type": "TRANSISTOR_NPN",
+            "value": "MMBT3904",
+            "footprint": "SOT-23",
+            "quantity": 2,
+            "description": "自动下载电路开关管，配合CH340的RTS/DTR信号自动控制EN和GPIO0电平",
+            "pins": [{"number": "1", "name": "B"}, {"number": "2", "name": "E"}, {"number": "3", "name": "C"}]
+        },
+        {
+            "id": "SW1",
+            "type": "TACT_SWITCH",
+            "value": "6x6x5mm轻触开关",
+            "footprint": "TH_4Pin_Pitch2.54mm",
+            "quantity": 2,
+            "description": "功能按键，分别为复位按键（拉低EN重启系统）和BOOT按键（拉低GPIO0进入下载模式）",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色0805LED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，系统上电时点亮",
+            "pins": [{"number": "1", "name": "A"}, {"number": "2", "name": "K"}]
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "蓝色0805LED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "用户可编程指示灯，连接GPIO2，可自定义功能",
+            "pins": [{"number": "1", "name": "A"}, {"number": "2", "name": "K"}]
+        },
+        {
+            "id": "J2",
+            "type": "PIN_HEADER",
+            "value": "2.54mm 1x20直插排针",
+            "footprint": "TH_1x20_Pitch2.54mm",
+            "quantity": 2,
+            "description": "GPIO引出排针，将所有可用IO、电源、地引脚引出方便外接外设",
+            "pins": [{"number": "1-20", "name": "IO/POWER/GND"}]
+        }
+    ]
+}

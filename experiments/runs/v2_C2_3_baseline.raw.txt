@@ -1,0 +1,230 @@
+{
+  "project": "Arduino Nano兼容开发板",
+  "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+  "assumptions": [
+    "采用CH340G作为USB转串口芯片",
+    "使用Type-C接口作为USB输入",
+    "兼容原版Arduino Nano引脚定义",
+    "支持5V USB供电和外部7-12V供电",
+    "预烧录Arduino Nano引导程序"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-AU",
+      "footprint": "TQFP-32_7x7mm_P0.8mm",
+      "quantity": 1,
+      "description": "8位AVR微控制器，32KB Flash",
+      "notes": "预烧录Nano引导程序"
+    },
+    {
+      "id": "U2",
+      "type": "IC",
+      "value": "CH340G",
+      "footprint": "SOP-16_3.9x9.9mm_P1.27mm",
+      "quantity": 1,
+      "description": "USB转UART串行桥接芯片"
+    },
+    {
+      "id": "U3",
+      "type": "REGULATOR",
+      "value": "AMS1117-3.3",
+      "footprint": "SOT-223-3",
+      "quantity": 1,
+      "description": "3.3V 1A线性稳压器"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "Type-C 16Pin",
+      "footprint": "USB-C_16Pin_SMD",
+      "quantity": 1,
+      "description": "USB Type-C供电/通信接口"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz ±20ppm",
+      "footprint": "HC-49S_SMD",
+      "quantity": 1,
+      "description": "MCU主时钟晶振"
+    },
+    {
+      "id": "Y2",
+      "type": "CRYSTAL",
+      "value": "12MHz ±20ppm",
+      "footprint": "HC-49S_SMD",
+      "quantity": 1,
+      "description": "CH340工作时钟晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "10uF 16V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "5V输入滤波电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "10uF 10V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "3.3V输出滤波电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF 50V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "MCU电源去耦电容"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "100nF 50V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "CH340电源去耦电容"
+    },
+    {
+      "id": "C5",
+      "type": "CAP",
+      "value": "22pF 50V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "16MHz晶振负载电容"
+    },
+    {
+      "id": "C6",
+      "type": "CAP",
+      "value": "22pF 50V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "16MHz晶振负载电容"
+    },
+    {
+      "id": "C7",
+      "type": "CAP",
+      "value": "22pF 50V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "12MHz晶振负载电容"
+    },
+    {
+      "id": "C8",
+      "type": "CAP",
+      "value": "22pF 50V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "12MHz晶振负载电容"
+    },
+    {
+      "id": "C9",
+      "type": "CAP",
+      "value": "100nF 50V",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "自动复位电路电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "1kΩ ±5%",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源LED限流电阻"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "1kΩ ±5%",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "TX LED限流电阻"
+    },
+    {
+      "id": "R3",
+      "type": "RES",
+      "value": "1kΩ ±5%",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "RX LED限流电阻"
+    },
+    {
+      "id": "R4",
+      "type": "RES",
+      "value": "10kΩ ±5%",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "5V电源指示灯"
+    },
+    {
+      "id": "LED2",
+      "type": "LED",
+      "value": "绿色",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "UART发送指示灯"
+    },
+    {
+      "id": "LED3",
+      "type": "LED",
+      "value": "绿色",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "UART接收指示灯"
+    },
+    {
+      "id": "D1",
+      "type": "DIODE",
+      "value": "1N4007",
+      "footprint": "SMA",
+      "quantity": 1,
+      "description": "外部电源输入防反接二极管"
+    },
+    {
+      "id": "F1",
+      "type": "FUSE",
+      "value": "500mA 自恢复",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "USB端口过流保护保险丝"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触开关",
+      "footprint": "SW_Tactile_6x6mm_P2.54mm",
+      "quantity": 1,
+      "description": "MCU复位按键"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "1x15 2.54mm",
+      "footprint": "Header_1x15_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "数字IO引脚排针"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "1x15 2.54mm",
+      "footprint": "Header_1x15_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "模拟IO/电源引脚排针"
+    }
+  ]
+}

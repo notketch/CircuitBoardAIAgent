@@ -1,12 +1,12 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-20T19:31:34+0800",
+    "date": "2026-11-20T19:32:14+0800",
     "kicad_version": "8.0.9",
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/60d71386-88a1-40ae-b050-dce7959407ad",
+            "uuid_path": "/840bad38-7477-4a13-8d5b-500b0a1b2291",
             "violations": [
                 {
                     "description": "引脚未连接",
@@ -17,7 +17,7 @@
                                 "x": 1.0033,
                                 "y": 0.9652
                             },
-                            "uuid": "46b617a9-06c5-4144-a746-ef0f6c9c1e96"
+                            "uuid": "6002bb76-bf2b-4834-9039-eea9b6338c89"
                         }
                     ],
                     "severity": "error",
@@ -32,7 +32,7 @@
                                 "x": 1.0033,
                                 "y": 1.0414
                             },
-                            "uuid": "28b0be7b-b0c1-49a2-8f6b-44dd1f4ea199"
+                            "uuid": "64c5d681-4a08-4fb2-b931-6e7ef10ed667"
                         }
                     ],
                     "severity": "error",
@@ -47,7 +47,7 @@
                                 "x": 1.0033,
                                 "y": 1.1557
                             },
-                            "uuid": "e4a183b2-9b63-477d-9a59-a4eaba901f2c"
+                            "uuid": "d9711061-4570-4441-b18f-7aa55d252969"
                         }
                     ],
                     "severity": "error",
@@ -62,7 +62,7 @@
                                 "x": 1.0033,
                                 "y": 1.2319
                             },
-                            "uuid": "8043fbcb-e449-4574-b871-4e771af1bebe"
+                            "uuid": "990b79f8-a70e-47e0-8c8a-f6eb17c9c959"
                         }
                     ],
                     "severity": "error",
@@ -77,7 +77,7 @@
                                 "x": 1.0033,
                                 "y": 1.0033
                             },
-                            "uuid": "a16dd32a-4f5a-41f2-8bb0-05b5cc05d56b"
+                            "uuid": "c4bd1d3e-d1d7-4394-975d-9c3bdf05c42f"
                         }
                     ],
                     "severity": "warning",
@@ -92,7 +92,7 @@
                                 "x": 1.0033,
                                 "y": 1.1938
                             },
-                            "uuid": "e430edee-03a0-49c7-b64e-859b4640c3bb"
+                            "uuid": "61263d12-09d8-4c0c-ba97-8062d585445d"
                         }
                     ],
                     "severity": "warning",

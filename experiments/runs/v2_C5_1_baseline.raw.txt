@@ -1,0 +1,121 @@
+{
+  "project": "Arduino Pro Mini 3.3V/8MHz最小系统板",
+  "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+  "assumptions": [
+    "输入电源电压范围为3.7V~12V DC",
+    "采用贴片封装减小PCB尺寸",
+    "MCU预烧写对应版本Arduino引导程序",
+    "预留标准6PIN烧录/串口接口"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P",
+      "footprint": "TQFP-32_7x7mm_P0.8mm",
+      "quantity": 1,
+      "manufacturer": "Microchip",
+      "mpn": "ATMEGA328P-AU",
+      "description": "8位AVR微控制器，带Arduino bootloader",
+      "notes": "需烧写3.3V/8MHz版本Pro Mini引导程序"
+    },
+    {
+      "id": "U2",
+      "type": "REGULATOR",
+      "value": "3.3V 300mA",
+      "footprint": "SOT-23-5",
+      "quantity": 1,
+      "manufacturer": "Richtek",
+      "mpn": "RT9193-3.3GB",
+      "description": "3.3V低压差线性稳压器"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "8MHz 18pF",
+      "footprint": "SMD_3225_4P",
+      "quantity": 1,
+      "description": "8MHz无源晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源高频滤波电容"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源低频滤波电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "220Ω",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源LED限流电阻"
+    },
+    {
+      "id": "D1",
+      "type": "DIODE",
+      "value": "1N4007",
+      "footprint": "SMA",
+      "quantity": 1,
+      "description": "电源输入防反接二极管"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源状态指示灯"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "复位按键",
+      "footprint": "SMD_6x6mm_P2.54mm",
+      "quantity": 1,
+      "description": "系统复位按键"
+    },
+    {
+      "id": "J1",
+      "type": "HEADER",
+      "value": "1x6P 2.54mm",
+      "footprint": "2.54mm_1x6_PIN_HEADER",
+      "quantity": 1,
+      "description": "SPI烧录+UART串口接口"
+    }
+  ]
+}

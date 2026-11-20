@@ -1,0 +1,179 @@
+{
+  "project": "esp32_wroom_32_minimal_system_board",
+  "requirement": "帮我设计一块基于 ESP32-WROOM-32 的最小系统板",
+  "assumptions": [
+    "采用Type-C接口输入5V电源，无需额外电源适配器",
+    "集成CH340C USB转串口电路，支持自动下载固件与串口调试",
+    "板载复位按键与BOOT按键，支持手动进入下载模式与复位",
+    "所有可用GPIO引脚通过2.54mm间距排针引出，方便扩展",
+    "板载电源指示灯，方便判断供电状态"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU_MODULE",
+      "value": "ESP32-WROOM-32",
+      "footprint": "ESP32-WROOM-32_38Pin_SMT",
+      "quantity": 1,
+      "description": "WiFi/蓝牙双模主控模块，作为整个系统的核心处理单元",
+      "pins": [
+        {"number": "1", "name": "VCC(3.3V)"},
+        {"number": "2", "name": "GND"},
+        {"number": "3", "name": "EN"},
+        {"number": "4", "name": "GPIO0"},
+        {"number": "25", "name": "U0TXD"},
+        {"number": "26", "name": "U0RXD"}
+      ],
+      "notes": "乐鑫官方量产模块，内置40MHz晶振、Flash，外围电路简单，资料丰富"
+    },
+    {
+      "id": "U2",
+      "type": "REGULATOR",
+      "value": "AMS1117-3.3V",
+      "footprint": "SOT-223",
+      "quantity": 1,
+      "description": "线性稳压器，将5V输入转换为稳定的3.3V为整个系统供电",
+      "pins": [
+        {"number": "1", "name": "VIN(5V)"},
+        {"number": "2", "name": "GND"},
+        {"number": "3", "name": "VOUT(3.3V)"}
+      ],
+      "notes": "最大输出电流1A，满足ESP32峰值功耗需求，外围电路简单易采购"
+    },
+    {
+      "id": "U3",
+      "type": "USB_TO_UART",
+      "value": "CH340C",
+      "footprint": "SOP-16",
+      "quantity": 1,
+      "description": "USB转串口芯片，实现PC与ESP32的串口通信与自动下载控制",
+      "pins": [
+        {"number": "1", "name": "VCC"},
+        {"number": "16", "name": "GND"},
+        {"number": "2", "name": "D+"},
+        {"number": "3", "name": "D-"},
+        {"number": "4", "name": "TXD"},
+        {"number": "5", "name": "RXD"},
+        {"number": "8", "name": "RTS"},
+        {"number": "9", "name": "DTR"}
+      ],
+      "notes": "内置晶振，无需外接晶振，外围电路简单，驱动兼容性好，成本低"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "Type-C 16Pin卧贴",
+      "footprint": "USB-C_16Pin_Horizontal_SMT",
+      "quantity": 1,
+      "description": "系统供电接口与USB通信接口",
+      "pins": [
+        {"number": "A1/A12/B1/B12", "name": "VCC(5V)"},
+        {"number": "A4/A9/B4/B9", "name": "GND"},
+        {"number": "A6", "name": "D+"},
+        {"number": "A7", "name": "D-"},
+        {"number": "A5", "name": "CC1"},
+        {"number": "B5", "name": "CC2"}
+      ],
+      "notes": "通用Type-C接口，正反可插，兼容性好"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "稳压芯片输入滤波电容，滤除5V输入的低频噪声",
+      "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "稳压芯片输出滤波电容，滤除3.3V输出的低频噪声",
+      "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 3,
+      "description": "高频去耦电容，分别用于ESP32电源端、CH340C电源端、稳压输出端的高频噪声滤除",
+      "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+    },
+    {
+      "id": "R1/R2",
+      "type": "RES",
+      "value": "1kΩ",
+      "footprint": "0805_2012Metric",
+      "quantity": 2,
+      "description": "自动下载电路三极管基极限流电阻",
+      "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+    },
+    {
+      "id": "R3/R4",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805_2012Metric",
+      "quantity": 2,
+      "description": "分别为ESP32的EN引脚、GPIO0引脚提供上拉，保证芯片正常启动电平",
+      "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+    },
+    {
+      "id": "R5/R6",
+      "type": "RES",
+      "value": "5.1kΩ",
+      "footprint": "0805_2012Metric",
+      "quantity": 2,
+      "description": "Type-C接口CC引脚下拉电阻，用于识别供电设备，获取5V电源输出",
+      "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+    },
+    {
+      "id": "R7",
+      "type": "RES",
+      "value": "220Ω",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "电源指示灯限流电阻",
+      "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色0805 LED",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "3.3V电源指示灯，通电后点亮指示供电正常",
+      "pins": [{"number": "1", "name": "阳极"}, {"number": "2", "name": "阴极"}]
+    },
+    {
+      "id": "Q1/Q2",
+      "type": "TRANSISTOR",
+      "value": "S8050",
+      "footprint": "SOT-23",
+      "quantity": 2,
+      "description": "配合CH340的RTS、DTR引脚自动控制ESP32的EN和GPIO0电平，实现自动进入下载模式",
+      "pins": [{"number": "1", "name": "E"}, {"number": "2", "name": "B"}, {"number": "3", "name": "C"}]
+    },
+    {
+      "id": "S1/S2",
+      "type": "SWITCH",
+      "value": "6x6x5mm轻触开关",
+      "footprint": "KEY_6x6mm_THT",
+      "quantity": 2,
+      "description": "S1为复位按键，按下拉低EN引脚复位ESP32；S2为BOOT按键，按下拉低GPIO0，配合复位可手动进入下载模式",
+      "pins": [{"number": "1/2", "name": "1"}, {"number": "3/4", "name": "2"}]
+    },
+    {
+      "id": "J2/J3",
+      "type": "HEADER",
+      "value": "2.54mm 1x15P直插排针",
+      "footprint": "Header_1x15_P2.54mm_Vertical",
+      "quantity": 2,
+      "description": "引出ESP32所有可用GPIO、电源、地引脚，方便外接外设扩展功能",
+      "pins": [{"number": "1~15", "name": "引脚1~15"}]
+    }
+  ]
+}

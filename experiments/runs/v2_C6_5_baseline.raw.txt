@@ -1,0 +1,126 @@
+{
+  "project": "Arduino 最小系统板（带电源指示）",
+  "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+  "assumptions": [
+    "主控采用ATmega328P-PU，兼容Arduino Uno固件",
+    "外部输入为稳定5V直流，无需板载稳压",
+    "采用16MHz外置晶振作为系统时钟",
+    "预留ISP下载接口及GPIO引出排针"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-PU",
+      "footprint": "DIP-28_2.54mm",
+      "quantity": 1,
+      "description": "Arduino兼容8位主控芯片",
+      "manufacturer": "Microchip",
+      "mpn": "ATmega328P-PU"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "Crystal_HC-49S",
+      "quantity": 1,
+      "description": "系统时钟无源晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "主控电源去耦电容"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源输入滤波电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "复位电路上拉电阻"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "220Ω",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源LED限流电阻"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "LED_3mm_ThroughHole",
+      "quantity": 1,
+      "description": "电源状态指示LED"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触开关",
+      "footprint": "Tactile_6x6mm_ThroughHole",
+      "quantity": 1,
+      "description": "系统复位按键"
+    },
+    {
+      "id": "J1",
+      "type": "HEADER",
+      "value": "2P 2.54mm",
+      "footprint": "Header_2P_2.54mm_Vertical",
+      "quantity": 1,
+      "description": "5V电源输入排针"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "6P 2.54mm",
+      "footprint": "Header_6P_2.54mm_Vertical",
+      "quantity": 1,
+      "description": "ISP程序下载排针"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "14P 2.54mm",
+      "footprint": "Header_14P_2.54mm_Vertical",
+      "quantity": 1,
+      "description": "GPIO引出排针"
+    },
+    {
+      "id": "J4",
+      "type": "HEADER",
+      "value": "14P 2.54mm",
+      "footprint": "Header_14P_2.54mm_Vertical",
+      "quantity": 1,
+      "description": "GPIO引出排针"
+    }
+  ]
+}

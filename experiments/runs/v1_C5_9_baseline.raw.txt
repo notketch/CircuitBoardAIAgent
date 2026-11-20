@@ -1,0 +1,130 @@
+{
+    "project": "3.3V_8MHz_Arduino_Pro_Mini_Minimal_System",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "MCU预烧录Arduino Pro Mini 3.3V 8MHz官方Bootloader",
+        "系统支持外部3.3V直流直接供电，如需兼容5V/12V等更高输入电压可额外添加LDO稳压电路",
+        "无板载USB转串口模块，需外接ISP烧录器或USB转TTL模块完成程序烧录与调试",
+        "保留标准ISP烧录接口与手动复位按键，符合Arduino生态常用配置"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控芯片，运行Arduino程序，提供GPIO、ADC、UART等外设资源",
+            "pins": [
+                {"number": "4,6,18", "name": "VCC(数字电源)"},
+                {"number": "3,5,21", "name": "GND(地)"},
+                {"number": "20", "name": "AVCC(模拟电源)"},
+                {"number": "29", "name": "RESET(复位)"},
+                {"number": "7", "name": "XTAL1(晶振输入)"},
+                {"number": "8", "name": "XTAL2(晶振输出)"},
+                {"number": "2,3,11-13,14-19,23-26", "name": "GPIO(通用输入输出)"}
+            ],
+            "notes": "Arduino Pro Mini官方指定主控，生态完善，兼容性好，3.3V下可稳定运行8MHz主频"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz 20pF ±10ppm",
+            "footprint": "HC-49S_SMD",
+            "quantity": 1,
+            "description": "无源晶振，为MCU提供稳定的8MHz系统时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "频率精度符合Arduino时序要求，负载电容参数匹配常见8MHz晶振设计"
+        },
+        {
+            "id": "C1,C2",
+            "type": "CAP",
+            "value": "22pF NPO",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载电容，保证晶振稳定起振，输出频率精度符合要求",
+            "pins": [
+                {"number": "1", "name": "接晶振引脚"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "NPO材质温度稳定性好，适合高频晶振电路"
+        },
+        {
+            "id": "C3,C4",
+            "type": "CAP",
+            "value": "100nF X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "电源去耦电容，分别为数字电源和模拟电源滤除高频噪声，稳定供电",
+            "pins": [
+                {"number": "1", "name": "VCC/AVCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "X7R材质耐压10V以上，满足3.3V系统滤波需求"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻，保证正常工作时复位引脚为高电平，避免误复位",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻，限制LED工作电流，避免过流损坏"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色 0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，上电后点亮，直观指示系统供电状态",
+            "pins": [
+                {"number": "1", "name": "阳极(接R2)"},
+                {"number": "2", "name": "阴极(接GND)"}
+            ]
+        },
+        {
+            "id": "S1",
+            "type": "BUTTON",
+            "value": "6x6x5mm轻触按键",
+            "footprint": "SMD_6x6mm_P2.54mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚电平，实现MCU硬件复位",
+            "pins": [
+                {"number": "1,2", "name": "GND"},
+                {"number": "3,4", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "1x6 2.54mm直插排针",
+            "footprint": "TH_1x6_P2.54mm",
+            "quantity": 1,
+            "description": "标准ISP烧录接口，支持烧录Bootloader和用户程序，也可用于串口通信调试",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "RESET"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "MISO"},
+                {"number": "6", "name": "SCK"}
+            ],
+            "notes": "2.54mm标准间距，兼容通用ISP烧录器和杜邦线连接"
+        }
+    ]
+}

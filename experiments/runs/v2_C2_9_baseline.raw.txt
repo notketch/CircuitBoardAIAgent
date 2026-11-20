@@ -1,0 +1,154 @@
+{
+  "project": "Arduino Nano兼容开发板",
+  "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+  "assumptions": [
+    "完全兼容原版Arduino Nano引脚定义与物理尺寸",
+    "采用CH340G作为USB转串口方案，降低成本",
+    "支持USB供电与外部5V供电两种模式",
+    "MCU预烧录Arduino Nano官方引导程序"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-AU",
+      "footprint": "TQFP-32_7x7mm_P0.8mm",
+      "quantity": 1,
+      "manufacturer": "Microchip",
+      "mpn": "ATmega328P-AU",
+      "description": "8位AVR微控制器 主频16MHz"
+    },
+    {
+      "id": "U2",
+      "type": "IC",
+      "value": "CH340G",
+      "footprint": "SOP-16_3.9x9.9mm_P1.27mm",
+      "quantity": 1,
+      "manufacturer": "南京沁恒",
+      "mpn": "CH340G",
+      "description": "USB转UART串口转换芯片"
+    },
+    {
+      "id": "U3",
+      "type": "REGULATOR",
+      "value": "AMS1117-3.3V",
+      "footprint": "SOT-223-3",
+      "quantity": 1,
+      "manufacturer": "AMS",
+      "mpn": "AMS1117-3.3V",
+      "description": "3.3V 1A线性稳压器"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源退耦电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源输入滤波电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "1kΩ",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源LED限流电阻"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻"
+    },
+    {
+      "id": "D1",
+      "type": "DIODE",
+      "value": "1N5819",
+      "footprint": "SMA",
+      "quantity": 1,
+      "description": "电源防反接肖特基二极管"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "HC-49S-2P_P5.08mm",
+      "quantity": 1,
+      "description": "无源晶振 MCU主频时钟源"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源状态指示灯"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "Mini USB B",
+      "footprint": "Mini-USB_B_ThroughHole_4Pin",
+      "quantity": 1,
+      "description": "USB供电与通信接口"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "1x15 2.54mm公排针",
+      "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "左侧IO引脚排针"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "1x15 2.54mm公排针",
+      "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "右侧IO引脚排针"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触开关",
+      "footprint": "TactSwitch_6x6mm_P2.54mm_ThroughHole",
+      "quantity": 1,
+      "description": "复位按键"
+    },
+    {
+      "id": "F1",
+      "type": "FUSE",
+      "value": "500mA自恢复",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "USB供电过流保护"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+    "project": "arduino_nano_compatible",
+    "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+    "assumptions": [
+        "兼容原版Arduino Nano引脚定义、外形尺寸，可直接替换使用",
+        "采用Mini USB B接口实现供电和串口通信，无需额外下载器",
+        "主控预烧录Arduino Nano官方Bootloader，开箱即用",
+        "支持5V、3.3V双电源域输出，最大带载电流500mA",
+        "采用贴片为主的封装，兼顾手工焊接和批量生产需求"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，运行Arduino程序",
+            "pins": [
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VCC(5V)"},
+                {"number": "7", "name": "AVCC"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "29", "name": "RESET"},
+                {"number": "30", "name": "RX(PD0)"},
+                {"number": "31", "name": "TX(PD1)"}
+            ],
+            "notes": "Arduino Nano官方指定主控，兼容性好，生态完善"
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340G",
+            "footprint": "SOP-16_P1.27mm",
+            "quantity": 1,
+            "description": "USB转串口芯片，实现程序下载和上位机串口通信",
+            "pins": [
+                {"number": "1,15", "name": "GND"},
+                {"number": "16", "name": "VCC(5V)"},
+                {"number": "3", "name": "D-"},
+                {"number": "4", "name": "D+"},
+                {"number": "2", "name": "TXD"},
+                {"number": "5", "name": "RXD"}
+            ],
+            "notes": "成本低，驱动普及，Windows/macOS/Linux全平台兼容"
+        },
+        {
+            "id": "U3",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "3.3V线性稳压器，为外部3.3V外设提供电源",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "VOUT(3.3V)"},
+                {"number": "3", "name": "VIN(5V)"}
+            ],
+            "notes": "常用低压差稳压器，最大输出电流800mA，满足常规外设需求"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S_SMD",
+            "quantity": 1,
+            "description": "主控外部时钟源，提供稳定的系统时钟",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "Arduino标准系统时钟频率，保证串口波特率准确"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Mini USB B 卧式",
+            "footprint": "USB-Mini-B_SMD_5Pin",
+            "quantity": 1,
+            "description": "电源输入和USB通信接口",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V)"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "5", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 1x15P 排针",
+            "footprint": "ThroughHole_2.54mm_1x15",
+            "quantity": 1,
+            "description": "左侧IO引出排针，兼容原版Nano引脚定义"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "2.54mm 1x15P 排针",
+            "footprint": "ThroughHole_2.54mm_1x15",
+            "quantity": 1,
+            "description": "右侧IO引出排针，兼容原版Nano引脚定义"
+        },
+        {
+            "id": "J4",
+            "type": "HEADER",
+            "value": "2.54mm 2x3P 排针",
+            "footprint": "ThroughHole_2.54mm_2x3",
+            "quantity": 1,
+            "description": "ISP下载接口，可烧录Bootloader和程序",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH_TACT",
+            "value": "6x6x5mm 轻触按键",
+            "footprint": "SMD_6x6mm",
+            "quantity": 1,
+            "description": "系统复位按键，手动复位主控",
+            "pins": [
+                {"number": "1,2", "name": "GND"},
+                {"number": "3,4", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "F1",
+            "type": "FUSE",
+            "value": "0805 500mA 自恢复保险丝",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "USB输入过流保护，防止短路烧坏上位机USB口"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "0805 红色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V电源指示灯，通电时常亮"
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "0805 黄色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "串口发送状态指示灯，发送数据时闪烁"
+        },
+        {
+            "id": "LED3",
+            "type": "LED",
+            "value": "0805 绿色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "串口接收状态指示灯，接收数据时闪烁"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "红色电源LED限流电阻"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "黄色TX LED限流电阻"
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "绿色RX LED限流电阻"
+        },
+        {
+            "id": "R4",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控复位引脚上拉电阻，防止误复位"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控VCC去耦电容，滤除电源噪声"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340G VCC去耦电容"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "10uF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "AMS1117输入滤波电容"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "AMS1117输出滤波电容"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "22pF ±5% NPO",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "16MHz晶振负载电容"
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340G内置稳压节点滤波电容"
+        }
+    ]
+}

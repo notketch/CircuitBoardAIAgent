@@ -1,0 +1,256 @@
+{
+    "project": "arduino_nano_compatible_board",
+    "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+    "assumptions": [
+        "采用Mini USB接口实现供电、程序下载及串口通信",
+        "完全兼容官方Arduino Nano V3.x的引脚定义与物理尺寸",
+        "支持5V工作电压，可通过USB或者外部6~12V DC供电",
+        "主控预刷官方Arduino Nano bootloader，可直接使用Arduino IDE开发",
+        "集成电源指示、TX/RX串口状态指示功能"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，执行用户程序",
+            "pins": [
+                {"number": "4", "name": "VCC"},
+                {"number": "3/5/21", "name": "GND"},
+                {"number": "29", "name": "RESET"},
+                {"number": "7", "name": "XTAL1"},
+                {"number": "8", "name": "XTAL2"},
+                {"number": "30", "name": "TXD"},
+                {"number": "31", "name": "RXD"}
+            ],
+            "notes": "官方Arduino Nano标配主控，固件完全兼容，外设资源匹配需求"
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340G",
+            "footprint": "SOP-16_150mil",
+            "quantity": 1,
+            "description": "USB转串口芯片，实现电脑与主控的通信，用于程序下载和串口调试",
+            "pins": [
+                {"number": "16", "name": "VCC"},
+                {"number": "1/15", "name": "GND"},
+                {"number": "3", "name": "UD-"},
+                {"number": "4", "name": "UD+"},
+                {"number": "2", "name": "TXD"},
+                {"number": "7", "name": "RXD"}
+            ],
+            "notes": "成本低、驱动兼容性好，是国产Arduino兼容板的标配USB转串口方案"
+        },
+        {
+            "id": "U3",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "5V线性稳压器，将外部输入的6~12V电压稳压到5V给系统供电",
+            "pins": [
+                {"number": "3", "name": "VIN"},
+                {"number": "2", "name": "VOUT"},
+                {"number": "1", "name": "GND"}
+            ],
+            "notes": "最大输出电流1A，足够驱动主控及常用外接传感器，电路简单可靠性高"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S Through-hole",
+            "quantity": 1,
+            "description": "主控外部时钟源，提供稳定的系统工作时钟",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "匹配Arduino bootloader的时钟配置，保证串口通信波特率准确"
+        },
+        {
+            "id": "C1/C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载电容，保证晶振稳定振荡，频率符合设计要求",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C3/C4",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "电源去耦电容，分别为U1和U2的电源引脚滤波，抑制高频噪声",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输入滤波电容，平滑外部输入电压，抑制纹波",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输出滤波电容，平滑5V输出电压，提高供电稳定性",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C7",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位消抖电容，与复位按键并联，防止误触发复位",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "R1/R2",
+            "type": "RES",
+            "value": "22Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "USB数据线串联限流电阻，提高USB信号完整性，保护接口芯片",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，常态下保持复位引脚为高电平，保证主控正常工作",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "R4/R5/R6",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 3,
+            "description": "LED限流电阻，限制指示灯的工作电流，防止烧坏LED",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "Red",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V电源指示灯，通电时常亮，指示系统供电正常",
+            "pins": [
+                {"number": "1", "name": "Anode"},
+                {"number": "2", "name": "Cathode"}
+            ]
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "Yellow",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "TX串口发送指示灯，串口发送数据时闪烁",
+            "pins": [
+                {"number": "1", "name": "Anode"},
+                {"number": "2", "name": "Cathode"}
+            ]
+        },
+        {
+            "id": "LED3",
+            "type": "LED",
+            "value": "Yellow",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "RX串口接收指示灯，串口接收数据时闪烁",
+            "pins": [
+                {"number": "1", "name": "Anode"},
+                {"number": "2", "name": "Cathode"}
+            ]
+        },
+        {
+            "id": "F1",
+            "type": "FUSE",
+            "value": "500mA PolyFuse",
+            "footprint": "1206_3216Metric",
+            "quantity": 1,
+            "description": "USB输入过流保护保险丝，电流超过阈值时自动断开，防止短路烧坏电脑USB口",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Mini USB Type B",
+            "footprint": "Through-hole Mini USB B Receptacle",
+            "quantity": 1,
+            "description": "USB接口，用于连接电脑实现供电、程序下载和串口通信",
+            "pins": [
+                {"number": "1", "name": "VBUS"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "4/5", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J2/J3",
+            "type": "HEADER",
+            "value": "1x15 Pin 2.54mm",
+            "footprint": "2.54mm Single Row Straight Header",
+            "quantity": 2,
+            "description": "外接IO排针，兼容官方Arduino Nano引脚定义，可外接传感器、模块等外设",
+            "pins": [
+                {"number": "1-15", "name": "IO/VCC/GND等"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "Tactile Switch",
+            "footprint": "6x6mm Through-hole Tactile Switch",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚，实现主控手动复位",
+            "pins": [
+                {"number": "1/2", "name": "PIN1"},
+                {"number": "3/4", "name": "PIN2"}
+            ]
+        }
+    ]
+}

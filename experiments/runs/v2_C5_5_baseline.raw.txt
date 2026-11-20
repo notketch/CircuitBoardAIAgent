@@ -1,0 +1,141 @@
+{
+  "project": "3.3V/8MHz Arduino Pro Mini最小系统板",
+  "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+  "assumptions": [
+    "采用SMD封装缩小PCB尺寸",
+    "主控预烧8MHz 3.3V版Pro Mini引导程序",
+    "支持3.7V~12V DC外部电源输入",
+    "预留ISP编程接口与全IO引出排针"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-AU",
+      "footprint": "TQFP-32_7x7mm_P0.8mm",
+      "quantity": 1,
+      "description": "8位AVR微控制器",
+      "notes": "预烧3.3V 8MHz版本引导程序"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "8MHz",
+      "footprint": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
+      "quantity": 1,
+      "description": "无源晶振，负载电容18pF"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "Capacitor_SMD_0805_2012Metric",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "Capacitor_SMD_0805_2012Metric",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD_0805_2012Metric",
+      "quantity": 1,
+      "description": "MCU电源去耦电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "Resistor_SMD_0805_2012Metric",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触开关",
+      "footprint": "SW_Tactile_SMD_6x6mm_P2.54mm",
+      "quantity": 1,
+      "description": "复位按键"
+    },
+    {
+      "id": "U2",
+      "type": "REGULATOR",
+      "value": "RT9193-3.3V",
+      "footprint": "SOT-23-5",
+      "quantity": 1,
+      "description": "3.3V LDO线性稳压器"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "1μF",
+      "footprint": "Capacitor_SMD_0805_2012Metric",
+      "quantity": 1,
+      "description": "LDO输入滤波电容"
+    },
+    {
+      "id": "C5",
+      "type": "CAP",
+      "value": "1μF",
+      "footprint": "Capacitor_SMD_0805_2012Metric",
+      "quantity": 1,
+      "description": "LDO输出滤波电容"
+    },
+    {
+      "id": "D1",
+      "type": "DIODE",
+      "value": "1N4007",
+      "footprint": "Diode_SMD_SMA",
+      "quantity": 1,
+      "description": "电源输入防反接二极管"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色0805",
+      "footprint": "LED_SMD_0805_2012Metric",
+      "quantity": 1,
+      "description": "电源状态指示灯"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "220Ω",
+      "footprint": "Resistor_SMD_0805_2012Metric",
+      "quantity": 1,
+      "description": "LED限流电阻"
+    },
+    {
+      "id": "J1",
+      "type": "HEADER",
+      "value": "2x3P 2.54mm排针",
+      "footprint": "PinHeader_2x03_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "ISP编程接口"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "1x12P 2.54mm排针",
+      "footprint": "PinHeader_1x12_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "数字IO引出排针"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "1x12P 2.54mm排针",
+      "footprint": "PinHeader_1x12_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "模拟IO与电源引出排针"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+    "project": "arduino_minimal_system_board",
+    "requirement": "帮我设计一块 Arduino 最小系统板",
+    "assumptions": [
+        "系统工作电压5V，时钟频率16MHz，兼容标准Arduino Uno bootloader",
+        "支持Micro USB供电和7~12V外部DC电源双输入",
+        "集成CH340 USB转串口芯片，支持自动复位下载程序和串口通信",
+        "采用直插+0805贴片混合封装，适合手工焊接DIY，所有IO口全部引出"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino最小系统主控芯片，预刷Uno bootloader可直接运行Arduino程序",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "PD0/RXD"},
+                {"number": "3", "name": "PD1/TXD"},
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "22", "name": "GND"}
+            ],
+            "notes": "Arduino Uno官方指定主控，资料丰富，生态完善，适合DIY开发"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S_ThroughHole",
+            "quantity": 1,
+            "description": "系统时钟源，为MCU提供稳定的工作时钟",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "Arduino Uno标准时钟频率，配合负载电容起振稳定，误差小"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配晶振参数保证起振精度",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "符合16MHz晶振典型负载要求，保证时钟精度符合串口通信需求"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配晶振参数保证起振精度",
+            "pins": [
+                {"number": "1", "name": "XTAL2"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "和C1配对使用，保证晶振稳定起振"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻，常态下保持RESET引脚为高电平，防止MCU误复位",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "数字电路通用复位上拉阻值，成本低可靠性高"
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "6x6mm轻触按键",
+            "footprint": "Tactile_Switch_6x6mm_P2.54mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低RESET引脚触发系统复位",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "常用轻触按键，寿命长手感好，适合手工焊接"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源去耦电容，靠近VCC引脚放置，滤除电源高频噪声",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "数字电路通用去耦参数，有效抑制电源纹波，提高系统稳定性"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "5V线性稳压器，将外部7~12V直流输入转为稳定5V给系统供电",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT"}
+            ],
+            "notes": "常用低压差稳压器，最大输出电流1A，足够满足最小系统供电需求"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压器输入滤波电容，滤除外部电源纹波和噪声",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "匹配AMS1117典型应用参数，改善输入电源稳定性"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压器输出滤波电容，降低5V输出纹波，提高瞬态响应能力",
+            "pins": [
+                {"number": "1", "name": "5V"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "防止稳压器自激，保证输出电压稳定"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB Type B",
+            "footprint": "Micro-USB_B_ThroughHole",
+            "quantity": 1,
+            "description": "USB供电与通信接口，提供5V电源输入，同时支持串口下载和通信",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V)"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "5", "name": "GND"}
+            ],
+            "notes": "主流通用接口，配件易获取，使用方便"
+        },
+        {
+            "id": "U3",
+            "type": "USB_TO_UART",
+            "value": "CH340C",
+            "footprint": "SOP-16",
+            "quantity": 1,
+            "description": "USB转串口芯片，实现USB信号和TTL串口信号转换，支持程序下载和串口调试",
+            "pins": [
+                {"number": "16", "name": "VCC"},
+                {"number": "15", "name": "GND"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "4", "name": "TXD"},
+                {"number": "5", "name": "RXD"},
+                {"number": "10", "name": "DTR#"}
+            ],
+            "notes": "高性价比USB转串口芯片，免外部晶振，外围电路简单，驱动完善"
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340电源去耦电容，保证芯片供电稳定",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C7",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电容，连接DTR引脚和RESET引脚，下载程序时自动触发MCU复位进入bootloader",
+            "pins": [
+                {"number": "1", "name": "DTR#"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "实现Arduino一键下载功能，无需手动按复位键"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色0805 LED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，系统通电后点亮，指示供电正常",
+            "pins": [
+                {"number": "1", "name": "ANODE(+)"},
+                {"number": "2", "name": "CATHODE(-)"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源LED限流电阻，限制LED工作电流，防止过流烧毁",
+            "pins": [
+                {"number": "1", "name": "5V"},
+                {"number": "2", "name": "LED_ANODE"}
+            ]
+        },
+        {
+            "id": "J2",
+            "type": "CONN_HEADER",
+            "value": "2x3 2.54mm排针",
+            "footprint": "PinHeader_2x3_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "ICSP烧录接口，用于烧录MCU bootloader或离线下载程序",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ],
+            "notes": "标准AVR烧录接口，兼容通用编程器"
+        },
+        {
+            "id": "J3",
+            "type": "CONN_HEADER",
+            "value": "1x14 2.54mm排针",
+            "footprint": "PinHeader_1x14_P2.54mm_Vertical",
+            "quantity": 2,
+            "description": "MCU引脚扩展排针，将所有IO口引出，方便外接外设",
+            "notes": "标准2.54mm间距，兼容面包板和杜邦线连接"
+        },
+        {
+            "id": "J4",
+            "type": "DC_CONNECTOR",
+            "value": "DC-005",
+            "footprint": "DC_JACK_DC-005_ThroughHole",
+            "quantity": 1,
+            "description": "外部直流电源输入接口，支持7~12V直流电源输入",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "常用5.5*2.1mm规格DC座，兼容性好"
+        }
+    ]
+}

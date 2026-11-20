@@ -1,0 +1,156 @@
+{
+  "project": "Arduino最小系统板（带电源指示LED）",
+  "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+  "assumptions": [
+    "采用ATmega328P作为主控，兼容Arduino Uno官方固件",
+    "板载CH340C实现USB转串口，支持USB供电及程序下载",
+    "预留6Pin ISP下载接口与全GPIO引出排针",
+    "支持6~12V外部DC输入或USB 5V输入两种供电方式"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-PU",
+      "footprint": "DIP-28",
+      "quantity": 1,
+      "description": "Arduino兼容8位主控芯片"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "HC-49S",
+      "quantity": 1,
+      "description": "系统时钟晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "MCU电源去耦电容"
+    },
+    {
+      "id": "U2",
+      "type": "REGULATOR",
+      "value": "AMS1117-5V",
+      "footprint": "SOT-223",
+      "quantity": 1,
+      "description": "5V线性稳压芯片"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "稳压输入滤波电容"
+    },
+    {
+      "id": "C5",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "稳压输出滤波电容"
+    },
+    {
+      "id": "C6",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "CH340C电源去耦电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "RESET引脚上拉电阻"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触按键",
+      "footprint": "6x6x5mm直插",
+      "quantity": 1,
+      "description": "系统复位按键"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "Micro USB B型",
+      "footprint": "Micro-USB-B 直插",
+      "quantity": 1,
+      "description": "USB供电及通信接口"
+    },
+    {
+      "id": "U3",
+      "type": "IC",
+      "value": "CH340C",
+      "footprint": "SOP-16",
+      "quantity": 1,
+      "description": "USB转串口转换芯片"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "5V电源指示灯"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "220Ω",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源LED限流电阻"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "2.54mm 6Pin排针",
+      "footprint": "2.54mm 1x6直插",
+      "quantity": 1,
+      "description": "ISP程序下载接口"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "2.54mm 15Pin排针",
+      "footprint": "2.54mm 1x15直插",
+      "quantity": 1,
+      "description": "GPIO引脚引出排针"
+    },
+    {
+      "id": "J4",
+      "type": "HEADER",
+      "value": "2.54mm 15Pin排针",
+      "footprint": "2.54mm 1x15直插",
+      "quantity": 1,
+      "description": "GPIO引脚引出排针"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+    "project": "3.3V_8MHz_Arduino_Pro_Mini_Minimal_System_Board",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "板载不集成USB转串口芯片，使用外接标准FTDI/CH340 USB转TTL模块完成程序下载和串口通信",
+        "支持两种供电方式：通过下载接口输入3.3V直接供电，或者输入5V~12V经板载LDO转换为3.3V供电",
+        "MCU预烧录3.3V 8MHz版本的Arduino Pro Mini官方引导程序，直接兼容Arduino IDE开发",
+        "预留全部Arduino标准IO引脚引出，与官方Pro Mini引脚定义完全兼容",
+        "支持自动复位下载功能，无需手动按复位键即可烧录程序"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控芯片，预烧录3.3V 8MHz版本Arduino Pro Mini引导程序，兼容Arduino开发环境",
+            "pins": [
+                {"number": "4,6,18", "name": "VCC(3.3V)"},
+                {"number": "3,5,21", "name": "GND"},
+                {"number": "29", "name": "RESET"},
+                {"number": "7", "name": "XTAL1"},
+                {"number": "8", "name": "XTAL2"},
+                {"number": "2", "name": "RXD(D0)"},
+                {"number": "3", "name": "TXD(D1)"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "19", "name": "D13/SCK"}
+            ],
+            "notes": "Arduino Pro Mini官方指定主控，3.3V下8MHz工作稳定，外设资源满足绝大多数小型项目需求"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz ±20ppm 负载电容12pF",
+            "footprint": "3225_8032Metric",
+            "quantity": 1,
+            "description": "无源晶振，为主控提供稳定的8MHz时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "频率匹配3.3V工作下ATmega328P的时钟要求，精度满足普通应用场景"
+        },
+        {
+            "id": "C1,C2",
+            "type": "CAP",
+            "value": "22pF ±5% X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载匹配电容，保证晶振可靠起振且频率精度符合要求",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ],
+            "notes": "根据所选8MHz晶振的负载电容参数选型，靠近晶振引脚放置"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF ±10% X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控数字电源去耦电容，滤除电源纹波，提高供电稳定性",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "靠近MCU VCC引脚放置"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3V 输出电流800mA",
+            "footprint": "SOT-223-3",
+            "quantity": 1,
+            "description": "线性稳压器，将4.5V~12V输入电压转换为稳定的3.3V给系统供电",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "VOUT(3.3V)"},
+                {"number": "3", "name": "VIN"}
+            ],
+            "notes": "成本低，输出电流足够支撑最小系统及小功率外接外设，外围电路简单"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF ±10% X5R 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输入滤波电容，抑制输入电压纹波，防止LDO自激",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "靠近LDO输入引脚放置"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF ±10% X5R 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输出滤波电容，保证输出3.3V电压稳定",
+            "pins": [
+                {"number": "1", "name": "VOUT(3.3V)"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "靠近LDO输出引脚放置"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，保证系统正常工作时复位引脚处于高电平",
+            "pins": [
+                {"number": "1", "name": "3.3V"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "常规上拉电阻阻值，兼容性好"
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "轻触按键 6x6x4.3mm",
+            "footprint": "SMD_TACT_6x6mm_P2.54mm",
+            "quantity": 1,
+            "description": "系统复位按键，按下时拉低复位引脚电平，实现系统硬件复位",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "贴片轻触按键，手感好，寿命长"
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF ±10% X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电容，连接串口模块DTR引脚和MCU复位引脚，实现下载程序时自动复位",
+            "pins": [
+                {"number": "1", "name": "DTR"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "无需手动按下复位键即可完成程序下载，提升开发效率"
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "1x6P 2.54mm直插排针",
+            "footprint": "PinHeader_1x06_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "串口下载&供电接口，兼容标准FTDI/CH340 USB转TTL模块引脚定义",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "CTS"},
+                {"number": "3", "name": "VCC_IN"},
+                {"number": "4", "name": "TXD"},
+                {"number": "5", "name": "RXD"},
+                {"number": "6", "name": "DTR"}
+            ],
+            "notes": "引脚顺序与官方Arduino Pro Mini下载接口完全一致，直接适配通用下载模块"
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "0Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "AVCC隔离电阻，实现数字电源和模拟电源的隔离，提高AD采样精度",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "AVCC"}
+            ],
+            "notes": "若无高精度AD采样需求，可直接用0Ω电阻短接，需要更高精度可替换为磁珠"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色 0805贴片LED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，系统供电正常时点亮，方便查看供电状态",
+            "pins": [
+                {"number": "1", "name": "ANODE(+)"},
+                {"number": "2", "name": "CATHODE(-)"}
+            ],
+            "notes": "可选元件，不需要电源指示时可留空"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源LED限流电阻，限制流过LED的电流，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "3.3V"},
+                {"number": "2", "name": "LED_ANODE"}
+            ],
+            "notes": "可根据需要调整阻值改变LED亮度"
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "绿色 0805贴片LED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "D13引脚用户LED，可通过程序控制点亮/熄灭，常用于测试和状态指示",
+            "pins": [
+                {"number": "1", "name": "ANODE(+)"},
+                {"number": "2", "name": "CATHODE(-)"}
+            ],
+            "notes": "连接到MCU D13引脚，兼容Arduino Blink例程默认引脚"
+        },
+        {
+            "id": "R4",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "D13 LED限流电阻，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "D13"},
+                {"number": "2", "name": "LED_ANODE"}
+            ],
+            "notes": "可根据需要调整阻值改变LED亮度"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "1x12P 2.54mm直插排针",
+            "footprint": "PinHeader_1x12_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "数字引脚引出接口，引出D0~D13、AREF等引脚，支持SPI、PWM等功能",
+            "pins": [{"number": "1~12", "name": "D0~D13、AREF等"}],
+            "notes": "兼容官方Arduino Pro Mini引脚定义，可直接适配通用扩展板"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "1x8P 2.54mm直插排针",
+            "footprint": "PinHeader_1x08_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "模拟引脚&电源引出接口，引出A0~A7、3.3V、GND等引脚",
+            "pins": [{"number": "1~8", "name": "A0~A7、3.3V、GND等"}],
+            "notes": "兼容官方Arduino Pro Mini引脚定义"
+        }
+    ]
+}

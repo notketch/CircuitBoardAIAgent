@@ -1,0 +1,257 @@
+{
+    "project": "arduino_minimal_system_board",
+    "requirement": "帮我设计一块 Arduino 最小系统板",
+    "assumptions": [
+        "系统工作电压5V、工作频率16MHz，完全兼容标准Arduino Uno程序生态",
+        "支持Micro USB 5V供电和6~12V外部直流供电两种供电方式",
+        "支持手动复位和串口自动复位功能，无需手动按复位键即可下载程序",
+        "采用0805贴片段+通孔封装混合设计，适合手工焊接和爱好者DIY"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PDIP",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino最小系统主控芯片，负责执行用户程序、控制外设",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "RXD"},
+                {"number": "3", "name": "TXD"},
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "22", "name": "GND"}
+            ],
+            "notes": "Arduino官方默认主控，生态完善，DIP封装可直接插面包板复用，适合DIY场景"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S_ThroughHole",
+            "quantity": 1,
+            "description": "为主控芯片提供稳定的工作时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL1_IN"},
+                {"number": "2", "name": "XTAL2_OUT"}
+            ],
+            "notes": "16MHz为Arduino标准工作频率，满足串口通信、外设驱动的时序要求"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF ±5% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配晶振参数保证振荡频率稳定",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "16MHz无源晶振典型匹配负载电容值"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF ±5% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配晶振参数保证振荡频率稳定",
+            "pins": [
+                {"number": "1", "name": "XTAL2"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "16MHz无源晶振典型匹配负载电容值"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "数字电源去耦电容，滤除VCC端高频电源噪声",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "数字电路通用去耦电容规格，抑制电源纹波效果好"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "模拟电源去耦电容，滤除AVCC端高频噪声，提升ADC采样精度",
+            "pins": [
+                {"number": "1", "name": "AVCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "模拟电路通用去耦电容规格"
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "0Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "AVCC连接电阻，连接VCC与AVCC，可替换为磁珠提升模拟电源滤波效果",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "AVCC"}
+            ],
+            "notes": "默认采用0Ω电阻兼顾成本和兼容性，使用ADC时可替换为10Ω磁珠"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB Type B母座",
+            "footprint": "Micro-USB_B_ThroughHole_5P",
+            "quantity": 1,
+            "description": "5V供电输入接口，可直接连接普通手机充电器、数据线供电",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V_IN)"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "5", "name": "GND"}
+            ],
+            "notes": "通用Micro USB接口，兼容性强，配件易获取"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "线性稳压芯片，将6~12V直流输入稳压为5V给系统供电",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "VOUT(5V_OUT)"},
+                {"number": "3", "name": "VIN(6~12V_IN)"}
+            ],
+            "notes": "常用5V线性稳压芯片，最大输出电流1A，外围电路简单，成本低，满足最小系统及普通外设供电需求"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF ±10% X7R 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压芯片输入滤波电容，抑制输入电压纹波，防止稳压芯片自激",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "线性稳压芯片输入侧典型滤波参数"
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "10uF ±10% X7R 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压芯片输出滤波电容，稳定输出5V电压，降低输出纹波",
+            "pins": [
+                {"number": "1", "name": "VOUT"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "线性稳压芯片输出侧典型滤波参数"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "2.54mm 1x2P排针",
+            "footprint": "1x02_P2.54mm",
+            "quantity": 1,
+            "description": "外部直流电源输入接口，支持6~12V直流电源输入",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "标准2.54mm间距，方便连接锂电池、电源适配器等外部电源"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，维持RESET引脚常态高电平，保证主控正常工作",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "VCC"}
+            ],
+            "notes": "复位电路常用上拉电阻阻值"
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "6x6mm轻触按键",
+            "footprint": "6x6mm_ThroughHole_4P",
+            "quantity": 1,
+            "description": "手动复位按键，按下时将RESET引脚拉低，触发主控系统复位",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "常用轻触按键规格，手感好，寿命长，适合手工焊接"
+        },
+        {
+            "id": "C7",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电容，配合USB转串口模块的DTR信号实现下载程序时自动复位主控",
+            "pins": [
+                {"number": "1", "name": "DTR"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "Arduino官方自动复位电路标准参数，无需手动按复位键即可下载程序"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 1x3P排针",
+            "footprint": "1x03_P2.54mm",
+            "quantity": 1,
+            "description": "UART串口引出接口，用于程序下载和串口调试",
+            "pins": [
+                {"number": "1", "name": "TXD"},
+                {"number": "2", "name": "RXD"},
+                {"number": "3", "name": "GND"}
+            ],
+            "notes": "标准2.54mm间距，方便连接杜邦线和USB转串口模块"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色0805发光二极管",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，系统上电后点亮，指示电源正常",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ],
+            "notes": "常用红色LED，亮度适中，功耗低"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LED限流电阻，限制LED工作电流在安全范围，防止烧毁",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "LED_ANODE"}
+            ],
+            "notes": "5V供电下红色LED典型限流电阻值，工作电流约10mA，亮度合适"
+        }
+    ]
+}

@@ -1,0 +1,174 @@
+# model: ByteDance-volcengine/Doubao-Seed-2.0-pro
+{
+  "project": "arduino_minimal_system",
+  "requirement": "帮我设计一块 Arduino 最小系统板",
+  "assumptions": [
+    "采用DIP封装主控，方便面包板原型开发",
+    "预烧录Arduino Uno官方Bootloader，支持Arduino IDE直接开发",
+    "集成USB转串口电路，支持USB供电、程序下载和串口调试",
+    "保留ISP下载接口，支持Bootloader烧录和离线下载"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-PU",
+      "footprint": "DIP-28_W7.62mm",
+      "quantity": 1,
+      "description": "系统主控芯片，运行Arduino固件和用户程序",
+      "pins": [
+        {"number": "1", "name": "RESET"},
+        {"number": "2", "name": "RXD"},
+        {"number": "3", "name": "TXD"},
+        {"number": "7", "name": "VCC"},
+        {"number": "8", "name": "GND"},
+        {"number": "9", "name": "XTAL1"},
+        {"number": "10", "name": "XTAL2"},
+        {"number": "20", "name": "AVCC"},
+        {"number": "22", "name": "AGND"}
+      ],
+      "notes": "Arduino Uno官方同款主控，兼容性好，DIP封装适合手工焊接和原型验证"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz ±20ppm 18pF",
+      "footprint": "HC-49S_TH",
+      "quantity": 1,
+      "description": "为主控提供稳定的系统时钟",
+      "pins": [
+        {"number": "1", "name": "XTAL_IN"},
+        {"number": "2", "name": "XTAL_OUT"}
+      ],
+      "notes": "Arduino官方标准主频，满足UART、SPI等外设的时序要求，兼容性好"
+    },
+    {
+      "id": "C1,C2",
+      "type": "CAP_CERAMIC",
+      "value": "22pF ±5% 50V",
+      "footprint": "0805_2012Metric",
+      "quantity": 2,
+      "description": "晶振负载匹配电容，保证晶振稳定起振",
+      "pins": [
+        {"number": "1", "name": "PIN1"},
+        {"number": "2", "name": "PIN2"}
+      ],
+      "notes": "匹配16MHz晶振的负载电容参数，起振稳定性好"
+    },
+    {
+      "id": "C3,C4",
+      "type": "CAP_CERAMIC",
+      "value": "100nF ±10% 50V",
+      "footprint": "0805_2012Metric",
+      "quantity": 2,
+      "description": "电源去耦电容，滤除电源高频噪声",
+      "pins": [
+        {"number": "1", "name": "VCC"},
+        {"number": "2", "name": "GND"}
+      ],
+      "notes": "分别接在VCC和AVCC引脚附近，抑制电源纹波，提升系统稳定性"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ ±5% 1/8W",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻，防止系统误复位",
+      "pins": [
+        {"number": "1", "name": "VCC"},
+        {"number": "2", "name": "RESET"}
+      ],
+      "notes": "常用上拉电阻值，兼顾低功耗和抗干扰能力"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH_TACT",
+      "value": "6*6*5mm 轻触按键",
+      "footprint": "TH_T6x6mm",
+      "quantity": 1,
+      "description": "手动复位按键，按下时拉低复位引脚触发系统复位",
+      "pins": [
+        {"number": "1", "name": "RESET"},
+        {"number": "2", "name": "GND"}
+      ],
+      "notes": "常用直插轻触按键，手感好，寿命长，方便手工焊接"
+    },
+    {
+      "id": "J1",
+      "type": "HEADER",
+      "value": "2x3P 2.54mm 直插排针",
+      "footprint": "DIP_2x3_P2.54mm",
+      "quantity": 1,
+      "description": "ISP程序下载接口，支持烧录Bootloader和离线下载程序",
+      "pins": [
+        {"number": "1", "name": "MISO"},
+        {"number": "2", "name": "VCC"},
+        {"number": "3", "name": "SCK"},
+        {"number": "4", "name": "MOSI"},
+        {"number": "5", "name": "RESET"},
+        {"number": "6", "name": "GND"}
+      ],
+      "notes": "标准AVR ISP接口，兼容通用下载器"
+    },
+    {
+      "id": "U2",
+      "type": "USB_TO_UART",
+      "value": "CH340C",
+      "footprint": "SOP-16_150mil",
+      "quantity": 1,
+      "description": "USB转串口芯片，实现USB到UART的转换，支持程序下载和串口调试",
+      "pins": [
+        {"number": "4", "name": "VCC"},
+        {"number": "1,16", "name": "GND"},
+        {"number": "2", "name": "UD-"},
+        {"number": "3", "name": "UD+"},
+        {"number": "9", "name": "TXD"},
+        {"number": "10", "name": "RXD"},
+        {"number": "13", "name": "DTR"}
+      ],
+      "notes": "内置晶振，外围电路简单，成本低，兼容性好，支持Windows/Mac/Linux系统"
+    },
+    {
+      "id": "C5",
+      "type": "CAP_CERAMIC",
+      "value": "100nF ±10% 50V",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "自动复位耦合电容，实现下载时自动复位主控进入Bootloader",
+      "pins": [
+        {"number": "1", "name": "DTR"},
+        {"number": "2", "name": "RESET"}
+      ],
+      "notes": "配合CH340的DTR信号实现免手动复位下载，提升开发效率"
+    },
+    {
+      "id": "J2",
+      "type": "USB_CONNECTOR",
+      "value": "Type-C 16P 直插母座",
+      "footprint": "TH_Type-C_16P",
+      "quantity": 1,
+      "description": "USB供电和通信接口，为系统提供5V电源，同时连接电脑进行程序下载和调试",
+      "pins": [
+        {"number": "A1,A12,B1,B12", "name": "GND"},
+        {"number": "A4,A9,B4,B9", "name": "VBUS"},
+        {"number": "A6", "name": "D-"},
+        {"number": "A7", "name": "D+"}
+      ],
+      "notes": "Type-C接口支持正反插，通用性强，适合当前主流设备"
+    },
+    {
+      "id": "R2,R3",
+      "type": "RES",
+      "value": "22Ω ±5% 1/8W",
+      "footprint": "0805_2012Metric",
+      "quantity": 2,
+      "description": "USB信号线阻抗匹配电阻，提升信号完整性",
+      "pins": [
+        {"number": "1", "name": "HOST_SIDE"},
+        {"number": "2", "name": "CH340_SIDE"}
+      ],
+      "notes": "匹配USB 2.0信号线阻抗，减少信号反射，提升通信稳定性"
+    }
+  ]
+}

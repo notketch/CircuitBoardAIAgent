@@ -1,0 +1,132 @@
+{
+  "project": "Arduino最小系统板",
+  "requirement": "帮我设计一块 Arduino 最小系统板",
+  "assumptions": [
+    "采用ATmega328P作为主控，预烧录Arduino Uno引导程序",
+    "采用5V供电，无源器件使用0805贴片封装",
+    "预留常用IO接口及ISP程序下载接口"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-PU",
+      "footprint": "DIP-28",
+      "quantity": 1,
+      "description": "Arduino兼容8位主控芯片",
+      "pins": [{"number": null, "name": "全功能引脚"}]
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "HC-49S",
+      "quantity": 1,
+      "description": "系统主时钟晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源去耦电容"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源滤波电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "复位电路上拉电阻"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "220Ω",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源LED限流电阻"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源状态指示灯"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触开关",
+      "footprint": "6x6x5mm DIP",
+      "quantity": 1,
+      "description": "系统复位按键"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "Type-C母座",
+      "footprint": "SMD 16P",
+      "quantity": 1,
+      "description": "5V供电输入接口"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "2.54mm 8P",
+      "footprint": "DIP直插",
+      "quantity": 1,
+      "description": "数字IO接口排针"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "2.54mm 6P",
+      "footprint": "DIP直插",
+      "quantity": 1,
+      "description": "模拟IO接口排针"
+    },
+    {
+      "id": "J4",
+      "type": "HEADER",
+      "value": "2.54mm 6P",
+      "footprint": "DIP直插",
+      "quantity": 1,
+      "description": "电源及串口接口排针"
+    },
+    {
+      "id": "J5",
+      "type": "HEADER",
+      "value": "2.54mm 2x3P",
+      "footprint": "DIP直插",
+      "quantity": 1,
+      "description": "ISP程序下载接口排针"
+    }
+  ]
+}

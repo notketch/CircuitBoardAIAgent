@@ -1,0 +1,195 @@
+{
+    "project": "arduino_pro_mini_3v3_8mhz_minimal",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "采用外部8MHz晶振提供时钟，精度高于内部RC振荡器，满足UART等通信时序要求",
+        "预留2x3 2.54mm间距串口烧录接口，需外接USB转TTL模块完成程序烧录及串口通信",
+        "支持3.3V直接供电或5V输入通过板载LDO降压供电，输入电压范围3.4V~6V",
+        "主控芯片预烧录Arduino Pro Mini 3.3V/8MHz版本引导程序，可直接通过Arduino IDE开发",
+        "全部采用贴片器件，板型尺寸与官方Arduino Pro Mini一致"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，运行Arduino固件",
+            "pins": [
+                {"number": "4", "name": "VCC(数字电源)"},
+                {"number": "6", "name": "GND(数字地)"},
+                {"number": "7", "name": "XTAL1(晶振输入)"},
+                {"number": "8", "name": "XTAL2(晶振输出)"},
+                {"number": "18", "name": "AVCC(模拟电源)"},
+                {"number": "29", "name": "RESET(复位引脚)"}
+            ],
+            "notes": "预烧录3.3V/8MHz Arduino bootloader，兼容标准Arduino Pro Mini生态，32KB Flash、2KB SRAM、1KB EEPROM资源满足多数开发需求"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "MIC5205-3.3BS",
+            "footprint": "SOT-23-3",
+            "quantity": 1,
+            "description": "低压差线性稳压器，将输入的5V电压转换为稳定的3.3V给系统供电",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "VIN(5V输入)"},
+                {"number": "3", "name": "VOUT(3.3V输出)"}
+            ],
+            "notes": "低压差仅160mV@100mA，静态电流低至150uA，转换效率高，适合低功耗场景，150mA输出电流满足系统负载需求"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz ±20ppm 负载电容12pF",
+            "footprint": "3225_8065Metric",
+            "quantity": 1,
+            "description": "为MCU提供稳定的8MHz外部时钟源",
+            "pins": [
+                {"number": "1", "name": "INPUT"},
+                {"number": "2", "name": "OUTPUT"}
+            ],
+            "notes": "频率精度满足UART串口通信无错码的时序要求"
+        },
+        {
+            "id": "C1/C2",
+            "type": "CAP",
+            "value": "22pF ±5% 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载匹配电容，保证晶振可靠起振、频率准确",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ],
+            "notes": "容值根据所选晶振的负载电容参数匹配，适配12pF负载晶振"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "10uF ±10% 16V X5R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输入滤波电容，平滑输入电压，抑制纹波和尖峰",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF ±10% 16V X5R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输出滤波电容，保证3.3V供电电压稳定",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "100nF ±10% 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU数字电源去耦电容，滤除高频电源噪声",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF ±10% 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电容，连接串口DTR引脚与MCU复位引脚，烧录时自动触发复位",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C7",
+            "type": "CAP",
+            "value": "100nF ±10% 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU模拟电源去耦电容，降低电源噪声对ADC采样精度的影响",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，保证MCU正常工作时复位引脚处于高电平",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色 0805 发光二极管",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，上电点亮指示系统供电正常",
+            "pins": [
+                {"number": "1", "name": "ANODE(阳极)"},
+                {"number": "2", "name": "CATHODE(阴极)"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "PUSH_BUTTON",
+            "value": "3x6x2.5mm 轻触按键",
+            "footprint": "3x6mm_SMD_2P",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚触发MCU系统复位",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "2.54mm 2x3 立式排针",
+            "footprint": "2x3_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "串口烧录及供电接口，支持外接USB转TTL模块烧录程序、串口通信及供电",
+            "pins": [
+                {"number": "1", "name": "DTR"},
+                {"number": "2", "name": "TXD"},
+                {"number": "3", "name": "RXD"},
+                {"number": "4", "name": "VCC"},
+                {"number": "5", "name": "GND"},
+                {"number": "6", "name": "RST"}
+            ],
+            "notes": "引脚定义与官方Arduino Pro Mini完全兼容"
+        }
+    ]
+}

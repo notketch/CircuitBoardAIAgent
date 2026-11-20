@@ -1,0 +1,156 @@
+{
+    "project": "arduino_minimal_with_power_led",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "主控采用预烧录Arduino UNO bootloader的ATmega328P DIP封装芯片",
+        "采用Type-C接口5V供电，无需额外电平转换",
+        "所有直插元件引脚间距为2.54mm，适配面包板调试",
+        "电源指示LED串联限流电阻后接5V电源轨，通电即亮"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino主控芯片，执行用户编写的程序",
+            "pins": [
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "1", "name": "RESET"},
+                {"number": "20", "name": "AVCC"}
+            ],
+            "notes": "标准Arduino UNO主控芯片，预烧录bootloader后可直接通过Arduino IDE下载程序"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S",
+            "quantity": 1,
+            "description": "主控外部时钟源，提供稳定的工作频率",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "Arduino官方推荐的16MHz工作主频晶振"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载电容，保证振荡频率稳定",
+            "pins": [
+                {"number": "1", "name": "POS"},
+                {"number": "2", "name": "NEG"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，防止主控误复位",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "轻触开关",
+            "footprint": "DIP-6x6mm_H5mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下拉低复位引脚实现主控重启",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Type-C 16Pin卧插",
+            "footprint": "USB-C-16P-HORIZONTAL",
+            "quantity": 1,
+            "description": "5V电源输入接口，为整个系统供电",
+            "pins": [
+                {"number": "A1/B1/A9/B9", "name": "VBUS(5V)"},
+                {"number": "A4/B4/A12/B12", "name": "GND"}
+            ],
+            "notes": "通用Type-C接口，适配绝大多数消费电子充电线"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控VCC去耦电容，滤除电源高频噪声",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C4",
+            "type": "CAP_ELECTROLYTIC",
+            "value": "10uF/16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源输入滤波电容，稳定输入电压抑制浪涌",
+            "pins": [
+                {"number": "1", "name": "VBUS"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源LED限流电阻，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "5V"},
+                {"number": "2", "name": "LED_ANODE"}
+            ],
+            "notes": "5V供电下红色LED的典型限流电阻，工作电流约10mA，亮度适中"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源状态指示LED，系统通电后点亮",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE(GND)"}
+            ]
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 6Pin排针",
+            "footprint": "1X06_2.54MM",
+            "quantity": 1,
+            "description": "ISP程序下载接口，可烧录bootloader和用户程序",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ]
+        }
+    ]
+}

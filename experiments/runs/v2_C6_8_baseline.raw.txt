@@ -1,0 +1,93 @@
+{
+    "project": "Arduino最小系统板（带电源指示）",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "主控采用ATmega328P，兼容Arduino Uno bootloader",
+        "电源输入为5V直流",
+        "时钟采用16MHz无源晶振",
+        "阻容元件优先选用0805贴片封装"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_2.54mm",
+            "quantity": 1,
+            "description": "8位AVR微控制器，兼容Arduino",
+            "notes": "需预烧录Arduino Uno bootloader"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S",
+            "quantity": 1,
+            "description": "无源晶振，系统时钟源"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "晶振负载电容"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "晶振负载电容"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "MCU电源去耦电容"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "电源状态指示"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "电源LED限流电阻"
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "1x6",
+            "footprint": "2.54mm_1x6_pth",
+            "quantity": 1,
+            "description": "ISP程序烧录接口"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "1x2",
+            "footprint": "2.54mm_1x2_pth",
+            "quantity": 1,
+            "description": "5V电源输入接口"
+        }
+    ]
+}

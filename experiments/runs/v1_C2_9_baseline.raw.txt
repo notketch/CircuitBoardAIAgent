@@ -1,0 +1,259 @@
+{
+    "project": "arduino_nano_compatible_development_board",
+    "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+    "assumptions": [
+        "兼容官方Arduino Nano引脚排布与电气参数，可直接使用所有Nano适配扩展板",
+        "采用Mini USB接口实现供电与串口程序下载，集成CH340G USB转串口芯片",
+        "支持双电源输入：USB 5V供电、外接7~12V DC电源输入",
+        "板载5V/3.3V电源输出、电源指示灯、D13用户指示灯、手动复位按键",
+        "主控预烧录官方Arduino Nano Bootloader，可直接通过Arduino IDE开发"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，运行Arduino程序",
+            "pins": [
+                {"number": "21", "name": "VCC(5V)"},
+                {"number": "22", "name": "GND"},
+                {"number": "20", "name": "RESET"},
+                {"number": "23", "name": "XTAL1"},
+                {"number": "24", "name": "XTAL2"},
+                {"number": "18", "name": "UART_RX/D0"},
+                {"number": "19", "name": "UART_TX/D1"},
+                {"number": "4", "name": "SCK/D13"}
+            ],
+            "notes": "官方Arduino Nano同款主控，兼容性最佳"
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340G",
+            "footprint": "SOP-16_150mil",
+            "quantity": 1,
+            "description": "USB转TTL串口芯片，实现程序下载与串口通信",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "TXD"},
+                {"number": "4", "name": "RXD"},
+                {"number": "9", "name": "USB_D+"},
+                {"number": "10", "name": "USB_D-"},
+                {"number": "13", "name": "RTS"}
+            ],
+            "notes": "高性价比USB转串口方案，全平台驱动支持完善"
+        },
+        {
+            "id": "U3",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "5V线性稳压器，将外接7~12V输入稳压到5V给系统供电",
+            "pins": [
+                {"number": "1", "name": "VIN(7~12V)"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT(5V)"}
+            ],
+            "notes": "最大输出1A电流，满足板载电路及外接小功率外设供电需求"
+        },
+        {
+            "id": "U4",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "3.3V线性稳压器，将5V输入稳压到3.3V对外输出",
+            "pins": [
+                {"number": "1", "name": "VIN(5V)"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT(3.3V)"}
+            ],
+            "notes": "最大输出800mA电流，支持常用3.3V传感器/外设供电"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S-ThroughHole",
+            "quantity": 1,
+            "description": "主时钟晶振，为ATmega328P提供工作时钟",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "匹配Arduino Nano标准时钟频率，保证串口通信、外设时序准确"
+        },
+        {
+            "id": "Y2",
+            "type": "CRYSTAL",
+            "value": "12MHz",
+            "footprint": "HC-49S-ThroughHole",
+            "quantity": 1,
+            "description": "CH340G工作时钟晶振",
+            "pins": [
+                {"number": "1", "name": "XI"},
+                {"number": "2", "name": "XO"}
+            ]
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 4,
+            "description": "晶振负载电容，匹配16MHz/12MHz晶振参数",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 4,
+            "description": "电源去耦电容，就近放置在每个IC电源引脚旁，滤除电源纹波",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 3,
+            "description": "电源稳压滤波电容，分别放置在三个稳压器的输入输出端",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻，保证MCU常态下复位引脚为高电平",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "22Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "USB数据线串联匹配电阻，减少信号反射",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "220Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "LED限流电阻，保护电源指示灯和D13指示灯",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "D1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，上电时常亮",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ]
+        },
+        {
+            "id": "D2",
+            "type": "LED",
+            "value": "绿色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "D13用户指示灯，连接到MCU的D13引脚，可程序控制亮灭",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ]
+        },
+        {
+            "id": "D3",
+            "type": "DIODE",
+            "value": "1N5819",
+            "footprint": "SMA",
+            "quantity": 1,
+            "description": "外接电源输入反接保护二极管，防止电源接反烧毁电路",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "轻触按键",
+            "footprint": "6x6mm_Vertical_ThroughHole",
+            "quantity": 1,
+            "description": "手动复位按键，按下时复位MCU",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Mini USB B型",
+            "footprint": "ThroughHole",
+            "quantity": 1,
+            "description": "USB接口，用于5V供电和程序下载/串口通信",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V)"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "4", "name": "ID"},
+                {"number": "5", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 15P直插排针",
+            "footprint": "ThroughHole",
+            "quantity": 2,
+            "description": "两侧IO引脚引出排针，兼容原版Arduino Nano引脚定义",
+            "pins": []
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "2.54mm 2P直插排针",
+            "footprint": "ThroughHole",
+            "quantity": 1,
+            "description": "外接电源输入引脚，支持7~12V DC输入",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ]
+        }
+    ]
+}

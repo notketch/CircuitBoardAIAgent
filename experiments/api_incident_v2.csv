@@ -1,0 +1,103 @@
+﻿version,case_id,rep,temperature,tag,raw_parse,stripped_parse,schema_valid,coverage_ok,api_failed,truncated,error_type,error_detail,finish_reason,latency_ms,prompt_tokens,completion_tokens,model,timestamp
+2,C4,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:12:40,Error code: 404,,75819,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:12:40,Error code: 404,,75912,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:13:11,Error code: 404,,30461,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:13:11,Error code: 404,,30467,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:13:41,Error code: 404,,30461,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:13:41,Error code: 404,,30487,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:14:12,Error code: 404,,30444,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:14:12,Error code: 404,,30461,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:14:42,Error code: 404,,30687,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:14:42,Error code: 404,,30699,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:17:12,"Error code: 401 - Authentication Error, ",,150121,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,1,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:17:43,Request timed out.,,180555,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,2,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:18:49,"Error code: 401 - Authentication Error, All connection attempts failed",,65942,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:18:54,Error code: 502,,101245,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,3,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:19:23,Error code: 404,,33858,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,1,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:19:24,Error code: 404,,30456,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:19:53,Error code: 404,,30450,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,2,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:19:55,Error code: 404,,30707,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:20:24,Error code: 404,,30500,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,3,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:20:25,Error code: 404,,30492,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:20:54,Error code: 404,,30492,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:20:56,Error code: 404,,30565,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:21:25,Error code: 404,,30729,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:21:26,Error code: 404,,30480,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:21:55,Error code: 404,,30585,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:21:57,Error code: 404,,30515,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:22:26,Error code: 404,,30583,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:22:27,Error code: 404,,30469,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:22:57,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30568,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:22:58,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30533,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,1,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:23:27,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30608,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:23:29,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30869,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,2,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:23:58,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30722,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:23:59,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30600,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,3,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:24:29,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30695,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,1,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:24:30,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30653,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:24:59,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30601,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,2,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:25:01,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30656,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:25:30,Error code: 404,,30599,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,3,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:25:31,Error code: 404,,30618,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:26:00,Error code: 404,,30432,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:26:02,Error code: 404,,30531,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:26:31,Error code: 404,,30546,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:26:33,Error code: 404,,30477,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:27:01,Error code: 404,,30468,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:27:03,Error code: 404,,30544,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:27:32,Error code: 404,,30530,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:27:34,Error code: 404,,30510,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:28:02,Error code: 404,,30477,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:28:04,Error code: 404,,30496,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:28:35,Error code: 404,,30446,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:12:40,Error code: 404,,75912,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:13:11,Error code: 404,,30467,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:13:41,Error code: 404,,30461,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:14:12,Error code: 404,,30461,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C1,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:14:42,Error code: 404,,30687,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,1,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:17:43,Request timed out.,,180555,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,2,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:18:49,"Error code: 401 - Authentication Error, All connection attempts failed",,65942,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,3,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:19:23,Error code: 404,,33858,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:19:53,Error code: 404,,30450,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:20:24,Error code: 404,,30500,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:20:54,Error code: 404,,30492,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:21:25,Error code: 404,,30729,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:21:55,Error code: 404,,30585,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:22:26,Error code: 404,,30583,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C2,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:22:57,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30568,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,1,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:23:27,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30608,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,2,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:23:58,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30722,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,3,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:24:29,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30695,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:24:59,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30601,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:25:30,Error code: 404,,30599,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:26:00,Error code: 404,,30432,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:26:31,Error code: 404,,30546,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:27:01,Error code: 404,,30468,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:27:32,Error code: 404,,30530,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C3,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:28:02,Error code: 404,,30477,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:12:40,Error code: 404,,75819,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:13:11,Error code: 404,,30461,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:13:41,Error code: 404,,30487,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:14:12,Error code: 404,,30444,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:14:42,Error code: 404,,30699,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:17:12,"Error code: 401 - Authentication Error, ",,150121,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C4,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:18:54,Error code: 502,,101245,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,1,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:19:24,Error code: 404,,30456,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,2,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:19:55,Error code: 404,,30707,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,3,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:20:25,Error code: 404,,30492,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:20:56,Error code: 404,,30565,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:21:26,Error code: 404,,30480,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:21:57,Error code: 404,,30515,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:22:27,Error code: 404,,30469,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:22:58,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30533,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:23:29,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30869,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C5,10,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:23:59,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30600,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,1,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:24:30,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30653,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,2,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:25:01,"Error code: 401 - Authentication Error, The column `LiteLLM_TeamMembership.total_spend` does not exist in the current da",,30656,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,3,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:25:31,Error code: 404,,30618,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,4,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:26:02,Error code: 404,,30531,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,5,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:26:33,Error code: 404,,30477,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,6,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:27:03,Error code: 404,,30544,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,7,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:27:34,Error code: 404,,30510,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,8,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:28:04,Error code: 404,,30496,,,ByteDance-volcengine/Doubao-Seed-2.0-pro
+2,C6,9,0.2,baseline,0,0,0,0,1,0,API_ERROR,2026-11-20 18:28:35,Error code: 404,,30446,,,ByteDance-volcengine/Doubao-Seed-2.0-pro

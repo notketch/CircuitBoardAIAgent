@@ -1,0 +1,263 @@
+{
+    "project": "arduino_uno_minimal_ch340g",
+    "requirement": "帮我设计一块 Arduino Uno 最小系统板，但 USB 转串口芯片用 CH340G 代替 FT232RL",
+    "assumptions": [
+        "采用USB Type-B接口供电，输入电压为5V，无需额外外置电源即可工作",
+        "ATmega328P预烧录Arduino Uno官方Bootloader，可直接通过USB下载程序",
+        "兼容Arduino Uno标准引脚定义，引出全部数字IO、模拟IO、电源引脚及ISP烧录接口",
+        "包含自动复位电路，无需手动按下复位键即可下载程序",
+        "板载电源指示灯和D13用户指示灯，符合常规Arduino使用习惯"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "主控微控制器，运行Arduino应用程序",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "RXD/D0"},
+                {"number": "3", "name": "TXD/D1"},
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "19", "name": "SCLK/D13"}
+            ],
+            "notes": "预烧录Arduino Uno官方Bootloader，完全兼容官方开发生态"
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340G",
+            "footprint": "SOP-16_150mil",
+            "quantity": 1,
+            "description": "USB转串口芯片，实现PC与主控的串口通信、程序下载功能",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "TXD"},
+                {"number": "3", "name": "RXD"},
+                {"number": "4", "name": "V3(3.3V_OUT)"},
+                {"number": "6", "name": "UD-"},
+                {"number": "7", "name": "UD+"},
+                {"number": "9", "name": "XI"},
+                {"number": "10", "name": "XO"},
+                {"number": "13", "name": "DTR#"},
+                {"number": "16", "name": "VCC"}
+            ],
+            "notes": "替代FT232RL的高性价比方案，驱动兼容性好，广泛应用于国产Arduino兼容板"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm 20pF",
+            "footprint": "HC-49S_THT",
+            "quantity": 1,
+            "description": "ATmega328P外部时钟源，提供系统工作时钟",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "Y2",
+            "type": "CRYSTAL",
+            "value": "12MHz ±20ppm 20pF",
+            "footprint": "HC-49S_THT",
+            "quantity": 1,
+            "description": "CH340G外部时钟源，提供USB通信所需时钟",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C1",
+            "type": "CAP_CERAMIC",
+            "value": "22pF ±5% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "16MHz晶振负载电容",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C2",
+            "type": "CAP_CERAMIC",
+            "value": "22pF ±5% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "16MHz晶振负载电容",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C3",
+            "type": "CAP_CERAMIC",
+            "value": "22pF ±5% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "12MHz晶振负载电容",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C4",
+            "type": "CAP_CERAMIC",
+            "value": "22pF ±5% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "12MHz晶振负载电容",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C5",
+            "type": "CAP_CERAMIC",
+            "value": "100nF ±10% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "ATmega328P电源去耦电容，滤除电源噪声",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C6",
+            "type": "CAP_CERAMIC",
+            "value": "100nF ±10% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340G电源去耦电容，滤除电源噪声",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C7",
+            "type": "CAP_CERAMIC",
+            "value": "10uF ±10% 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "系统主电源滤波电容，稳定电源电压",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C8",
+            "type": "CAP_CERAMIC",
+            "value": "100nF ±10% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电路电容，连接CH340G DTR引脚和MCU RESET引脚，实现下载时自动复位",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C9",
+            "type": "CAP_CERAMIC",
+            "value": "100nF ±10% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340G内置3.3V LDO输出滤波电容",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU复位引脚上拉电阻，保证常态下复位引脚为高电平",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "D13用户指示灯限流电阻",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "RED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，上电时常亮",
+            "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "YELLOW",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "D13引脚用户指示灯，可通过程序控制亮灭",
+            "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+        },
+        {
+            "id": "SW1",
+            "type": "TACT_SWITCH",
+            "value": "6x6x5mm",
+            "footprint": "TACTILE_6X6MM_THT",
+            "quantity": 1,
+            "description": "手动复位按键，按下后复位主控",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "USB Type-B Female",
+            "footprint": "USB_B_FEMALE_THT",
+            "quantity": 1,
+            "description": "USB供电和通信接口，用于连接PC",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "4", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J2",
+            "type": "PIN_HEADER",
+            "value": "2x3 2.54mm",
+            "footprint": "PIN_HEADER_2X3_2.54MM_THT",
+            "quantity": 1,
+            "description": "ISP烧录接口，用于烧录Bootloader或离线下载程序",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J3",
+            "type": "PIN_HEADER",
+            "value": "1x15 2.54mm",
+            "footprint": "PIN_HEADER_1X15_2.54MM_THT",
+            "quantity": 1,
+            "description": "引出数字IO口D0~D13 + GND，兼容Arduino Uno标准定义",
+            "pins": [{"number": "1~15", "name": "D0~D13/GND"}]
+        },
+        {
+            "id": "J4",
+            "type": "PIN_HEADER",
+            "value": "1x6 2.54mm",
+            "footprint": "PIN_HEADER_1X6_2.54MM_THT",
+            "quantity": 1,
+            "description": "引出模拟IO口A0~A5，兼容Arduino Uno标准定义",
+            "pins": [{"number": "1~6", "name": "A0~A5"}]
+        },
+        {
+            "id": "J5",
+            "type": "PIN_HEADER",
+            "value": "1x6 2.54mm",
+            "footprint": "PIN_HEADER_1X6_2.54MM_THT",
+            "quantity": 1,
+            "description": "引出电源引脚，包含VIN、5V、3.3V、GND等",
+            "pins": [{"number": "1~6", "name": "VIN/5V/3.3V/GND*3"}]
+        }
+    ]
+}

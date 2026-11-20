@@ -1,0 +1,239 @@
+{
+    "project": "esp32_wroom32_minimal_system_board",
+    "requirement": "帮我设计一块基于 ESP32-WROOM-32 的最小系统板",
+    "assumptions": [
+        "采用Type-C USB接口供电及串口通信，输入供电电压5V",
+        "集成CH340C USB转串口芯片及自动下载电路，无需手动操作BOOT/复位键即可下载固件",
+        "引出所有可用GPIO引脚供二次开发",
+        "板载电源指示灯，方便判断供电状态"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU_MODULE",
+            "value": "ESP32-WROOM-32",
+            "footprint": "ESP32-WROOM-32_38P_P2.54mm",
+            "quantity": 1,
+            "description": "Wi-Fi/BLE双模主控模块，内置4MB Flash、40MHz晶振，是系统核心控制器",
+            "pins": [
+                {"number": "1", "name": "VCC3.3"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "EN"},
+                {"number": "4", "name": "GPIO0"},
+                {"number": "27", "name": "TXD0"},
+                {"number": "28", "name": "RXD0"}
+            ],
+            "notes": "乐鑫官方成熟模块，性能稳定、出货量大、生态完善，适合通用物联网开发场景"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "USB Type-C 16P卧贴",
+            "footprint": "Type-C-16P_SMT_H2.4mm",
+            "quantity": 1,
+            "description": "系统供电接口和USB通信接口，支持正反插",
+            "pins": [
+                {"number": "A1/A12/B1/B12", "name": "GND"},
+                {"number": "A4/A9/B4/B9", "name": "VBUS"},
+                {"number": "A6", "name": "D+"},
+                {"number": "A7", "name": "D-"}
+            ],
+            "notes": "目前消费电子主流接口，通用性强，使用方便"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "线性稳压器，将USB输入的5V转换为3.3V给整个系统供电",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "VOUT(3.3V)"},
+                {"number": "3", "name": "VIN(5V)"}
+            ],
+            "notes": "最大输出电流1A，可覆盖ESP32峰值工作电流需求，电路简单、成本低、稳定性高"
+        },
+        {
+            "id": "U3",
+            "type": "USB_TO_UART",
+            "value": "CH340C",
+            "footprint": "SOP-16",
+            "quantity": 1,
+            "description": "USB转串口芯片，实现PC与ESP32的串口通信，支持固件下载和串口调试",
+            "pins": [
+                {"number": "4", "name": "GND"},
+                {"number": "16", "name": "VCC"},
+                {"number": "2", "name": "UD-"},
+                {"number": "3", "name": "UD+"},
+                {"number": "12", "name": "TXD"},
+                {"number": "13", "name": "RXD"},
+                {"number": "10", "name": "DTR"},
+                {"number": "9", "name": "RTS"}
+            ],
+            "notes": "内置晶振，无需外接晶振元件，外围电路简单，兼容性好，成本极低"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "10uF 10V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "AMS1117输入滤波电容，滤除5V输入纹波",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "10uF 10V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "AMS1117输出滤波电容，保证3.3V输出稳定",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "ESP32模块电源去耦电容，滤除高频噪声",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "100nF 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340C电源去耦电容，保证芯片稳定工作",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "1uF 10V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "EN引脚滤波电容，配合上拉电阻实现上电自动复位，提高复位可靠性",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "EN引脚上拉电阻，保证ESP32正常运行时EN引脚处于高电平",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "GPIO0引脚上拉电阻，默认状态下GPIO0为高电平，ESP32从Flash启动",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R4",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340 TXD引脚串阻，起到信号隔离和保护作用",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R5",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340 RXD引脚串阻，起到信号隔离和保护作用",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R6",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "DTR信号限流电阻，连接到自动下载三极管基极",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R7",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "RTS信号限流电阻，连接到自动下载三极管基极",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R8",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻，防止LED过流烧毁",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "Q1",
+            "type": "TRANSISTOR",
+            "value": "MMBT3904 NPN",
+            "footprint": "SOT-23",
+            "quantity": 1,
+            "description": "自动下载电路控制管，配合RTS信号控制GPIO0电平",
+            "pins": [{"number": "1", "name": "E"}, {"number": "2", "name": "B"}, {"number": "3", "name": "C"}]
+        },
+        {
+            "id": "Q2",
+            "type": "TRANSISTOR",
+            "value": "MMBT3904 NPN",
+            "footprint": "SOT-23",
+            "quantity": 1,
+            "description": "自动下载电路控制管，配合DTR信号控制EN引脚电平",
+            "pins": [{"number": "1", "name": "E"}, {"number": "2", "name": "B"}, {"number": "3", "name": "C"}]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "6*6*5mm 轻触按键",
+            "footprint": "KEY-6x6x5_SMT",
+            "quantity": 1,
+            "description": "手动复位按键，按下后拉低EN引脚实现ESP32硬件复位",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "SW2",
+            "type": "SWITCH",
+            "value": "6*6*5mm 轻触按键",
+            "footprint": "KEY-6x6x5_SMT",
+            "quantity": 1,
+            "description": "BOOT按键，按下后拉低GPIO0，配合复位按键可手动进入下载模式",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "0805 红色LED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，系统上电后亮起，方便判断供电状态",
+            "pins": [{"number": "1", "name": "A"}, {"number": "2", "name": "K"}]
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 1x20P 直插排针",
+            "footprint": "Header-1x20_P2.54mm_Vertical",
+            "quantity": 2,
+            "description": "GPIO引出排针，可外接传感器、外设模块进行二次开发",
+            "pins": [{"number": "1-20", "name": "GPIO/GND/VCC3.3"}]
+        }
+    ]
+}

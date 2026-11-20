@@ -1,0 +1,213 @@
+{
+    "project": "arduino_minimal_system_board",
+    "requirement": "帮我设计一块 Arduino 最小系统板",
+    "assumptions": [
+        "采用5V供电，兼容USB供电和外部5V直流输入",
+        "主控预烧录Arduino Uno官方Bootloader，可直接通过Arduino IDE烧录程序",
+        "包含USB转串口电路，支持程序烧录和串口调试",
+        "采用直插+贴片混合封装，兼顾手工焊接难度和电路板体积"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino最小系统主控芯片，运行用户程序",
+            "pins": [
+                {"number": "7", "name": "VCC(5V)"},
+                {"number": "8", "name": "GND"},
+                {"number": "1", "name": "RESET"},
+                {"number": "9", "name": "PB6(XTAL1)"},
+                {"number": "10", "name": "PB7(XTAL2)"},
+                {"number": "2", "name": "PD0(RXD)"},
+                {"number": "3", "name": "PD1(TXD)"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "21", "name": "AREF"}
+            ],
+            "notes": "标准Arduino Uno同款主控，资源充足，生态完善"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S_TH",
+            "quantity": 1,
+            "description": "为主控提供系统时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "Arduino标准主频，满足UART通信时序精度要求"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF ±5% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，稳定振荡频率",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "匹配16MHz晶振的标准负载电容值"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF ±5% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，稳定振荡频率",
+            "pins": [
+                {"number": "1", "name": "XTAL2"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "匹配16MHz晶振的标准负载电容值"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，保证正常工作时复位引脚为高电平",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "PUSH_BUTTON",
+            "value": "轻触按键",
+            "footprint": "6x6x5mm_TH",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚实现芯片复位",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控电源去耦电容，滤除电源高频噪声，抑制纹波",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "ADC参考电压滤波电容，提高模数转换精度",
+            "pins": [
+                {"number": "1", "name": "AREF"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB 母座",
+            "footprint": "Micro-USB-B-TH",
+            "quantity": 1,
+            "description": "USB供电及串口通信接口",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V)"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "5", "name": "GND"}
+            ]
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340G",
+            "footprint": "SOP-16_150mil",
+            "quantity": 1,
+            "description": "实现USB转TTL串口，用于程序烧录和串口调试",
+            "pins": [
+                {"number": "4", "name": "VCC"},
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "TXD"},
+                {"number": "3", "name": "RXD"},
+                {"number": "13", "name": "DTR"}
+            ],
+            "notes": "国产高性价比USB转串口芯片，驱动支持全平台，兼容性优异"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340G电源去耦电容",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电容，烧录时自动触发MCU复位进入Bootloader",
+            "pins": [
+                {"number": "1", "name": "CH340_DTR"},
+                {"number": "2", "name": "MCU_RESET"}
+            ]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色发光二极管",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，通电时常亮，指示供电正常",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "LED_ANODE"}
+            ]
+        },
+        {
+            "id": "J2",
+            "type": "CONNECTOR",
+            "value": "2x3P 排针",
+            "footprint": "2.54mm_TH",
+            "quantity": 1,
+            "description": "ISP烧录接口，可用于烧录主控Bootloader",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ]
+        }
+    ]
+}

@@ -1,0 +1,189 @@
+{
+    "project": "Arduino最小系统板(带电源指示灯)",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "采用USB Type-C接口5V直流供电",
+        "主控使用预烧录Arduino Uno bootloader的ATmega328P芯片",
+        "采用常用直插+0805贴片封装，便于爱好者手工焊接",
+        "预留标准ISP下载接口，支持程序烧录和调试"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "系统主控芯片，运行Arduino程序",
+            "pins": [
+                {"number": "7", "name": "VCC(5V)"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "1", "name": "RESET"},
+                {"number": "20", "name": "AVCC"}
+            ],
+            "notes": "Arduino官方标准主控，兼容性好、资料丰富，预烧录bootloader可直接通过Arduino IDE下载程序"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S",
+            "quantity": 1,
+            "description": "为主控芯片提供工作时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "Arduino标准工作频率对应的晶振，精度满足串口通讯、PWM输出等时序要求"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF NPO",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载匹配电容",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "NPO材质温度稳定性好，保证晶振稳定起振"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF NPO",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载匹配电容",
+            "pins": [
+                {"number": "1", "name": "XTAL2"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "NPO材质温度稳定性好，保证晶振稳定起振"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "保证正常工作时复位引脚维持高电平，防止误复位"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位去耦电容",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "滤除复位引脚的干扰信号，提升系统稳定性"
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "轻触开关",
+            "footprint": "TS-1185_6x6x5mm_DIP",
+            "quantity": 1,
+            "description": "手动复位按键",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "按下时复位引脚拉低，触发系统复位重启"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "100nF X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控电源去耦电容",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "滤除电源高频纹波，稳定主控供电"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF X5R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源输入滤波电容",
+            "pins": [
+                {"number": "1", "name": "5V_IN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "滤除输入电源低频纹波，提升供电稳定性"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Type-C 16P卧插",
+            "footprint": "USB-C-16P_Horizontal",
+            "quantity": 1,
+            "description": "系统电源输入接口",
+            "pins": [
+                {"number": "A1/A4/B1/B4", "name": "VCC(5V)"},
+                {"number": "A9/A12/B9/B12", "name": "GND"}
+            ],
+            "notes": "Type-C接口通用性强，支持正反插，使用便捷"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻",
+            "pins": [
+                {"number": "1", "name": "5V_IN"},
+                {"number": "2", "name": "LED_ANODE"}
+            ],
+            "notes": "限制LED工作电流在10mA左右，防止LED过流烧毁"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色发光二极管",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源状态指示灯",
+            "pins": [
+                {"number": "1", "name": "Anode(阳极)"},
+                {"number": "2", "name": "Cathode(阴极)"}
+            ],
+            "notes": "系统通电时点亮，直观指示电源状态"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 6P排针",
+            "footprint": "SIP-6_P2.54mm",
+            "quantity": 1,
+            "description": "ISP程序下载接口",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ],
+            "notes": "支持烧录bootloader和下载程序，兼容标准ISP下载器"
+        }
+    ]
+}

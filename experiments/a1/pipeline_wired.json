@@ -1,12 +1,12 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-20T19:31:40+0800",
+    "date": "2026-11-20T19:32:19+0800",
     "kicad_version": "8.0.9",
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/60d71386-88a1-40ae-b050-dce7959407ad",
+            "uuid_path": "/840bad38-7477-4a13-8d5b-500b0a1b2291",
             "violations": [
                 {
                     "description": "当前配置不包含库 'Device'",
@@ -17,7 +17,7 @@
                                 "x": 1.0033,
                                 "y": 1.0033
                             },
-                            "uuid": "a16dd32a-4f5a-41f2-8bb0-05b5cc05d56b"
+                            "uuid": "c4bd1d3e-d1d7-4394-975d-9c3bdf05c42f"
                         }
                     ],
                     "severity": "warning",
@@ -32,7 +32,7 @@
                                 "x": 1.0033,
                                 "y": 1.1938
                             },
-                            "uuid": "e430edee-03a0-49c7-b64e-859b4640c3bb"
+                            "uuid": "61263d12-09d8-4c0c-ba97-8062d585445d"
                         }
                     ],
                     "severity": "warning",

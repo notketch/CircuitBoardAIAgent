@@ -1,0 +1,284 @@
+{
+    "project": "arduino_nano_compatible_board",
+    "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+    "assumptions": [
+        "板载CH340 USB转串口芯片，支持自动复位下载，无需手动操作复位键",
+        "引脚定义完全兼容官方Arduino Nano，可直接适配所有Nano扩展板",
+        "支持两种供电方式：Mini USB供电/外部VIN引脚7~12V供电",
+        "主控ATmega328P预烧写官方Arduino Nano Bootloader，开箱即可用Arduino IDE编程",
+        "板载5V、3.3V电源输出引脚，最大输出电流分别为800mA、500mA"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，运行Arduino固件，处理用户程序逻辑",
+            "pins": [
+                {"number": "2", "name": "VCC(5V)"},
+                {"number": "3", "name": "GND"},
+                {"number": "4", "name": "PB6/XTAL1"},
+                {"number": "5", "name": "PB7/XTAL2"},
+                {"number": "29", "name": "RESET_N"},
+                {"number": "30", "name": "PD0/RXD"},
+                {"number": "31", "name": "PD1/TXD"}
+            ],
+            "notes": "官方Arduino Nano指定主控，生态完善，兼容性强"
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340G",
+            "footprint": "SOP-16_150mil",
+            "quantity": 1,
+            "description": "USB转串口转换芯片，实现电脑与主控的串口通信、程序下载功能",
+            "pins": [
+                {"number": "1", "name": "VCC(3.3V)"},
+                {"number": "2", "name": "TXD"},
+                {"number": "3", "name": "RXD"},
+                {"number": "9", "name": "UD+"},
+                {"number": "10", "name": "UD-"},
+                {"number": "13", "name": "DTR_N"},
+                {"number": "16", "name": "GND"}
+            ],
+            "notes": "成本低，驱动完善，替代原版FTDI芯片大幅降低板卡成本"
+        },
+        {
+            "id": "U3",
+            "type": "REGULATOR",
+            "value": "AMS1117-5.0",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "5V线性稳压器，将USB 5V或外部7~12V输入稳压到5V为主控及外设供电",
+            "pins": [
+                {"number": "1", "name": "VIN(7~12V)"},
+                {"number": "2", "name": "VOUT(5V)"},
+                {"number": "3", "name": "GND"}
+            ],
+            "notes": "低压差，最大输出电流1A，外围电路简单，可靠性高"
+        },
+        {
+            "id": "U4",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "3.3V线性稳压器，将5V系统电源稳压到3.3V为CH340及外部3.3V外设供电",
+            "pins": [
+                {"number": "1", "name": "VIN(5V)"},
+                {"number": "2", "name": "VOUT(3.3V)"},
+                {"number": "3", "name": "GND"}
+            ],
+            "notes": "最大输出电流800mA，满足绝大多数低功耗3.3V外设需求"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "SMD3225_4P",
+            "quantity": 1,
+            "description": "无源晶振，为ATmega328P提供16MHz系统时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "3", "name": "XTAL2"}
+            ],
+            "notes": "Arduino Nano标准时钟频率，确保串口波特率、延时函数精度符合要求"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "100nF 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "ATmega328P电源去耦电容，滤除电源高频纹波",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "100nF 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340G电源去耦电容，滤除电源高频纹波",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "22uF 16V X5R",
+            "footprint": "1206_3216Metric",
+            "quantity": 1,
+            "description": "AMS1117-5.0输入滤波电容，抑制输入电压波动",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "22uF 10V X5R",
+            "footprint": "1206_3216Metric",
+            "quantity": 1,
+            "description": "AMS1117-5.0输出滤波电容，稳定5V输出电压",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "22uF 10V X5R",
+            "footprint": "1206_3216Metric",
+            "quantity": 1,
+            "description": "AMS1117-3.3输入滤波电容，抑制输入电压波动",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "22uF 10V X5R",
+            "footprint": "1206_3216Metric",
+            "quantity": 1,
+            "description": "AMS1117-3.3输出滤波电容，稳定3.3V输出电压",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C7,C8",
+            "type": "CAP",
+            "value": "22pF 50V NP0",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "16MHz晶振负载电容，确保晶振稳定起振、频率准确",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "C9",
+            "type": "CAP",
+            "value": "100nF 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电路耦合电容，配合CH340的DTR引脚实现下载时自动复位主控",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R1,R2",
+            "type": "RES",
+            "value": "22Ω ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "USB数据线串联匹配电阻，改善USB信号完整性，提升EMI性能",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "1kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "RESET引脚上拉电阻，防止主控误复位",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R4",
+            "type": "RES",
+            "value": "10kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电路限流电阻，避免复位信号冲击主控引脚",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "R5,R6,R7,R8",
+            "type": "RES",
+            "value": "1kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 4,
+            "description": "LED指示灯限流电阻，避免LED过流烧毁",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色 0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V电源状态指示灯",
+            "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "绿色 0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "3.3V电源状态指示灯",
+            "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+        },
+        {
+            "id": "LED3",
+            "type": "LED",
+            "value": "黄色 0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "串口发送(TX)状态指示灯",
+            "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+        },
+        {
+            "id": "LED4",
+            "type": "LED",
+            "value": "蓝色 0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "串口接收(RX)状态指示灯",
+            "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+        },
+        {
+            "id": "F1",
+            "type": "FUSE",
+            "value": "PPTC 0.5A 6V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "USB输入过流保护保险丝，短路时自动切断供电，保护电脑USB接口",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "D1",
+            "type": "DIODE",
+            "value": "SS14 肖特基",
+            "footprint": "SMA",
+            "quantity": 1,
+            "description": "外部电源输入防反接二极管，避免VIN电源接反烧毁板卡",
+            "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "轻触开关 6x6x5mm",
+            "footprint": "ThroughHole_6x6mm_P2.54mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时将主控RESET引脚拉低实现系统复位",
+            "pins": [{"number": "1", "name": "P1"}, {"number": "2", "name": "P2"}]
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Mini USB B型 直插",
+            "footprint": "Mini-USB_B_ThroughHole",
+            "quantity": 1,
+            "description": "USB接口，用于连接电脑实现供电、程序下载和串口通信",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V)"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "5", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J2,J3",
+            "type": "HEADER",
+            "value": "1x15P 单排排针 2.54mm",
+            "footprint": "1x15_PinHeader_2.54mm",
+            "quantity": 2,
+            "description": "IO引脚引出排针，引脚定义完全兼容官方Arduino Nano",
+            "pins": [{"number": "1~15", "name": "IO/VCC/GND/VIN/AREF/RST"}]
+        }
+    ]
+}

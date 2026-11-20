@@ -1,0 +1,147 @@
+{
+    "project": "arduino_minimal_system_with_power_led",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "采用USB Type-C接口输入5V直流电源",
+        "主控使用预刷Arduino Uno官方bootloader的ATmega328P，兼容Arduino IDE编程",
+        "无源器件优先采用0805贴片封装，兼顾手工焊接便利性和体积",
+        "预留手动复位功能，符合Arduino常规使用习惯"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "系统主控芯片，运行用户编写的Arduino程序",
+            "pins": [
+                {"number": "7", "name": "VCC(数字电源)"},
+                {"number": "8", "name": "GND"},
+                {"number": "20", "name": "AVCC(模拟电源)"},
+                {"number": "22", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "1", "name": "RESET"}
+            ],
+            "notes": "预刷Arduino Uno bootloader，直接支持Arduino IDE上传程序，DIP封装便于插拔更换"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S_ThroughHole",
+            "quantity": 1,
+            "description": "为主控提供稳定的系统时钟基准",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "Arduino标准主频16MHz对应的晶振，负载电容22pF，时钟精度满足串口等通信需求"
+        },
+        {
+            "id": "C1/C2",
+            "type": "CAP_CERAMIC",
+            "value": "22pF NPO ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载匹配电容，保证时钟振荡稳定",
+            "pins": [
+                {"number": "1", "name": "XTAL_PIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "NPO材质温度稳定性极佳，避免温度变化导致时钟频率漂移"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，常态维持复位引脚高电平，防止MCU误复位",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "通用上拉电阻阻值，兼容性好成本低"
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH_TACT",
+            "value": "6x6mm轻触按键",
+            "footprint": "THT_6x6mm_H4.3mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时将复位引脚拉低触发MCU复位",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "常用轻触按键，寿命长手感好，便于手工焊接"
+        },
+        {
+            "id": "C3",
+            "type": "CAP_CERAMIC",
+            "value": "100nF X7R ±10%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控电源去耦电容，滤除电源高频纹波，保证供电稳定",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "X7R材质性价比高，满足高频去耦需求"
+        },
+        {
+            "id": "C4",
+            "type": "CAP_ELECTROLYTIC",
+            "value": "10uF 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源输入滤波电容，抑制电源低频波动，提高供电稳定性",
+            "pins": [
+                {"number": "1", "name": "VCC_5V"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "耐压16V留有足够余量，可抵抗电源尖峰冲击"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Type-C 6P母座",
+            "footprint": "SMD_Type-C-6P",
+            "quantity": 1,
+            "description": "供电输入接口，为系统提供5V直流电源",
+            "pins": [
+                {"number": "A1/A4", "name": "VCC_5V"},
+                {"number": "B1/B4", "name": "GND"}
+            ],
+            "notes": "Type-C接口正反可插，是当前主流消费电子供电接口，使用方便"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示LED限流电阻，限制LED工作电流在安全范围",
+            "pins": [
+                {"number": "1", "name": "VCC_5V"},
+                {"number": "2", "name": "LED_ANODE"}
+            ],
+            "notes": "1kΩ阻值可将LED电流控制在3mA左右，亮度适中且功耗低"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色发光二极管",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源状态指示，系统通电时点亮，断电时熄灭",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE(GND)"}
+            ],
+            "notes": "红色LED亮度高、成本低，辨识度好，适合作为电源指示灯"
+        }
+    ]
+}

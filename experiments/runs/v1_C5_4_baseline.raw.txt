@@ -1,0 +1,176 @@
+{
+  "project": "arduino_pro_mini_3v3_8mhz_minimal_system",
+  "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+  "assumptions": [
+    "支持两种供电方式：外部3.3V直接供电，或3.7V~6V宽电压输入通过板载LDO稳压为3.3V供电",
+    "预留标准AVR ISP烧录接口和官方Pro Mini同款UART串口接口，不板载USB转串口芯片以压缩体积",
+    "所有无源器件采用0805表贴封装，兼顾焊接便利性和板卡小型化需求",
+    "主控预烧录Arduino Pro Mini 3.3V 8MHz官方bootloader，开箱即可使用Arduino IDE开发"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-AU",
+      "footprint": "TQFP-32_7x7mm_P0.8mm",
+      "quantity": 1,
+      "description": "Arduino主控微控制器，运行用户程序，实现各类外设控制逻辑",
+      "pins": [
+        {"number": "4,6,18", "name": "VCC"},
+        {"number": "3,5,21", "name": "GND"},
+        {"number": "7", "name": "XTAL1"},
+        {"number": "8", "name": "XTAL2"},
+        {"number": "29", "name": "RESET_N"},
+        {"number": "14,15", "name": "UART_RX/TX"}
+      ],
+      "notes": "官方Pro Mini同款主控，3.3V供电下8MHz运行稳定，兼容全系列Arduino AVR生态库"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "8MHz 负载电容12pF",
+      "footprint": "SMD3225_4P",
+      "quantity": 1,
+      "description": "系统外部时钟源，为MCU提供精准的8MHz工作时钟",
+      "pins": [
+        {"number": "1", "name": "OUT"},
+        {"number": "3", "name": "IN"},
+        {"number": "2,4", "name": "GND"}
+      ],
+      "notes": "8MHz频率匹配3.3V供电下ATmega328P的额定工作频率，起振稳定误差小"
+    },
+    {
+      "id": "C1,C2",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 2,
+      "description": "晶振负载匹配电容，保证晶振稳定起振、输出频率符合规格",
+      "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "MCU电源端去耦电容，滤除电源高频纹波，提高系统抗干扰能力",
+      "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}],
+      "notes": "需靠近MCU VCC引脚放置，优化去耦效果"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ ±5%",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻，防止MCU误触发复位，保证系统运行稳定",
+      "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+    },
+    {
+      "id": "SW1",
+      "type": "BUTTON",
+      "value": "6x6mm贴片轻触按键",
+      "footprint": "SMD_6x6mm_Tactile",
+      "quantity": 1,
+      "description": "手动复位按键，按下时拉低复位引脚电平，触发MCU系统复位",
+      "pins": [{"number": "1,2", "name": "PIN1"}, {"number": "3,4", "name": "PIN2"}]
+    },
+    {
+      "id": "U2",
+      "type": "REGULATOR",
+      "value": "RT9193-3.3V",
+      "footprint": "SOT-23-5",
+      "quantity": 1,
+      "description": "低压差线性稳压器，将外部3.7~6V输入电压转换为稳定3.3V给系统供电",
+      "pins": [
+        {"number": "1", "name": "EN"},
+        {"number": "2", "name": "GND"},
+        {"number": "3", "name": "VOUT"},
+        {"number": "5", "name": "VIN"}
+      ],
+      "notes": "输出电流300mA可满足最小系统及小型外设供电需求，静态电流低适合低功耗场景"
+    },
+    {
+      "id": "C4,C5",
+      "type": "CAP",
+      "value": "1μF",
+      "footprint": "0805_2012Metric",
+      "quantity": 2,
+      "description": "LDO输入/输出滤波电容，稳定输入输出电压，降低纹波，改善瞬态响应",
+      "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+    },
+    {
+      "id": "C6",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "串口自动复位耦合电容，将串口DTR引脚的电平跳变耦合到复位引脚，实现串口下载时自动复位进入bootloader",
+      "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+    },
+    {
+      "id": "J1",
+      "type": "HEADER",
+      "value": "2x3Pin 2.54mm直插排针",
+      "footprint": "DIP-6_2x2.54mm_Vertical",
+      "quantity": 1,
+      "description": "标准AVR ISP烧录接口，可用于烧录bootloader或下载用户程序",
+      "pins": [
+        {"number": "1", "name": "MISO"},
+        {"number": "2", "name": "VCC"},
+        {"number": "3", "name": "SCK"},
+        {"number": "4", "name": "MOSI"},
+        {"number": "5", "name": "RESET"},
+        {"number": "6", "name": "GND"}
+      ]
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "1x6Pin 2.54mm直插排针",
+      "footprint": "DIP-6_2.54mm_Vertical",
+      "quantity": 1,
+      "description": "UART串口通信接口，外接USB转串口模块可实现程序下载和串口调试",
+      "pins": [
+        {"number": "1", "name": "DTR"},
+        {"number": "2", "name": "TX"},
+        {"number": "3", "name": "RX"},
+        {"number": "4", "name": "VCC"},
+        {"number": "5", "name": "GND"},
+        {"number": "6", "name": "CTS"}
+      ],
+      "notes": "引脚定义和官方Pro Mini完全一致，兼容通用Arduino串口下载工具"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "1x2Pin 2.54mm直插排针",
+      "footprint": "DIP-2_2.54mm_Vertical",
+      "quantity": 1,
+      "description": "外部电源输入接口，支持3.7~6V直流电源输入",
+      "pins": [
+        {"number": "1", "name": "VIN"},
+        {"number": "2", "name": "GND"}
+      ]
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "0805红色/绿色LED",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "电源指示灯，通电时常亮，指示系统供电正常",
+      "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "1kΩ ±5%",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "LED限流电阻，限制LED工作电流在2mA左右，防止LED过流烧毁",
+      "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+    }
+  ]
+}

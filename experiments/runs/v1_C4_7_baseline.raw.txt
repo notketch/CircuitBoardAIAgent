@@ -1,0 +1,231 @@
+{
+    "project": "arduino_uno_minimal_ch340g",
+    "requirement": "帮我设计一块 Arduino Uno 最小系统板，但 USB 转串口芯片用 CH340G 代替 FT232RL",
+    "assumptions": [
+        "采用USB Type-B接口实现供电和程序下载",
+        "系统工作电压为5V，IO电平兼容5V标准",
+        "主控ATmega328P预烧录Arduino Uno官方Bootloader",
+        "支持自动复位下载程序，无需手动触发复位"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino Uno主控芯片，负责运行用户程序、控制外设",
+            "pins": [
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "PD0/RXD"},
+                {"number": "3", "name": "PD1/TXD"}
+            ],
+            "notes": "Arduino官方指定Uno主控，兼容性强，开发资料丰富"
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340G",
+            "footprint": "SOP-16_1.27mmPitch",
+            "quantity": 1,
+            "description": "USB转串口桥接芯片，实现USB信号与UART串口信号转换，用于程序下载和上位机串口通信",
+            "pins": [
+                {"number": "16", "name": "VCC"},
+                {"number": "1", "name": "GND"},
+                {"number": "4", "name": "D+"},
+                {"number": "3", "name": "D-"},
+                {"number": "2", "name": "TXD"},
+                {"number": "13", "name": "RXD"},
+                {"number": "10", "name": "DTR"},
+                {"number": "6", "name": "V3"}
+            ],
+            "notes": "替代FT232RL，成本更低，驱动完善，Windows/Linux/MacOS全平台兼容"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "USB Type-B Female",
+            "footprint": "DIP_USB-B_Standard",
+            "quantity": 1,
+            "description": "USB输入接口，连接电脑提供5V电源，同时传输USB数据信号",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "4", "name": "GND"}
+            ]
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S_THT",
+            "quantity": 1,
+            "description": "ATmega328P主控外部时钟源，提供16MHz工作时钟频率",
+            "pins": [
+                {"number": "1", "name": "OUT1"},
+                {"number": "2", "name": "OUT2"}
+            ]
+        },
+        {
+            "id": "Y2",
+            "type": "CRYSTAL",
+            "value": "12MHz",
+            "footprint": "HC-49S_THT",
+            "quantity": 1,
+            "description": "CH340G芯片外部时钟源，提供12MHz工作时钟频率",
+            "pins": [
+                {"number": "1", "name": "OUT1"},
+                {"number": "2", "name": "OUT2"}
+            ]
+        },
+        {
+            "id": "C1,C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "16MHz晶振负载电容，匹配晶振参数，保证晶振稳定起振",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "C3,C4",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "12MHz晶振负载电容，匹配晶振参数，保证CH340G时钟稳定",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "ATmega328P电源引脚去耦电容，滤除电源纹波，提高供电稳定性",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340G电源引脚去耦电容，滤除电源纹波，提高芯片工作稳定性",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "C7",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V电源输入滤波电容，滤除输入电源的低频纹波",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "C8",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位耦合电容，连接CH340G的DTR引脚和MCU复位引脚，实现下载时自动复位MCU",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "C9",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340G内部电源节点去耦电容，接V3引脚到GND，保证芯片内部电源稳定",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU复位引脚上拉电阻，保证复位引脚常态为高电平，避免误复位",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "R2,R3",
+            "type": "RES",
+            "value": "22Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "USB数据线串联匹配电阻，提高USB信号完整性，减少反射干扰",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "R4",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻，限制LED工作电流，避免过流烧毁",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "Red",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，通电后点亮，指示系统供电正常",
+            "pins": [
+                {"number": "1", "name": "Anode"},
+                {"number": "2", "name": "Cathode"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "Tactile Pushbutton",
+            "footprint": "DIP-4_6x6mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下后将MCU复位引脚拉低，触发系统复位",
+            "pins": [
+                {"number": "1", "name": "1"},
+                {"number": "2", "name": "2"}
+            ]
+        }
+    ]
+}

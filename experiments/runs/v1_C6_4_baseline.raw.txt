@@ -1,0 +1,130 @@
+{
+    "project": "arduino_minimal_system_with_power_led",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "采用5V稳定供电（兼容USB供电/外部5V直流输入），无需额外降压稳压电路",
+        "主控选用直插DIP封装ATmega328P，预烧录Arduino Uno Bootloader，适配标准Arduino开发环境，方便手工焊接调试",
+        "预留手动复位电路，满足开发调试需求",
+        "无源器件优先选用0805封装贴片元件，兼顾体积和手工焊接友好性"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino兼容主控芯片，运行用户程序",
+            "pins": [
+                {"number": "7", "name": "VCC(5V)"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "1", "name": "RESET"},
+                {"number": "20", "name": "AVCC(5V)"},
+                {"number": "22", "name": "GND"}
+            ],
+            "notes": "标准Arduino Uno主控，生态完善，DIP封装适合手工制作和更换"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S_TH",
+            "quantity": 1,
+            "description": "为主控提供稳定的时钟信号",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "Arduino官方标准时钟频率，外设时序完全匹配官方固件"
+        },
+        {
+            "id": "C1、C2",
+            "type": "CAP_CERAMIC",
+            "value": "22pF ±5% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载匹配电容，保证晶振可靠起振、频率稳定",
+            "pins": [
+                {"number": "1", "name": "晶振引脚侧"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "16MHz无源晶振通用匹配电容值"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，保证正常工作时复位引脚为高电平",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH_TACT",
+            "value": "轻触按键 6*6*5mm",
+            "footprint": "THT_6x6mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚触发主控重启",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C3",
+            "type": "CAP_CERAMIC",
+            "value": "100nF ±10% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控电源去耦电容，滤除电源高频噪声，提高系统稳定性",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "数字芯片电源输入端标准去耦配置"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB 母座",
+            "footprint": "Micro-USB-5P_THT",
+            "quantity": 1,
+            "description": "5V电源输入接口，可直接连接手机充电器/电脑USB口供电",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V)"},
+                {"number": "4", "name": "GND"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示LED限流电阻，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "LED阳极"}
+            ],
+            "notes": "5V供电下限流后LED工作电流约3mA，亮度适中，使用寿命长"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色/绿色贴片LED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源状态指示灯，系统上电时点亮",
+            "pins": [
+                {"number": "1", "name": "阳极(接R2)"},
+                {"number": "2", "name": "阴极(接GND)"}
+            ]
+        }
+    ]
+}

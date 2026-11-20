@@ -1,0 +1,156 @@
+{
+    "project": "arduino_pro_mini_3v3_8mhz_minimal",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "采用外部8MHz无源晶振作为时钟源，兼容ATmega328P 3.3V下的工作频率要求",
+        "预留标准串口接口，通过外接USB转TTL模块实现供电与程序烧录，无需板载USB转串口芯片",
+        "保留自动复位+手动复位电路，完全兼容Arduino IDE标准烧录流程",
+        "无源器件全部采用0805封装，兼顾手工焊接难度和PCB小型化需求"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控芯片，预烧录Arduino Pro Mini 3.3V/8MHz版本引导程序",
+            "pins": [
+                {"number": "4,6,18", "name": "VCC(3.3V)"},
+                {"number": "3,5,21", "name": "GND"},
+                {"number": "29", "name": "RESET"},
+                {"number": "7", "name": "XTAL1"},
+                {"number": "8", "name": "XTAL2"},
+                {"number": "30", "name": "TXD(D1)"},
+                {"number": "31", "name": "RXD(D0)"}
+            ],
+            "notes": "Arduino Pro Mini官方指定主控，AVR架构性能稳定，生态资源完善，支持所有Arduino AVR库"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz ±20ppm 20pF",
+            "footprint": "HC-49S_SMD",
+            "quantity": 1,
+            "description": "为主控提供稳定的外部时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "工业级宽温型号，时钟精度满足串口通信、PWM输出等外设时序要求"
+        },
+        {
+            "id": "C1,C2",
+            "type": "CAP",
+            "value": "22pF X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载匹配电容，保证晶振振荡频率稳定、起振可靠",
+            "pins": [
+                {"number": "1", "name": "INPUT"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源去耦电容，靠近VCC引脚放置，抑制电源高频噪声",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "100nF X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电容，串联在DTR引脚和RESET引脚之间，烧录时自动触发MCU复位进入引导程序",
+            "pins": [
+                {"number": "1", "name": "DTR"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10μF X7R 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源输入滤波电容，平滑输入电压纹波",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻，保证上电时RESET引脚默认高电平，防止误复位",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "LED_ANODE"}
+            ]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色 0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，上电后点亮提示供电正常",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE(GND)"}
+            ]
+        },
+        {
+            "id": "S1",
+            "type": "SWITCH",
+            "value": "轻触按键 6x6mm",
+            "footprint": "SMD_Tactile_6x6mm_H4.3mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下后拉低RESET引脚触发MCU复位",
+            "pins": [
+                {"number": "1,3", "name": "RESET"},
+                {"number": "2,4", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "CONNECTOR",
+            "value": "1x6P 2.54mm公排针",
+            "footprint": "1x6_2.54mm_Male_Header",
+            "quantity": 1,
+            "description": "串口烧录与供电接口，连接USB转TTL模块实现程序烧录和串口通信",
+            "pins": [
+                {"number": "1", "name": "VCC(3.3V)"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "TXD"},
+                {"number": "4", "name": "RXD"},
+                {"number": "5", "name": "DTR"},
+                {"number": "6", "name": "RST"}
+            ],
+            "notes": "标准2.54mm间距，兼容市面绝大多数USB转TTL模块，无需额外转接板即可烧录"
+        }
+    ]
+}

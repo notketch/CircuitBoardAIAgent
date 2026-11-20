@@ -1,0 +1,147 @@
+{
+  "project": "Arduino最小系统板",
+  "requirement": "帮我设计一块 Arduino 最小系统板",
+  "assumptions": [
+    "本设计为兼容Arduino Uno的5V/16MHz最小系统板",
+    "板载CH340实现USB转串口下载与通讯",
+    "所有IO口通过2.54mm间距排针引出"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-PU",
+      "footprint": "DIP-28",
+      "quantity": 1,
+      "description": "Arduino兼容8位主控芯片"
+    },
+    {
+      "id": "U2",
+      "type": "REGULATOR",
+      "value": "AMS1117-5V",
+      "footprint": "SOT-223",
+      "quantity": 1,
+      "description": "5V线性稳压器"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "稳压器输入滤波电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "稳压器输出滤波电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "MCU电源去耦电容"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "Crystal_HC-49S",
+      "quantity": 1,
+      "description": "系统主时钟晶振"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C5",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "6x6mm轻触开关",
+      "footprint": "SW_THT_6x6x4.3mm",
+      "quantity": 1,
+      "description": "系统复位按键"
+    },
+    {
+      "id": "U3",
+      "type": "IC",
+      "value": "CH340G",
+      "footprint": "SOP-16",
+      "quantity": 1,
+      "description": "USB转UART串口芯片"
+    },
+    {
+      "id": "C6",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "CH340电源去耦电容"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "Micro USB 2.0母座",
+      "footprint": "USB_Micro-B_Receptacle_THT",
+      "quantity": 1,
+      "description": "供电与通讯接口"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "电源状态指示灯"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "1kΩ",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "电源LED限流电阻"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "2.54mm 1x14公排针",
+      "footprint": "PinHeader_1x14_P2.54mm",
+      "quantity": 1,
+      "description": "数字IO口引出"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "2.54mm 1x6公排针",
+      "footprint": "PinHeader_1x06_P2.54mm",
+      "quantity": 1,
+      "description": "模拟IO口引出"
+    }
+  ]
+}

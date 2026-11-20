@@ -1,0 +1,173 @@
+{
+    "project": "esp32_wroom_32_minimal_system_board",
+    "requirement": "帮我设计一块基于 ESP32-WROOM-32 的最小系统板",
+    "assumptions": [
+        "采用Type-C接口5V供电",
+        "集成CH340C USB转串口电路，支持固件烧录和串口调试",
+        "支持自动下载功能，无需手动配合按键烧录",
+        "引出所有可用IO口，方便外接扩展外设",
+        "板载电源指示灯和用户可编程LED"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ESP32-WROOM-32",
+            "footprint": "ESP32-WROOM-32_SMD_38P_18x25.5mm",
+            "quantity": 1,
+            "description": "主控模块，集成WiFi、蓝牙、40MHz晶振、Flash存储",
+            "pins": [
+                {"number": "2", "name": "VCC(3.3V)"},
+                {"number": "1", "name": "GND"},
+                {"number": "3", "name": "EN"},
+                {"number": "25", "name": "GPIO0"},
+                {"number": "34", "name": "TXD0"},
+                {"number": "35", "name": "RXD0"},
+                {"number": "2", "name": "GPIO2"}
+            ],
+            "notes": "乐鑫官方量产模块，性能稳定，资料丰富，内置RF和晶振，简化外围电路"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Type-C 16Pin 卧贴",
+            "footprint": "USB-C_16P_SMT_Horizontal",
+            "quantity": 1,
+            "description": "供电输入和USB通信接口",
+            "pins": [
+                {"number": "A1/A4/B1/B4", "name": "VBUS(5V)"},
+                {"number": "A2/A3", "name": "D+/D-"},
+                {"number": "A12/B12", "name": "GND"}
+            ],
+            "notes": "支持正反插，通用性强，是当前消费电子主流接口"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "线性稳压芯片，将5V输入转为3.3V给系统供电",
+            "pins": [
+                {"number": "1", "name": "VIN(5V)"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT(3.3V)"}
+            ],
+            "notes": "最大输出1A电流，足够覆盖ESP32峰值功耗，电路简单成本低"
+        },
+        {
+            "id": "U3",
+            "type": "USB_TO_UART",
+            "value": "CH340C",
+            "footprint": "SOP-16",
+            "quantity": 1,
+            "description": "USB转串口芯片，实现PC与ESP32的串口通信，用于烧录和调试",
+            "pins": [
+                {"number": "16", "name": "VCC(5V)"},
+                {"number": "15", "name": "GND"},
+                {"number": "4/3", "name": "D+/D-"},
+                {"number": "2/3", "name": "TXD/RXD"}
+            ],
+            "notes": "内置晶振，无需外接晶振，全平台驱动兼容性好，成本低"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "10uF 16V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压芯片输入滤波电容，抑制电源纹波",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "10uF 16V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压芯片输出滤波电容，保证3.3V输出稳定",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF 50V X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "ESP32和CH340C电源引脚去耦电容，滤除高频噪声",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "EN和GPIO0引脚上拉电阻，保证上电默认进入运行模式",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 3,
+            "description": "电源指示灯限流电阻、自动下载电路基极限流电阻",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "用户LED限流电阻",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "D1",
+            "type": "LED",
+            "value": "红色0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "3.3V电源指示灯，指示供电状态",
+            "pins": [{"number": "1", "name": "阳极"}, {"number": "2", "name": "阴极"}]
+        },
+        {
+            "id": "D2",
+            "type": "LED",
+            "value": "蓝色0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "用户可编程LED，接GPIO2可自定义控制",
+            "pins": [{"number": "1", "name": "阳极"}, {"number": "2", "name": "阴极"}]
+        },
+        {
+            "id": "S1",
+            "type": "SWITCH",
+            "value": "轻触开关6*6*5mm",
+            "footprint": "DIP-4_6x6mm",
+            "quantity": 2,
+            "description": "复位按键和BOOT按键，支持手动复位和手动进入烧录模式",
+            "pins": [{"number": "1/2", "name": "引脚1"}, {"number": "3/4", "name": "引脚2"}]
+        },
+        {
+            "id": "Q1",
+            "type": "TRANSISTOR",
+            "value": "S8050 NPN",
+            "footprint": "SOT-23",
+            "quantity": 2,
+            "description": "自动下载电路控制三极管，分别拉低EN和GPIO0实现自动烧录",
+            "pins": [{"number": "1", "name": "发射极"}, {"number": "2", "name": "基极"}, {"number": "3", "name": "集电极"}]
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm单排排针10Pin",
+            "footprint": "1x10_2.54mm",
+            "quantity": 4,
+            "description": "引出ESP32所有可用IO、电源和地，方便外接扩展模块",
+            "pins": [{"number": "1-10", "name": "引脚1-10"}]
+        }
+    ]
+}

@@ -1,0 +1,175 @@
+{
+    "project": "3.3V_8MHz_Arduino_Pro_Mini_Minimal_System_Board",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "板载LDO支持3.3V~6V宽电压输入，兼容单节锂电池、5V USB等供电场景",
+        "预留标准6Pin串口烧录排针，需外接USB转TTL模块完成程序烧录与调试",
+        "主控烧录官方Arduino Pro Mini 3.3V/8MHz bootloader，完全兼容Arduino IDE开发",
+        "预留标准Pro Mini规格的24Pin IO引出排针，引脚定义与官方完全一致，方便外接外设",
+        "无源器件优先采用0805封装，兼顾手工焊接友好度和PCB小型化需求"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控芯片，运行Arduino bootloader及用户应用程序",
+            "pins": [
+                {"number": "4", "name": "VCC(3.3V)"},
+                {"number": "6", "name": "AVCC(3.3V)"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "29", "name": "RESET"},
+                {"number": "22", "name": "AREF"}
+            ],
+            "notes": "Arduino官方Pro Mini同款主控，资源充足，生态完善，烧录对应bootloader后完全兼容Arduino开发"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "RT9193-3.3V",
+            "footprint": "SOT-23-5",
+            "quantity": 1,
+            "description": "3.3V低压差线性稳压器，为整个系统提供稳定供电",
+            "pins": [
+                {"number": "1", "name": "VIN(3.3V~6V)"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "EN"},
+                {"number": "5", "name": "VOUT(3.3V)"}
+            ],
+            "notes": "低压差仅300mV，静态电流低至30uA，最大输出电流300mA，足够驱动最小系统及常用外设"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz ±20ppm 18pF",
+            "footprint": "SMD3225_3.2x2.5mm",
+            "quantity": 1,
+            "description": "无源晶振，为MCU提供8MHz工作时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "符合3.3V下ATmega328P的时钟要求，匹配负载电容后稳定起振"
+        },
+        {
+            "id": "C1/C2",
+            "type": "CAP",
+            "value": "22pF X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载匹配电容，保证晶振稳定起振",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}],
+            "notes": "结合晶振18pF负载电容和线路寄生电容选型，匹配精度高"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF X7R 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源端去耦电容，滤除高频纹波，稳定供电",
+            "pins": [{"number": "1", "name": "3.3V"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF X7R 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输入滤波电容，抑制输入电源纹波",
+            "pins": [{"number": "1", "name": "VIN"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF X7R 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输出滤波电容，缓冲负载突变，稳定3.3V输出",
+            "pins": [{"number": "1", "name": "3.3V"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF X7R 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚滤波电容，防止静电干扰导致误复位",
+            "pins": [{"number": "1", "name": "RESET"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "C7",
+            "type": "CAP",
+            "value": "100nF X7R 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位耦合电容，连接串口DTR引脚与复位引脚，实现烧录时自动复位进入bootloader",
+            "pins": [{"number": "1", "name": "DTR"}, {"number": "2", "name": "RESET"}]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻，保证正常工作时复位引脚保持高电平",
+            "pins": [{"number": "1", "name": "3.3V"}, {"number": "2", "name": "RESET"}]
+        },
+        {
+            "id": "SW1",
+            "type": "PUSH_BUTTON",
+            "value": "6x6mm轻触按键",
+            "footprint": "SMD_6x6mm_P2.54mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚实现MCU复位",
+            "pins": [{"number": "1", "name": "RESET"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "2.54mm 1x6P直插排针",
+            "footprint": "TH_2.54mm_1x6P",
+            "quantity": 1,
+            "description": "供电与串口烧录接口，可外接USB转TTL模块",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "TXD"},
+                {"number": "4", "name": "RXD"},
+                {"number": "5", "name": "DTR"},
+                {"number": "6", "name": "RST"}
+            ],
+            "notes": "完全兼容官方Arduino Pro Mini烧录接口定义"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 1x12P直插排针",
+            "footprint": "TH_2.54mm_1x12P",
+            "quantity": 1,
+            "description": "左侧IO引出排针，兼容Pro Mini引脚定义",
+            "pins": [
+                {"number": "1-8", "name": "D0-D7"},
+                {"number": "9-12", "name": "A0-A3"}
+            ]
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "2.54mm 1x12P直插排针",
+            "footprint": "TH_2.54mm_1x12P",
+            "quantity": 1,
+            "description": "右侧IO引出排针，兼容Pro Mini引脚定义",
+            "pins": [
+                {"number": "1-6", "name": "D8-D13"},
+                {"number": "7-10", "name": "A4-A7"},
+                {"number": "11", "name": "3.3V"},
+                {"number": "12", "name": "GND"}
+            ]
+        }
+    ]
+}

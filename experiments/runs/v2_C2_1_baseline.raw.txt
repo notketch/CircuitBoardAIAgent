@@ -1,0 +1,238 @@
+{
+  "project": "Arduino Nano兼容开发板",
+  "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+  "assumptions": [
+    "采用Mini USB接口实现供电及程序下载",
+    "采用CH340G作为USB转UART芯片，适配主流驱动",
+    "板载5V、3.3V双路稳压输出，支持最高12V外部输入",
+    "引脚排布完全兼容官方Arduino Nano",
+    "板载电源指示灯、D13用户LED及复位按键"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-AU",
+      "footprint": "TQFP-32_7x7mm_P0.8mm",
+      "quantity": 1,
+      "manufacturer": "Microchip",
+      "mpn": "ATMEGA328P-AU",
+      "description": "8位AVR内核微控制器，32KB Flash",
+      "notes": "预烧录Arduino Nano引导程序"
+    },
+    {
+      "id": "U2",
+      "type": "IC",
+      "value": "CH340G",
+      "footprint": "SOP-16_3.9x9.9mm_P1.27mm",
+      "quantity": 1,
+      "manufacturer": "WCH",
+      "mpn": "CH340G",
+      "description": "USB转UART串口转换芯片"
+    },
+    {
+      "id": "U3",
+      "type": "REGULATOR",
+      "value": "AMS1117-5V",
+      "footprint": "SOT-223-3_L6.5xW3.5mm_P2.3mm",
+      "quantity": 1,
+      "manufacturer": "AMS",
+      "mpn": "AMS1117-5.0V",
+      "description": "5V 1A线性稳压器"
+    },
+    {
+      "id": "U4",
+      "type": "REGULATOR",
+      "value": "AMS1117-3.3V",
+      "footprint": "SOT-223-3_L6.5xW3.5mm_P2.3mm",
+      "quantity": 1,
+      "manufacturer": "AMS",
+      "mpn": "AMS1117-3.3V",
+      "description": "3.3V 1A线性稳压器"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "HC-49S_L11.0xW4.7mm_P2.54mm",
+      "quantity": 1,
+      "description": "ATmega328P主时钟无源晶振"
+    },
+    {
+      "id": "Y2",
+      "type": "CRYSTAL",
+      "value": "12MHz",
+      "footprint": "HC-49S_L11.0xW4.7mm_P2.54mm",
+      "quantity": 1,
+      "description": "CH340G时钟无源晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "5V输入滤波陶瓷电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "5V输出滤波陶瓷电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "3.3V输入滤波陶瓷电容"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "3.3V输出滤波陶瓷电容"
+    },
+    {
+      "id": "C5",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "16MHz晶振负载电容1"
+    },
+    {
+      "id": "C6",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "16MHz晶振负载电容2"
+    },
+    {
+      "id": "C7",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "12MHz晶振负载电容1"
+    },
+    {
+      "id": "C8",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "12MHz晶振负载电容2"
+    },
+    {
+      "id": "C9",
+      "type": "CAP",
+      "value": "1uF",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "复位电路滤波电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "1kΩ",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "电源LED限流电阻"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "220Ω",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "用户LED限流电阻"
+    },
+    {
+      "id": "R3",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "5V电源指示灯"
+    },
+    {
+      "id": "LED2",
+      "type": "LED",
+      "value": "绿色",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "D13引脚用户可编程LED"
+    },
+    {
+      "id": "D1",
+      "type": "DIODE",
+      "value": "1N4007",
+      "footprint": "SMA_L4.5xW2.6mm_P2.5mm",
+      "quantity": 1,
+      "description": "电源输入防反接二极管"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "Mini-B USB",
+      "footprint": "USB-Mini-B-TH_L7.6xW5.5mm",
+      "quantity": 1,
+      "description": "USB供电及程序下载接口"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "15P 2.54mm",
+      "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "左侧IO引脚排针"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "15P 2.54mm",
+      "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "右侧IO引脚排针"
+    },
+    {
+      "id": "J4",
+      "type": "HEADER",
+      "value": "6P 2.54mm",
+      "footprint": "PinHeader_1x6_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "ISP程序下载排针"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触开关",
+      "footprint": "SW_Tactile_6x6mm_H5.0mm",
+      "quantity": 1,
+      "description": "系统复位按键"
+    },
+    {
+      "id": "F1",
+      "type": "FUSE",
+      "value": "500mA",
+      "footprint": "0805_2012Metric",
+      "quantity": 1,
+      "description": "USB输入自恢复保险丝"
+    }
+  ]
+}

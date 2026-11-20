@@ -1,0 +1,229 @@
+{
+    "project": "Arduino Uno 最小系统板（CH340G方案）",
+    "requirement": "帮我设计一块 Arduino Uno 最小系统板，但 USB 转串口芯片用 CH340G 代替 FT232RL",
+    "assumptions": [
+        "主控采用ATmega328P-PU，预烧录Arduino Uno官方bootloader",
+        "供电采用Micro USB输入5V，板载线性稳压电路",
+        "IO口采用2.54mm间距排针引出，兼容标准扩展板",
+        "无源器件默认采用0805贴片封装，可替换为直插"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28",
+            "quantity": 1,
+            "description": "8位AVR架构主控微控制器",
+            "notes": "需预烧录Arduino Uno Bootloader"
+        },
+        {
+            "id": "U2",
+            "type": "IC",
+            "value": "CH340G",
+            "footprint": "SOP-16",
+            "quantity": 1,
+            "description": "USB转UART串口转换芯片"
+        },
+        {
+            "id": "U3",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "5V 1A线性稳压器"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S",
+            "quantity": 1,
+            "description": "主控外部无源晶振"
+        },
+        {
+            "id": "Y2",
+            "type": "CRYSTAL",
+            "value": "12MHz",
+            "footprint": "HC-49S",
+            "quantity": 1,
+            "description": "CH340G外部无源晶振"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "16MHz晶振负载电容"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "16MHz晶振负载电容"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "12MHz晶振负载电容"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "12MHz晶振负载电容"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "主控电源滤波电容"
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "5V电源滤波电容"
+        },
+        {
+            "id": "C7",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "稳压器输入滤波电容"
+        },
+        {
+            "id": "C8",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "稳压器输出滤波电容"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "电源LED限流电阻"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "TX LED限流电阻"
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "RX LED限流电阻"
+        },
+        {
+            "id": "R4",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "5V电源指示灯"
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "绿色",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "串口发送指示灯"
+        },
+        {
+            "id": "LED3",
+            "type": "LED",
+            "value": "绿色",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "串口接收指示灯"
+        },
+        {
+            "id": "D1",
+            "type": "DIODE",
+            "value": "1N4148",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "复位电路保护二极管"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB母座",
+            "footprint": "Micro-USB-5P",
+            "quantity": 1,
+            "description": "USB供电及通讯接口"
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "轻触开关",
+            "footprint": "6x6x5mm直插",
+            "quantity": 1,
+            "description": "系统复位按键"
+        },
+        {
+            "id": "F1",
+            "type": "FUSE",
+            "value": "500mA自恢复",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "USB输入过流保护"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 1x8P",
+            "footprint": "2.54mm-1x8P",
+            "quantity": 1,
+            "description": "数字IO口引出排针"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "2.54mm 1x10P",
+            "footprint": "2.54mm-1x10P",
+            "quantity": 1,
+            "description": "模拟IO口引出排针"
+        },
+        {
+            "id": "J4",
+            "type": "HEADER",
+            "value": "2.54mm 2x3P",
+            "footprint": "2.54mm-2x3P",
+            "quantity": 1,
+            "description": "ICSP烧录接口排针"
+        }
+    ]
+}

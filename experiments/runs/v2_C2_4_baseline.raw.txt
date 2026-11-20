@@ -1,0 +1,172 @@
+{
+    "project": "Arduino Nano兼容开发板",
+    "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+    "assumptions": [
+        "兼容Arduino Nano V3.x引脚定义与功能",
+        "采用CH340G实现USB转串口通讯",
+        "支持USB 5V供电与外部7-12V直流供电",
+        "采用0805封装阻容元件便于手工焊接"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "8位AVR微控制器"
+        },
+        {
+            "id": "U2",
+            "type": "IC",
+            "value": "CH340G",
+            "footprint": "SOP-16_3.9x9.9mm_P1.27mm",
+            "quantity": 1,
+            "description": "USB转UART串口芯片"
+        },
+        {
+            "id": "U3",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223-3_L6.5xW3.5mm_P2.3mm",
+            "quantity": 1,
+            "description": "5V线性稳压器"
+        },
+        {
+            "id": "U4",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3V",
+            "footprint": "SOT-223-3_L6.5xW3.5mm_P2.3mm",
+            "quantity": 1,
+            "description": "3.3V线性稳压器"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB B",
+            "footprint": "USB_Micro-B_Straight_Thruhole",
+            "quantity": 1,
+            "description": "Micro USB供电通讯接口"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S_L11.0xW4.6mm_P2.54mm",
+            "quantity": 1,
+            "description": "MCU主时钟晶振"
+        },
+        {
+            "id": "Y2",
+            "type": "CRYSTAL",
+            "value": "12MHz",
+            "footprint": "HC-49S_L11.0xW4.6mm_P2.54mm",
+            "quantity": 1,
+            "description": "CH340G时钟晶振"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V电源指示灯"
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "黄色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "D13状态指示灯"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源LED限流电阻"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "D13 LED限流电阻"
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "16MHz晶振负载电容"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 4,
+            "description": "电源退耦电容"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 3,
+            "description": "电源滤波电容"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "1x15 2.54mm",
+            "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+            "quantity": 2,
+            "description": "两侧IO扩展排针"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "2x3 2.54mm",
+            "footprint": "PinHeader_2x3_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "ICSP烧录接口排针"
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "轻触开关",
+            "footprint": "SW_Tactile_6x6mm_H5mm_Thruhole",
+            "quantity": 1,
+            "description": "系统复位按键"
+        },
+        {
+            "id": "F1",
+            "type": "FUSE",
+            "value": "500mA 自恢复",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "USB输入过流保护"
+        },
+        {
+            "id": "D1",
+            "type": "DIODE",
+            "value": "1N4007",
+            "footprint": "SMA_L4.4xW2.6mm_P2.5mm",
+            "quantity": 1,
+            "description": "外部电源反接保护"
+        }
+    ]
+}

@@ -1,0 +1,137 @@
+{
+    "project": "arduino_minimal_with_power_led",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "采用5V直流供电，可通过2.54mm排针外接电源",
+        "主控芯片预烧录Arduino Uno官方引导程序，可直接通过ICSP接口烧写用户程序",
+        "采用直插+0805贴装混合封装，兼顾DIY焊接便利性和电路紧凑性",
+        "包含基础复位电路保障系统运行可靠性"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino最小系统主控芯片，运行用户程序",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "20", "name": "AVCC"}
+            ],
+            "notes": "标准Arduino Uno同款主控，兼容性强、开发资料丰富，适合DIY场景"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S",
+            "quantity": 1,
+            "description": "主控外部无源时钟源，提供稳定工作时钟",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "Arduino官方标准工作频率，匹配引导程序预设参数"
+        },
+        {
+            "id": "C1/C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载电容，稳定时钟频率、防止晶振起振异常",
+            "pins": [
+                {"number": "1", "name": "CRYSTAL_PIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "16MHz无源晶振常用负载电容参数，兼容性好"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源去耦电容，滤除电源纹波、提高主控运行稳定性",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "MCU电源端标配去耦电容，成本低效果明显"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示LED限流电阻，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "LED_ANODE"}
+            ],
+            "notes": "5V供电下适配红色LED的常用限流参数，工作电流约3mA，亮度适中功耗低"
+        },
+        {
+            "id": "D1",
+            "type": "LED",
+            "value": "红色发光二极管",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源状态指示灯，系统供电正常时常亮",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE/GND"}
+            ],
+            "notes": "红色LED辨识度高，价格低廉，适合做电源指示"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻，防止主控误复位",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "AVR系列MCU标准复位上拉电阻参数，可靠性高"
+        },
+        {
+            "id": "J1",
+            "type": "PIN_HEADER",
+            "value": "2P 2.54mm直插排针",
+            "footprint": "PinHeader_2x01_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "外接电源输入接口",
+            "pins": [
+                {"number": "1", "name": "VCC_5V"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "通用2.54mm间距排针，方便用杜邦线连接外部电源"
+        },
+        {
+            "id": "J2",
+            "type": "PIN_HEADER",
+            "value": "6P 2.54mm ICSP排针",
+            "footprint": "PinHeader_2x03_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "AVR标准ICSP程序烧录接口，可烧写引导程序和用户固件",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ],
+            "notes": "标准AVR烧录接口，通用性强，适配绝大多数AVR烧录器"
+        }
+    ]
+}

@@ -1,0 +1,223 @@
+{
+    "project": "arduino_minimal_system_board",
+    "requirement": "帮我设计一块 Arduino 最小系统板",
+    "assumptions": [
+        "采用直插为主的封装，方便电子爱好者手工焊接制作",
+        "支持两种供电方式：USB 5V供电、DC 7~12V外接电源供电",
+        "预留ICSP下载接口和串口下载接口，兼容Arduino官方烧录规则",
+        "主控芯片预烧录Arduino Uno官方引导程序，可直接通过串口下载程序",
+        "系统工作电平为5V，兼容标准Arduino Uno外设"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino最小系统主控微控制器",
+            "pins": [
+                {"number": "7", "name": "VCC(5V)"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "PB6/XTAL1"},
+                {"number": "10", "name": "PB7/XTAL2"},
+                {"number": "1", "name": "PC6/RESET"},
+                {"number": "2", "name": "PD0/RXD"},
+                {"number": "3", "name": "PD1/TXD"},
+                {"number": "17", "name": "PB3/MOSI"},
+                {"number": "18", "name": "PB4/MISO"},
+                {"number": "19", "name": "PB5/SCK"}
+            ],
+            "notes": "官方Arduino Uno同款主控，生态完善、资料丰富、兼容性强"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S_TH",
+            "quantity": 1,
+            "description": "为MCU提供稳定的系统时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "16MHz为Arduino标准时钟频率，可保证串口通讯波特率准确"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配晶振参数保证振荡稳定",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配晶振参数保证振荡稳定",
+            "pins": [
+                {"number": "1", "name": "XTAL2"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源去耦电容，滤除电源高频纹波，提升系统稳定性",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，保证系统正常运行时复位引脚保持高电平",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "6x6x5mm轻触开关",
+            "footprint": "DIP-2_TACTILE",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚触发系统重启",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "D1",
+            "type": "LED",
+            "value": "红色直插LED",
+            "footprint": "DIP-2_3mm",
+            "quantity": 1,
+            "description": "电源状态指示灯，系统供电正常时点亮",
+            "pins": [
+                {"number": "1", "name": "ANODE(阳极)"},
+                {"number": "2", "name": "CATHODE(阴极)"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯限流电阻，限制LED工作电流防止过流烧毁",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "LED_ANODE"}
+            ]
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "LM1117-5V",
+            "footprint": "TO-220-3",
+            "quantity": 1,
+            "description": "线性稳压器，将外接7~12V直流输入转换为稳定5V给系统供电",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT(5V)"}
+            ],
+            "notes": "输出电流最大1A，满足最小系统及外接小功率外设供电需求"
+        },
+        {
+            "id": "C4",
+            "type": "CAP_ELECTROLYTIC",
+            "value": "10uF/25V",
+            "footprint": "Radial_D5.0mm_P2.5mm",
+            "quantity": 1,
+            "description": "稳压器输入滤波电容，滤除输入电源纹波",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C5",
+            "type": "CAP_ELECTROLYTIC",
+            "value": "10uF/16V",
+            "footprint": "Radial_D5.0mm_P2.5mm",
+            "quantity": 1,
+            "description": "稳压器输出滤波电容，保证输出5V电压稳定",
+            "pins": [
+                {"number": "1", "name": "VOUT(5V)"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "DC_CONNECTOR",
+            "value": "DC-005",
+            "footprint": "DIP-3",
+            "quantity": 1,
+            "description": "外接直流电源输入接口，支持7~12V DC电源输入",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J2",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB Type B",
+            "footprint": "SMD_MicroUSB_B",
+            "quantity": 1,
+            "description": "USB供电接口，可直接通过USB线获取5V电源给系统供电",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V)"},
+                {"number": "5", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "ICSP 6P排针",
+            "footprint": "Header_2x03_2.54mm",
+            "quantity": 1,
+            "description": "ICSP程序下载接口，可用于烧录MCU引导程序或固件",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC(5V)"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J4",
+            "type": "HEADER",
+            "value": "串口4P排针",
+            "footprint": "Header_1x04_2.54mm",
+            "quantity": 1,
+            "description": "串口通讯/下载接口，可外接USB转TTL模块实现程序下载和串口通讯",
+            "pins": [
+                {"number": "1", "name": "VCC(5V)"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "TXD"},
+                {"number": "4", "name": "RXD"}
+            ]
+        }
+    ]
+}

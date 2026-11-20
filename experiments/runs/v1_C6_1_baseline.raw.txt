@@ -1,0 +1,173 @@
+{
+    "project": "arduino_minimal_system_with_power_led",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "采用Type-C接口5V供电，无需额外电压转换电路",
+        "主控选用DIP封装ATmega328P，预烧Arduino Uno官方bootloader",
+        "预留标准ISP烧录接口，支持程序烧录和bootloader更新",
+        "阻容元件优先选用0805封装，兼顾手工焊接难度和PCB尺寸"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU（预烧Arduino Uno bootloader）",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "系统主控芯片，运行用户编写的Arduino程序",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "22", "name": "GND"}
+            ],
+            "notes": "标准Arduino Uno主控，开发生态完善，DIP封装适合DIY手工焊接"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S_TH",
+            "quantity": 1,
+            "description": "为主控提供稳定的工作时钟",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "符合Arduino官方16MHz工作频率要求，匹配bootloader时序参数"
+        },
+        {
+            "id": "C1/C2",
+            "type": "CAP",
+            "value": "22pF ±5% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载电容，稳定晶振振荡频率",
+            "pins": [
+                {"number": "1", "name": "XTAL"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "匹配16MHz晶振的负载电容要求，避免晶振停振或频率偏移"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "USB Type-C 6Pin 卧插",
+            "footprint": "USB-C-6P_SMT_W10.5mm",
+            "quantity": 1,
+            "description": "5V电源输入接口",
+            "pins": [
+                {"number": "A1/A12", "name": "VBUS"},
+                {"number": "B1/B12", "name": "GND"},
+                {"number": "A5", "name": "CC1"},
+                {"number": "B5", "name": "CC2"}
+            ],
+            "notes": "Type-C接口通用性强，6Pin简化版足够满足供电需求，降低成本"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "10uF ±10% 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源输入滤波电容，滤除5V输入低频纹波",
+            "pins": [
+                {"number": "1", "name": "VBUS"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "100nF ±10% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控VCC去耦电容，滤除电源高频噪声",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "100nF ±10% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "主控AVCC去耦电容，提升ADC采样精度",
+            "pins": [
+                {"number": "1", "name": "AVCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "220Ω ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示LED限流电阻",
+            "pins": [
+                {"number": "1", "name": "VBUS"},
+                {"number": "2", "name": "LED_ANODE"}
+            ],
+            "notes": "5V供电下LED工作电流约10mA，亮度适中，避免LED过流烧毁"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色 0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源状态指示灯，5V供电正常时常亮",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "10kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，保证正常工作时复位引脚为高电平",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "轻触开关6x6x5mm",
+            "footprint": "DIP-4_6x6mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时复位引脚拉低，主控重启",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 3x2直插排针",
+            "footprint": "DIP-6_2.54mm_Pitch",
+            "quantity": 1,
+            "description": "ISP烧录接口，支持烧录bootloader和用户程序",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "MOSI"},
+                {"number": "4", "name": "MISO"},
+                {"number": "5", "name": "SCK"},
+                {"number": "6", "name": "RESET"}
+            ],
+            "notes": "符合AVR标准ISP烧录接口定义，兼容性强"
+        }
+    ]
+}

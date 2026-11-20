@@ -1,0 +1,142 @@
+{
+    "project": "3.3V/8MHz Arduino Pro Mini最小系统板",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "系统采用外部3.3V稳定直流输入，无需板载线性稳压器",
+        "采用FTDI串口烧录方式，预留DTR信号引脚支持自动烧录复位",
+        "引脚定义完全兼容官方Arduino Pro Mini 3.3V/8MHz版本",
+        "预留全部IO引脚供用户扩展使用"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，预装Arduino Pro Mini 3.3V/8MHz引导程序",
+            "pins": [
+                {"number": "4", "name": "VCC"},
+                {"number": "6", "name": "GND"},
+                {"number": "15", "name": "RESET"},
+                {"number": "26", "name": "XTAL1"},
+                {"number": "27", "name": "XTAL2"},
+                {"number": "16", "name": "RXD/D0"},
+                {"number": "17", "name": "TXD/D1"}
+            ],
+            "notes": "Arduino官方Pro Mini标准主控，3.3V下支持最高8MHz工作频率，兼容Arduino IDE开发"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz",
+            "footprint": "SMD_3225_3.2x2.5mm",
+            "quantity": 1,
+            "description": "无源晶振，为MCU提供8MHz外部时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL_OUT"},
+                {"number": "2", "name": "XTAL_IN"}
+            ],
+            "notes": "匹配3.3V工作电压下的主频要求，振荡稳定误差小"
+        },
+        {
+            "id": "C1,C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载电容，稳定晶振振荡频率",
+            "pins": [
+                {"number": "1", "name": "CRYSTAL_PIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "匹配8MHz无源晶振的负载参数，保证起振稳定"
+        },
+        {
+            "id": "C3,C4",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "电源去耦电容，滤除VCC和AVCC电源纹波",
+            "pins": [
+                {"number": "1", "name": "VCC/AVCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "通用电源去耦配置，提升电源稳定性，减少MCU运行干扰"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电容，连接DTR信号与复位引脚",
+            "pins": [
+                {"number": "1", "name": "DTR_IN"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "实现串口烧录时自动触发MCU复位进入烧录模式，无需手动按复位键"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，防止MCU误复位",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "常规复位电路配置，提升系统运行稳定性"
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "轻触按键",
+            "footprint": "SMD_6x6mm_H3.5mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时将复位引脚拉低触发系统复位",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "方便用户手动复位重启系统"
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "2.54mm单排排针12P",
+            "footprint": "TH_1x12_P2.54mm",
+            "quantity": 1,
+            "description": "数字IO及烧录接口排针",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "RXD"},
+                {"number": "4", "name": "TXD"},
+                {"number": "5", "name": "DTR"},
+                {"number": "6", "name": "RESET"}
+            ],
+            "notes": "兼容官方Pro Mini左侧引脚定义，支持烧录和数字IO扩展"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm单排排针12P",
+            "footprint": "TH_1x12_P2.54mm",
+            "quantity": 1,
+            "description": "模拟IO及电源扩展排针",
+            "pins": [
+                {"number": "1", "name": "A0"},
+                {"number": "2", "name": "A1"},
+                {"number": "3", "name": "A2"},
+                {"number": "4", "name": "A3"},
+                {"number": "5", "name": "A4/SDA"},
+                {"number": "6", "name": "A5/SCL"}
+            ],
+            "notes": "兼容官方Pro Mini右侧引脚定义，支持模拟量采集和I2C通信扩展"
+        }
+    ]
+}

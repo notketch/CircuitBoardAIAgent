@@ -1,0 +1,137 @@
+{
+    "project": "3.3V 8MHz Arduino Pro Mini 最小系统板",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "板载3.3V LDO稳压器，支持3.7V~12V外部直流输入或者FTDI接口供电",
+        "预留标准FTDI 6Pin接口，需外接USB转串口模块实现程序下载与串口通信",
+        "主控预烧录Arduino Pro Mini 3.3V/8MHz官方bootloader，兼容Arduino IDE开发",
+        "引脚布局兼容标准Arduino Pro Mini 328P 3.3V版本，可直接替换原有模块"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，负责运行用户程序、处理外设交互",
+            "pins": [
+                {"number": "4", "name": "VCC(3.3V)"},
+                {"number": "6", "name": "GND"},
+                {"number": "7", "name": "XTAL1"},
+                {"number": "8", "name": "XTAL2"},
+                {"number": "29", "name": "RESET"}
+            ],
+            "notes": "标准Arduino Pro Mini指定主控，32KB Flash、2KB SRAM、1KB EEPROM，资源充足，生态完善，支持3.3V 8MHz工作条件"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "MIC5205-3.3YM5",
+            "footprint": "SOT-23-5",
+            "quantity": 1,
+            "description": "3.3V线性稳压器，将外部输入的更高电压转换为稳定3.3V给系统供电",
+            "pins": [
+                {"number": "1", "name": "EN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "OUT(3.3V)"},
+                {"number": "4", "name": "VIN"},
+                {"number": "5", "name": "BYP"}
+            ],
+            "notes": "低压差LDO，静态电流仅20uA，输出电流最大150mA，完全满足系统低功耗、小电流需求"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz 18pF",
+            "footprint": "3225_4P_SMD",
+            "quantity": 1,
+            "description": "无源晶振，为MCU提供稳定的8MHz系统时钟",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "3", "name": "XTAL2"},
+                {"number": "2/4", "name": "GND"}
+            ],
+            "notes": "频率精度±20ppm，负载电容18pF，适配3.3V工作环境，振荡稳定"
+        },
+        {
+            "id": "C1/C2",
+            "type": "CAP",
+            "value": "22pF ±5% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载匹配电容，保证晶振振荡频率符合设计要求",
+            "pins": [{"number": "1", "name": "PIN1"}, {"number": "2", "name": "PIN2"}]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源去耦电容，滤除电源高频噪声，稳定供电",
+            "pins": [{"number": "1", "name": "VCC"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "1uF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输入滤波电容，抑制输入电压纹波，防止LDO自激",
+            "pins": [{"number": "1", "name": "VIN"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "1uF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LDO输出滤波电容，保证输出3.3V电压稳定，降低纹波",
+            "pins": [{"number": "1", "name": "3.3V"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "DTR信号隔直电容，实现程序下载时自动复位MCU，无需手动触发复位",
+            "pins": [{"number": "1", "name": "DTR"}, {"number": "2", "name": "RESET"}]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，维持复位引脚常态高电平，防止误触发复位",
+            "pins": [{"number": "1", "name": "3.3V"}, {"number": "2", "name": "RESET"}]
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "6x6mm轻触按键",
+            "footprint": "6x6mm_SMD_Tactile",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚，触发MCU系统复位",
+            "pins": [{"number": "1", "name": "RESET"}, {"number": "2", "name": "GND"}]
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "2.54mm 1x6排针",
+            "footprint": "2.54mm_1x6_PinHeader",
+            "quantity": 1,
+            "description": "FTDI下载接口，连接USB转串口模块实现程序下载、串口通信功能",
+            "pins": [
+                {"number": "1", "name": "DTR"},
+                {"number": "2", "name": "RX"},
+                {"number": "3", "name": "TX"},
+                {"number": "4", "name": "VCC"},
+                {"number": "5", "name": "GND"},
+                {"number": "6", "name": "RST"}
+            ]
+        }
+    ]
+}

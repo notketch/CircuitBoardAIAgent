@@ -1,0 +1,205 @@
+{
+  "project": "Arduino Nano 兼容开发板",
+  "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+  "assumptions": [
+    "采用Type-C接口作为USB输入，兼容原版Nano引脚定义",
+    "搭载CH340C作为USB转串口芯片，无需外置晶振",
+    "支持5V USB供电、外部电源供电两种方式",
+    "板载电源、TX、RX状态指示灯"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-AU",
+      "footprint": "TQFP-32_7x7mm_P0.8mm",
+      "quantity": 1,
+      "description": "8位AVR微控制器，Arduino Nano主控",
+      "notes": "预烧录Arduino Nano bootloader"
+    },
+    {
+      "id": "U2",
+      "type": "IC",
+      "value": "CH340C",
+      "footprint": "SOP-16_3.9x9.9mm_P1.27mm",
+      "quantity": 1,
+      "description": "USB转串口芯片，内置晶振"
+    },
+    {
+      "id": "U3",
+      "type": "REGULATOR",
+      "value": "AMS1117-5V",
+      "footprint": "SOT-223",
+      "quantity": 1,
+      "description": "5V线性稳压器，最大输出1A"
+    },
+    {
+      "id": "U4",
+      "type": "REGULATOR",
+      "value": "AMS1117-3.3V",
+      "footprint": "SOT-223",
+      "quantity": 1,
+      "description": "3.3V线性稳压器，最大输出800mA"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "USB Type-C 母座",
+      "footprint": "USB-C_16Pin_SMD_6.5x9.5mm",
+      "quantity": 1,
+      "description": "USB供电及串行通讯接口"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz ±20ppm 18pF",
+      "footprint": "HC-49S_SMD",
+      "quantity": 1,
+      "description": "MCU主时钟晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "10uF 10V X7R",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "5V输入滤波电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "100nF 50V X7R",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "5V输出去耦电容"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "10uF 10V X7R",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "3.3V输入滤波电容"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "100nF 50V X7R",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "3.3V输出去耦电容"
+    },
+    {
+      "id": "C5",
+      "type": "CAP",
+      "value": "22pF 50V C0G",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C6",
+      "type": "CAP",
+      "value": "22pF 50V C0G",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "1kΩ ±5%",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源指示灯限流电阻"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "1kΩ ±5%",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "TX指示灯限流电阻"
+    },
+    {
+      "id": "R3",
+      "type": "RES",
+      "value": "1kΩ ±5%",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "RX指示灯限流电阻"
+    },
+    {
+      "id": "R4",
+      "type": "RES",
+      "value": "10kΩ ±5%",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色 0805",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "5V电源状态指示灯"
+    },
+    {
+      "id": "LED2",
+      "type": "LED",
+      "value": "绿色 0805",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "串口发送状态指示灯"
+    },
+    {
+      "id": "LED3",
+      "type": "LED",
+      "value": "绿色 0805",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "串口接收状态指示灯"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "1x15 2.54mm 直插排针",
+      "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "左侧IO引脚排针"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "1x15 2.54mm 直插排针",
+      "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "右侧IO引脚排针"
+    },
+    {
+      "id": "J4",
+      "type": "HEADER",
+      "value": "2x3 2.54mm 直插排针",
+      "footprint": "PinHeader_2x3_P2.54mm_Vertical",
+      "quantity": 1,
+      "description": "ICSP程序烧录接口"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "6x6x5mm 轻触开关",
+      "footprint": "SW_Tactile_6x6mm_P2.54mm",
+      "quantity": 1,
+      "description": "系统复位按键"
+    },
+    {
+      "id": "F1",
+      "type": "FUSE",
+      "value": "500mA 自恢复保险丝",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "USB输入过流保护"
+    }
+  ]
+}

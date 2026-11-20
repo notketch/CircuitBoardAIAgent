@@ -1,0 +1,242 @@
+{
+    "project": "arduino_nano_compatible_development_board",
+    "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+    "assumptions": [
+        "兼容原版Arduino Nano引脚定义，可直接替换原版Nano使用",
+        "支持USB Type-C 5V供电和7-12V VIN外部供电两种供电方式",
+        "内置CH340串口转换芯片，无需额外下载器即可通过Arduino IDE烧录固件",
+        "提供5V和3.3V双电源输出，最大输出电流分别为1A/0.8A",
+        "预留ISP烧录接口，支持Bootloader手动烧录"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，预烧录Arduino Nano官方Bootloader，运行用户程序",
+            "pins": [
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "GND"},
+                {"number": "4", "name": "RESET"},
+                {"number": "5", "name": "XTAL1"},
+                {"number": "6", "name": "XTAL2"},
+                {"number": "30", "name": "TXD/PD1"},
+                {"number": "31", "name": "RXD/PD0"},
+                {"number": "17", "name": "D13/PB5"}
+            ],
+            "notes": "官方Arduino Nano同款主控，100%兼容Arduino生态和固件"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±10ppm",
+            "footprint": "SMD_3225_4P",
+            "quantity": 1,
+            "description": "MCU外部高速时钟源，提供稳定的系统时钟",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "时钟精度满足UART串口通信要求，波特率误差小于1%"
+        },
+        {
+            "id": "C7/C8",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载电容，匹配16MHz晶振的谐振参数，保证稳定起振",
+            "pins": [
+                {"number": "1", "name": "INPUT"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻，默认拉高RESET引脚电平，防止误触发复位",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH_TACT",
+            "value": "6x6mm轻触按键",
+            "footprint": "SMD_6x6mm_4P",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低RESET电平触发系统复位",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "USB Type-C 16P",
+            "footprint": "SMD_USB-C_16P",
+            "quantity": 1,
+            "description": "供电和USB通信接口，提供5V电源输入，同时实现固件下载和串口调试",
+            "pins": [
+                {"number": "A1/A9", "name": "VBUS"},
+                {"number": "B1/B9", "name": "GND"},
+                {"number": "A6", "name": "D+"},
+                {"number": "A7", "name": "D-"}
+            ],
+            "notes": "Type-C接口支持正反插，兼容性优于传统Micro USB"
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340G",
+            "footprint": "SOP-16_3.9mm_P1.27mm",
+            "quantity": 1,
+            "description": "USB转TTL串口芯片，实现USB信号和MCU串口信号的转换，支持固件烧录和串口通信",
+            "pins": [
+                {"number": "4", "name": "VCC"},
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "TXD"},
+                {"number": "3", "name": "RXD"},
+                {"number": "7", "name": "D+"},
+                {"number": "8", "name": "D-"}
+            ],
+            "notes": "驱动程序普及，成本低，兼容性好，可替代原版FT232芯片降低方案成本"
+        },
+        {
+            "id": "R2/R3",
+            "type": "RES",
+            "value": "22Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "USB差分信号线限流电阻，保护CH340接口，提高信号完整性"
+        },
+        {
+            "id": "U3",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "5V线性稳压器，将VIN输入的7-12V电压稳压到5V给系统供电",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT_5V"}
+            ],
+            "notes": "最大输出电流1A，满足大部分外接模块的供电需求"
+        },
+        {
+            "id": "D1",
+            "type": "DIODE",
+            "value": "SS14",
+            "footprint": "SMA",
+            "quantity": 1,
+            "description": "VIN输入防反接二极管，防止外部电源反接损坏电路",
+            "pins": [
+                {"number": "1", "name": "VIN_INPUT"},
+                {"number": "2", "name": "U3_VIN"}
+            ]
+        },
+        {
+            "id": "C1/C3",
+            "type": "CAP",
+            "value": "10uF X5R",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "5V LDO输入输出滤波电容，滤除电源纹波，保证输出电压稳定"
+        },
+        {
+            "id": "U4",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "3.3V线性稳压器，将5V电压稳压到3.3V给外设供电",
+            "pins": [
+                {"number": "1", "name": "VIN_5V"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT_3.3V"}
+            ],
+            "notes": "最大输出电流800mA，满足3.3V外设供电需求"
+        },
+        {
+            "id": "C2/C4",
+            "type": "CAP",
+            "value": "10uF X5R",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "3.3V LDO输入输出滤波电容，滤除电源纹波"
+        },
+        {
+            "id": "C5/C6/C9",
+            "type": "CAP",
+            "value": "100nF X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 3,
+            "description": "电源去耦电容，分别给MCU、CH340、LDO电源引脚去耦，滤除高频噪声"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V电源指示灯，系统上电时点亮"
+        },
+        {
+            "id": "R4",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源LED限流电阻，防止LED过流损坏"
+        },
+        {
+            "id": "LED2",
+            "type": "LED",
+            "value": "绿色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "用户可编程LED，对应Arduino D13引脚，可通过代码控制亮灭"
+        },
+        {
+            "id": "R5",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "用户LED限流电阻"
+        },
+        {
+            "id": "J2/J3",
+            "type": "HEADER",
+            "value": "2.54mm 15P单排排针",
+            "footprint": "TH_1x15_P2.54mm",
+            "quantity": 2,
+            "description": "两侧I/O扩展排针，兼容原版Arduino Nano引脚定义，方便外接模块",
+            "notes": "可根据需求选择直插或贴片排针"
+        },
+        {
+            "id": "J4",
+            "type": "HEADER",
+            "value": "2.54mm 6P ISP烧录排针",
+            "footprint": "TH_2x3_P2.54mm",
+            "quantity": 1,
+            "description": "ISP烧录接口，可直接烧录Bootloader或者固件",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ]
+        }
+    ]
+}

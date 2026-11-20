@@ -1,0 +1,192 @@
+{
+    "project": "arduino_minimal_system_board",
+    "requirement": "帮我设计一块 Arduino 最小系统板",
+    "assumptions": [
+        "采用5V供电，兼容标准Arduino Uno逻辑电平",
+        "预烧录Arduino Uno官方bootloader，支持外接USB转TTL模块串口下载程序，也支持ISP烧录",
+        "采用直插+0805贴片混合封装，降低手工焊接难度，方便面包板调试",
+        "引出MCU全部IO引脚，支持扩展外接电路",
+        "不含板载USB转串口芯片，降低整体成本"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino最小系统主控微控制器",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "2~6,11~13", "name": "D1~D13"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "21", "name": "AREF"},
+                {"number": "22", "name": "GND"},
+                {"number": "23~28", "name": "A0~A5"}
+            ],
+            "notes": "标准Arduino Uno主控芯片，开发生态完善，资料齐全，适合入门级开发场景"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S_ThroughHole",
+            "quantity": 1,
+            "description": "为MCU提供系统时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL1_IN"},
+                {"number": "2", "name": "XTAL2_OUT"}
+            ],
+            "notes": "符合Arduino标准主频要求，可保证UART串口通信波特率误差在允许范围内"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "匹配16MHz晶振负载要求，保证振荡频率稳定"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容",
+            "pins": [
+                {"number": "1", "name": "XTAL2"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "常态下将RESET引脚拉高，避免系统误复位"
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "6x6mm轻触按键",
+            "footprint": "Tactile_Switch_6x6mm_ThroughHole",
+            "quantity": 1,
+            "description": "手动复位按键",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "按下时拉低RESET电平触发系统复位，方便程序下载或系统重启"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF ±10%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "数字电源去耦电容",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "滤除电源高频噪声，稳定MCU数字电源供电"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "10Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "AVCC滤波电阻",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "AVCC"}
+            ],
+            "notes": "降低模拟电源侧噪声，提升ADC采样精度"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "100nF ±10%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "模拟电源去耦电容",
+            "pins": [
+                {"number": "1", "name": "AVCC"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "滤除模拟电源高频噪声，提升模拟外设工作稳定性"
+        },
+        {
+            "id": "J1",
+            "type": "POWER_CONNECTOR",
+            "value": "2P 2.54mm直排针",
+            "footprint": "Header_1x02_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "外接供电接口",
+            "pins": [
+                {"number": "1", "name": "5V_IN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "支持外接5V电源输入给系统供电"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "14P 2.54mm直排针",
+            "footprint": "Header_1x14_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "左侧IO引出接口",
+            "pins": [
+                {"number": "1~14", "name": "D0~D13、VCC、GND"}
+            ],
+            "notes": "引出数字IO、电源引脚，方便外接扩展模块"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "14P 2.54mm直排针",
+            "footprint": "Header_1x14_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "右侧IO引出接口",
+            "pins": [
+                {"number": "1~6", "name": "A0~A5"},
+                {"number": "7~14", "name": "AREF、RESET、GND、AVCC等"}
+            ],
+            "notes": "引出模拟IO、参考电源等引脚，满足模拟信号采集需求"
+        },
+        {
+            "id": "J4",
+            "type": "ISP_CONNECTOR",
+            "value": "6P 2.54mm双排排针",
+            "footprint": "Header_2x03_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "ISP烧录接口",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ],
+            "notes": "用于烧录bootloader或离线下载程序，适配标准ISP烧录器"
+        }
+    ]
+}

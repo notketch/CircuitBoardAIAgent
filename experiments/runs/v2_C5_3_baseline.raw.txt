@@ -1,0 +1,118 @@
+{
+    "project": "3.3V/8MHz Arduino Pro Mini最小系统板",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "主控采用预刷Arduino Pro Mini 3.3V 8MHz bootloader的ATmega328P",
+        "支持5V外部输入转3.3V供电，预留6Pin串口烧录接口",
+        "仅保留最小系统必要外围电路"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7x0.8P",
+            "quantity": 1,
+            "description": "8位AVR主控 预刷对应引导程序",
+            "pins": [{"number": null, "name": "全功能引脚"}],
+            "notes": "需预先烧录3.3V 8MHz版本Pro Mini bootloader"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz",
+            "footprint": "SMD_3225_4P",
+            "quantity": 1,
+            "description": "无源晶振 ±10ppm",
+            "pins": [{"number": null, "name": "晶振输入输出"}]
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "晶振负载电容"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "晶振负载电容"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "MCU电源去耦电容"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "3.3V线性稳压器 1A输出"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "LDO输入滤波电容"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "LDO输出滤波电容"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻"
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "轻触开关",
+            "footprint": "SMD_3x4x2mm",
+            "quantity": 1,
+            "description": "系统复位按键"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "3.3V电源指示灯"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "LED限流电阻"
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "6Pin单排",
+            "footprint": "2.54mm_1x6P排针",
+            "quantity": 1,
+            "description": "串口烧录+供电接口"
+        }
+    ]
+}

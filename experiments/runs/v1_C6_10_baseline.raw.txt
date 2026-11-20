@@ -1,0 +1,184 @@
+{
+    "project": "arduino_minimal_system_with_power_led",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "双供电方案：支持Micro USB 5V输入，也支持7~12V DC直流输入",
+        "MCU预烧录Arduino Uno官方Bootloader，可直接通过Arduino IDE下载程序",
+        "元器件以直插/0805封装为主，适合爱好者手工焊接"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "系统主控芯片，运行Arduino程序",
+            "pins": [
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "22", "name": "GND"},
+                {"number": "1", "name": "RESET"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "20", "name": "AVCC"}
+            ],
+            "notes": "经典Arduino Uno主控，生态完善，预烧录Bootloader可直接对接Arduino IDE开发"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S",
+            "quantity": 1,
+            "description": "为MCU提供稳定的时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "Arduino标准时钟频率，可保证串口通信波特率精度"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配晶振参数保证振荡稳定",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}],
+            "notes": "NPO材质，温度稳定性好，适配16MHz晶振负载要求"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配晶振参数保证振荡稳定",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}],
+            "notes": "NPO材质，温度稳定性好，适配16MHz晶振负载要求"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-5.0V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "线性稳压芯片，将7~12V输入转为稳定5V给系统供电",
+            "pins": [
+                {"number": "1", "name": "GND"},
+                {"number": "2", "name": "VOUT"},
+                {"number": "3", "name": "VIN"}
+            ],
+            "notes": "低压差、输出电流大，足够驱动最小系统及常规外设"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB Type B",
+            "footprint": "TH_MicroUSB_B",
+            "quantity": 1,
+            "description": "5V供电输入接口，也可用于串口通信",
+            "pins": [
+                {"number": "1", "name": "VBUS"},
+                {"number": "2", "name": "D-"},
+                {"number": "3", "name": "D+"},
+                {"number": "5", "name": "GND"}
+            ],
+            "notes": "通用消费电子接口，配套数据线容易获取"
+        },
+        {
+            "id": "J3",
+            "type": "DC_JACK",
+            "value": "DC005 5.5*2.1mm",
+            "footprint": "TH_DC005",
+            "quantity": 1,
+            "description": "外接直流电源输入接口，支持7~12V输入",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "兼容常规电源适配器供电场景"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压芯片输入滤波电容，抑制电源纹波",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压芯片输出滤波电容，稳定5V输出电压",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源去耦电容，滤除高频噪声",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}],
+            "notes": "靠近MCU VCC引脚放置"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻，保证复位引脚常态为高电平",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "6*6mm轻触按键",
+            "footprint": "TH_6x6mm",
+            "quantity": 1,
+            "description": "系统复位按键，按下时拉低复位引脚触发MCU复位",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，通电时常亮提示系统供电正常",
+            "pins": [{"number": "1", "name": "ANODE"}, {"number": "2", "name": "CATHODE"}]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源LED限流电阻，防止LED过流烧毁",
+            "pins": [{"number": "1", "name": "1"}, {"number": "2", "name": "2"}]
+        },
+        {
+            "id": "J2",
+            "type": "CONN_HEADER",
+            "value": "2.54mm 6P直插排针",
+            "footprint": "TH_2.54mm_1x6P",
+            "quantity": 1,
+            "description": "ICSP烧录接口，用于烧录MCU Bootloader及离线下载程序",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ]
+        }
+    ]
+}

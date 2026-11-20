@@ -1,0 +1,151 @@
+{
+  "project": "Arduino Pro Mini 3.3V 8MHz 最小系统板",
+  "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+  "assumptions": [
+    "主控采用ATmega328P-AU，预烧录对应版本引导程序",
+    "输入电源范围为4.5V~12V直流",
+    "IO引脚兼容原版Arduino Pro Mini定义"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-AU",
+      "footprint": "TQFP-32_7x7mm_P0.8mm",
+      "quantity": 1,
+      "description": "8位AVR微控制器，预烧录引导程序",
+      "pins": [{"number": null, "name": "通用IO/外设引脚"}],
+      "notes": "需烧录3.3V 8MHz版本Pro Mini bootloader"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "8MHz",
+      "footprint": "HC-49S_THT",
+      "quantity": 1,
+      "description": "8MHz无源晶振，负载电容22pF",
+      "pins": [{"number": null, "name": "晶振引脚"}],
+      "notes": ""
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容",
+      "pins": null,
+      "notes": "NP0材质"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "晶振负载电容",
+      "pins": null,
+      "notes": "NP0材质"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻",
+      "pins": null,
+      "notes": "精度±5%"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触开关",
+      "footprint": "6x6mm_THT",
+      "quantity": 1,
+      "description": "复位按键",
+      "pins": null,
+      "notes": "高度5mm"
+    },
+    {
+      "id": "U2",
+      "type": "REGULATOR",
+      "value": "AMS1117-3.3V",
+      "footprint": "SOT-223",
+      "quantity": 1,
+      "description": "3.3V线性稳压器，输出800mA",
+      "pins": [{"number": null, "name": "IN/OUT/GND"}],
+      "notes": ""
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "10μF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "稳压器输入滤波电容",
+      "pins": null,
+      "notes": "X5R材质，耐压16V"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "稳压器输出滤波电容",
+      "pins": null,
+      "notes": "X7R材质"
+    },
+    {
+      "id": "C5",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "MCU电源去耦电容",
+      "pins": null,
+      "notes": "X7R材质"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "电源指示灯",
+      "pins": null,
+      "notes": ""
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "1kΩ",
+      "footprint": "0805",
+      "quantity": 1,
+      "description": "LED限流电阻",
+      "pins": null,
+      "notes": "精度±5%"
+    },
+    {
+      "id": "J1",
+      "type": "HEADER",
+      "value": "1x12P 2.54mm",
+      "footprint": "SingleRow_1x12_P2.54mm_THT",
+      "quantity": 1,
+      "description": "左侧IO排针",
+      "pins": null,
+      "notes": "直插弯针/直针可选"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "1x12P 2.54mm",
+      "footprint": "SingleRow_1x12_P2.54mm_THT",
+      "quantity": 1,
+      "description": "右侧IO排针",
+      "pins": null,
+      "notes": "直插弯针/直针可选"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+    "project": "arduino_minimal_system_with_power_led",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+        "采用5V Micro USB供电，兼容常规USB电源适配器",
+        "主控使用DIP封装ATmega328P，支持预烧录Arduino bootloader直接使用",
+        "时钟采用16MHz外部晶振，符合Arduino标准时钟配置",
+        "支持手动复位功能",
+        "预留IO扩展排针方便外接外设"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PN",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino系统主控芯片，运行用户程序",
+            "pins": [
+                {"number": "7", "name": "VCC(5V)"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "RXD"},
+                {"number": "3", "name": "TXD"}
+            ],
+            "notes": "Arduino Uno官方同款主控，生态完善、资料丰富，兼容性强"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm",
+            "footprint": "HC-49S-4",
+            "quantity": 1,
+            "description": "外部时钟源，为MCU提供稳定的运行时钟",
+            "pins": [
+                {"number": "1", "name": "OUT1"},
+                {"number": "2", "name": "OUT2"}
+            ],
+            "notes": "16MHz为Arduino标准时钟频率，匹配bootloader波特率配置，串口通信稳定"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ],
+            "notes": "匹配16MHz晶振负载要求，保证振荡频率精度"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF ±10%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源去耦电容",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ],
+            "notes": "滤除电源高频噪声，靠近MCU电源引脚放置，保证供电稳定"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ],
+            "notes": "为RESET引脚提供高电平上拉，防止MCU误复位"
+        },
+        {
+            "id": "S1",
+            "type": "PUSH_BUTTON",
+            "value": "轻触按键",
+            "footprint": "DIP-4_P2.54mm",
+            "quantity": 1,
+            "description": "手动复位按键",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ],
+            "notes": "按下时拉低RESET引脚，触发MCU系统复位"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB Type-B",
+            "footprint": "SMD_MicroUSB_B",
+            "quantity": 1,
+            "description": "供电输入接口",
+            "pins": [
+                {"number": "1", "name": "VBUS(5V)"},
+                {"number": "5", "name": "GND"}
+            ],
+            "notes": "兼容常见手机充电线，供电方便"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色 0805",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源状态指示灯",
+            "pins": [
+                {"number": "1", "name": "ANODE(阳极)"},
+                {"number": "2", "name": "CATHODE(阴极)"}
+            ],
+            "notes": "供电正常时点亮，直观指示系统电源状态"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LED限流电阻",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "2", "name": "PIN2"}
+            ],
+            "notes": "限制LED工作电流在2mA左右，防止LED过流烧毁"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 16P单排排针",
+            "footprint": "DIP-16_P2.54mm",
+            "quantity": 2,
+            "description": "IO扩展排针",
+            "pins": [
+                {"number": "1", "name": "PIN1"},
+                {"number": "16", "name": "PIN16"}
+            ],
+            "notes": "引出MCU所有GPIO、电源、地引脚，方便外接外设调试"
+        }
+    ]
+}

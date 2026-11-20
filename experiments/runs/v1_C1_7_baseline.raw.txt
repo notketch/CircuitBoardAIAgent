@@ -1,0 +1,238 @@
+{
+    "project": "arduino_minimal_system",
+    "requirement": "帮我设计一块 Arduino 最小系统板",
+    "assumptions": [
+        "兼容Arduino Uno官方bootloader，采用标准16MHz时钟配置",
+        "以直插封装为主，方便手工焊接、面包板调试和元件替换",
+        "支持ISP烧录、串口下载两种程序烧录方式",
+        "支持USB 5V供电和外部7-12V直流供电两种供电方式",
+        "预留电源指示灯、手动复位和自动复位功能，提升易用性"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28_W7.62mm",
+            "quantity": 1,
+            "description": "Arduino最小系统主控微控制器，运行用户程序和Arduino固件",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "RXD"},
+                {"number": "3", "name": "TXD"},
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "22", "name": "GND"}
+            ],
+            "notes": "Arduino Uno官方标配主控，生态资源丰富，资料齐全，适合各类DIY项目"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz ±20ppm 18pF",
+            "footprint": "HC-49S_DIP",
+            "quantity": 1,
+            "description": "外部无源晶振，为主控提供标准时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL_IN"},
+                {"number": "2", "name": "XTAL_OUT"}
+            ],
+            "notes": "符合Arduino官方时钟参数，保证串口、I2C等外设时序准确"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF NPO 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，接XTAL1到GND，匹配晶振参数保证稳定起振",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "NPO材质陶瓷电容，温漂小，适合晶振负载电路"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF NPO 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，接XTAL2到GND，匹配晶振参数保证稳定起振",
+            "pins": [
+                {"number": "1", "name": "XTAL2"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，常态下拉高RESET引脚，保证MCU正常工作",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "RESET"}
+            ]
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH_TACT",
+            "value": "6*6*5mm轻触开关",
+            "footprint": "DIP-4_P2.54mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低RESET引脚触发MCU复位重启",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源去耦电容，靠近MCU VCC引脚放置，滤除电源高频噪声",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF X7R 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V电源滤波电容，滤除电源低频纹波，提升供电稳定性",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "100nF X7R 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电容，接串口DTR信号到RESET引脚，实现下载时自动复位MCU",
+            "pins": [
+                {"number": "1", "name": "DTR"},
+                {"number": "2", "name": "RESET"}
+            ],
+            "notes": "Arduino标准自动复位电路元件，无需手动按复位键即可下载程序"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色0805发光二极管",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源指示灯，通电后点亮，指示系统供电正常",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ]
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω ±5% 1/8W",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LED限流电阻，限制电源指示灯电流，防止LED过流烧毁",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "LED_ANODE"}
+            ]
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-5.0V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "线性稳压器，将外部7-12V直流输入转换为5V给系统供电",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT"}
+            ],
+            "notes": "低压差线性稳压器，输出最大电流1A，满足最小系统供电需求"
+        },
+        {
+            "id": "C6",
+            "type": "CAP_ELECTROLYTIC",
+            "value": "100uF 25V",
+            "footprint": "RAD-0.2",
+            "quantity": 1,
+            "description": "稳压器输入滤波电容，滤除外部输入电源纹波",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "C7",
+            "type": "CAP_ELECTROLYTIC",
+            "value": "10uF 16V",
+            "footprint": "RAD-0.1",
+            "quantity": 1,
+            "description": "稳压器输出滤波电容，保证5V输出稳定",
+            "pins": [
+                {"number": "1", "name": "VOUT"},
+                {"number": "2", "name": "GND"}
+            ]
+        },
+        {
+            "id": "J1",
+            "type": "CONN_HEADER",
+            "value": "2*3P 2.54mm直插排针",
+            "footprint": "DIP-6_P2.54mm",
+            "quantity": 1,
+            "description": "ISP下载接口，用于烧录MCU bootloader或者下载用户程序",
+            "pins": [
+                {"number": "1", "name": "MISO"},
+                {"number": "2", "name": "VCC"},
+                {"number": "3", "name": "SCK"},
+                {"number": "4", "name": "MOSI"},
+                {"number": "5", "name": "RESET"},
+                {"number": "6", "name": "GND"}
+            ],
+            "notes": "标准AVR ISP接口，兼容通用下载器"
+        },
+        {
+            "id": "J2",
+            "type": "CONN_HEADER",
+            "value": "1*5P 2.54mm直插排针",
+            "footprint": "DIP-5_P2.54mm",
+            "quantity": 1,
+            "description": "串口通信接口，可外接USB转串口模块实现程序下载和串口调试",
+            "pins": [
+                {"number": "1", "name": "VCC"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "TXD"},
+                {"number": "4", "name": "RXD"},
+                {"number": "5", "name": "DTR"}
+            ]
+        },
+        {
+            "id": "J3",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB 2.0母座",
+            "footprint": "DIP-5_P2.54mm",
+            "quantity": 1,
+            "description": "USB供电接口，可通过USB线直接接入5V电源给系统供电",
+            "pins": [
+                {"number": "1", "name": "VBUS"},
+                {"number": "5", "name": "GND"}
+            ]
+        }
+    ]
+}

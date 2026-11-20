@@ -1,0 +1,21 @@
+
+=== v2 | T=0.2 | reps=1 | cases=['C1', 'C4'] ===
+  OK v2 C1#1   raw=1 strip=1 schema=1 cover=1 OK
+  OK v2 C4#1   raw=1 strip=1 schema=1 cover=1 OK
+
+===== v2 汇总 (T=0.2) =====
+  调用总数        : 2   API 失败率: 0.0%
+  L1 严格 JSON 率 : 100.0%
+  L2 宽松解析率   : 100.0%
+  L3 Schema 合格率: 100.0%   <-- 主指标
+  L4 内容合格率   : 100.0%   <-- 验收指标
+
+  失败模式分布:
+
+  逐样例 L4:
+    C1: 100%  (n=1)
+    C4: 100%  (n=1)
+
+  明细已写入: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\validity_report.csv
+  原始输出已存: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\runs
+

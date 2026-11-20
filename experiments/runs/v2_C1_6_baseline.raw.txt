@@ -1,0 +1,123 @@
+{
+  "project": "Arduino 最小系统板",
+  "requirement": "帮我设计一块 Arduino 最小系统板",
+  "assumptions": [
+    "主控采用ATmega328P-PU，预刷Arduino Uno bootloader",
+    "系统工作电压5V，主频16MHz",
+    "预留标准IO扩展接口及ISP下载接口"
+  ],
+  "components": [
+    {
+      "id": "U1",
+      "type": "MCU",
+      "value": "ATmega328P-PU",
+      "footprint": "DIP-28_2.54mm",
+      "quantity": 1,
+      "description": "兼容Arduino Uno的8位AVR微控制器"
+    },
+    {
+      "id": "Y1",
+      "type": "CRYSTAL",
+      "value": "16MHz",
+      "footprint": "HC-49S_THT",
+      "quantity": 1,
+      "description": "系统主时钟无源晶振"
+    },
+    {
+      "id": "C1",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "Radial_D5.0mm_P2.54mm",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "C2",
+      "type": "CAP",
+      "value": "22pF",
+      "footprint": "Radial_D5.0mm_P2.54mm",
+      "quantity": 1,
+      "description": "晶振负载电容"
+    },
+    {
+      "id": "R1",
+      "type": "RES",
+      "value": "10kΩ",
+      "footprint": "AXIAL-0.4",
+      "quantity": 1,
+      "description": "复位引脚上拉电阻"
+    },
+    {
+      "id": "SW1",
+      "type": "SWITCH",
+      "value": "轻触开关",
+      "footprint": "SW_THT_6x6mm",
+      "quantity": 1,
+      "description": "系统复位按键"
+    },
+    {
+      "id": "C3",
+      "type": "CAP",
+      "value": "100nF",
+      "footprint": "Radial_D5.0mm_P2.54mm",
+      "quantity": 1,
+      "description": "电源高频滤波电容"
+    },
+    {
+      "id": "C4",
+      "type": "CAP",
+      "value": "10uF",
+      "footprint": "Radial_D5.0mm_P2.54mm",
+      "quantity": 1,
+      "description": "电源低频滤波电容"
+    },
+    {
+      "id": "LED1",
+      "type": "LED",
+      "value": "红色",
+      "footprint": "LED_THT_3mm",
+      "quantity": 1,
+      "description": "电源状态指示灯"
+    },
+    {
+      "id": "R2",
+      "type": "RES",
+      "value": "220Ω",
+      "footprint": "AXIAL-0.4",
+      "quantity": 1,
+      "description": "电源指示灯限流电阻"
+    },
+    {
+      "id": "J1",
+      "type": "USB_CONNECTOR",
+      "value": "Micro USB",
+      "footprint": "USB_Micro-B_THT",
+      "quantity": 1,
+      "description": "5V电源输入接口"
+    },
+    {
+      "id": "J2",
+      "type": "HEADER",
+      "value": "2x3排针",
+      "footprint": "PinHeader_2x3_P2.54mm",
+      "quantity": 1,
+      "description": "ISP程序下载接口"
+    },
+    {
+      "id": "J3",
+      "type": "HEADER",
+      "value": "1x14排针",
+      "footprint": "PinHeader_1x14_P2.54mm",
+      "quantity": 1,
+      "description": "数字IO扩展接口"
+    },
+    {
+      "id": "J4",
+      "type": "HEADER",
+      "value": "1x8排针",
+      "footprint": "PinHeader_1x8_P2.54mm",
+      "quantity": 1,
+      "description": "模拟IO及电源扩展接口"
+    }
+  ]
+}

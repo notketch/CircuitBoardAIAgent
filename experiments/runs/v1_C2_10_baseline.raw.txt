@@ -1,0 +1,337 @@
+{
+    "project": "Arduino_Nano_Compatible_Development_Board",
+    "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+    "assumptions": [
+        "支持Type-C USB接口供电/通信和DC 7~12V外接电源输入",
+        "采用CH340C作为USB转串口芯片，兼容Windows/Mac/Linux主流系统驱动",
+        "所有GPIO引脚定义与官方Arduino Nano V3.x完全一致",
+        "预留3.3V电源输出引脚，最大支持500mA输出",
+        "支持自动下载功能，无需手动按复位键烧录程序"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控微控制器，执行用户程序",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "7", "name": "VCC"},
+                {"number": "8", "name": "GND"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "21", "name": "AREF"},
+                {"number": "22", "name": "GND"},
+                {"number": "26", "name": "D13/LED"}
+            ],
+            "notes": "官方Arduino Nano采用的主控芯片，烧录对应bootloader后完全兼容Arduino IDE"
+        },
+        {
+            "id": "U2",
+            "type": "USB_TO_UART",
+            "value": "CH340C",
+            "footprint": "SOP-16_P1.27mm",
+            "quantity": 1,
+            "description": "USB转UART桥接芯片，实现PC与MCU的串口通信和程序下载",
+            "pins": [
+                {"number": "2", "name": "UD-"},
+                {"number": "3", "name": "UD+"},
+                {"number": "6", "name": "TXD"},
+                {"number": "7", "name": "RXD"},
+                {"number": "13", "name": "DTR"},
+                {"number": "8", "name": "GND"},
+                {"number": "16", "name": "VCC"}
+            ],
+            "notes": "内置晶振，无需外接时钟元件，外围电路简单，驱动普及率高"
+        },
+        {
+            "id": "U3",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "5V线性稳压器，将外接7~12V输入降压为5V给系统供电",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT"}
+            ],
+            "notes": "最大输出电流1A，满足板载电路和常规外设供电需求"
+        },
+        {
+            "id": "U4",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "3.3V线性稳压器，输出3.3V给外接低压外设供电",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VOUT"}
+            ],
+            "notes": "最大输出电流800mA，满足主流3.3V外设供电需求"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S",
+            "quantity": 1,
+            "description": "无源晶振，为MCU提供工作时钟源",
+            "pins": [
+                {"number": "1", "name": "XTAL1"},
+                {"number": "2", "name": "XTAL2"}
+            ],
+            "notes": "匹配官方Arduino Nano标准时钟频率，适配官方bootloader"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Type-C 16Pin卧插",
+            "footprint": "USB-C_16Pin_Horizontal",
+            "quantity": 1,
+            "description": "USB接口，用于5V供电和PC通信",
+            "pins": [
+                {"number": "A1/A12/B1/B12", "name": "GND"},
+                {"number": "A4/A9/B4/B9", "name": "VBUS"},
+                {"number": "A6", "name": "D+"},
+                {"number": "A7", "name": "D-"},
+                {"number": "A5", "name": "CC1"},
+                {"number": "B5", "name": "CC2"}
+            ],
+            "notes": "支持正反插，适配当前主流Type-C数据线"
+        },
+        {
+            "id": "J2",
+            "type": "DC_CONNECTOR",
+            "value": "DC-005",
+            "footprint": "DC-005_TH",
+            "quantity": 1,
+            "description": "直流电源输入接口，支持7~12V外接电源输入",
+            "pins": [
+                {"number": "1", "name": "VIN"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "支持大功率外设供电，适配常见5.5*2.1mm DC插头"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "2.54mm 1x15P直插排针",
+            "footprint": "2.54mm_1x15_TH",
+            "quantity": 1,
+            "description": "左侧GPIO排针，引脚定义与官方Nano完全兼容",
+            "pins": [],
+            "notes": "标准2.54mm间距，适配杜邦线和面包板"
+        },
+        {
+            "id": "J4",
+            "type": "HEADER",
+            "value": "2.54mm 1x15P直插排针",
+            "footprint": "2.54mm_1x15_TH",
+            "quantity": 1,
+            "description": "右侧GPIO排针，引脚定义与官方Nano完全兼容",
+            "pins": [],
+            "notes": "标准2.54mm间距，适配杜邦线和面包板"
+        },
+        {
+            "id": "J5",
+            "type": "HEADER",
+            "value": "2.54mm 2x3P ICSP排针",
+            "footprint": "2.54mm_2x3_TH",
+            "quantity": 1,
+            "description": "ICSP烧录接口，用于烧录MCU bootloader",
+            "pins": [],
+            "notes": "兼容标准AVR ISP烧录器"
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "6x6x5mm轻触开关",
+            "footprint": "TACTILE_6x6mm_TH",
+            "quantity": 1,
+            "description": "复位按键，手动复位MCU",
+            "pins": [
+                {"number": "1", "name": "RESET"},
+                {"number": "2", "name": "GND"}
+            ],
+            "notes": "立式封装，操作手感好"
+        },
+        {
+            "id": "D1",
+            "type": "LED",
+            "value": "0805红色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V电源指示灯，通电时常亮",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ]
+        },
+        {
+            "id": "D2",
+            "type": "LED",
+            "value": "0805黄色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "用户LED，连接MCU D13引脚，可通过程序控制",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ]
+        },
+        {
+            "id": "D3",
+            "type": "DIODE",
+            "value": "1N4007",
+            "footprint": "SMA",
+            "quantity": 1,
+            "description": "DC输入防反接二极管，防止电源反接损坏电路",
+            "pins": [
+                {"number": "1", "name": "ANODE"},
+                {"number": "2", "name": "CATHODE"}
+            ],
+            "notes": "最大正向电流1A，满足常规输入电流需求"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源LED限流电阻，防止LED过流烧毁",
+            "pins": []
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "用户LED限流电阻，防止LED过流烧毁",
+            "pins": []
+        },
+        {
+            "id": "R3",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU复位引脚上拉电阻，防止误复位",
+            "pins": []
+        },
+        {
+            "id": "R4",
+            "type": "RES",
+            "value": "1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位电路限流电阻，保护CH340 DTR引脚",
+            "pins": []
+        },
+        {
+            "id": "R5",
+            "type": "RES",
+            "value": "5.1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "Type-C CC1下拉电阻，让电源适配器识别输出5V",
+            "pins": []
+        },
+        {
+            "id": "R6",
+            "type": "RES",
+            "value": "5.1kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "Type-C CC2下拉电阻，让电源适配器识别输出5V",
+            "pins": []
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "100nF ±10%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源去耦电容，滤除电源纹波",
+            "pins": []
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "100nF ±10%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340C电源去耦电容，滤除电源纹波",
+            "pins": []
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "10uF ±10% 16V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V稳压器输入滤波电容，稳定输入电压",
+            "pins": []
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF ±10% 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "5V稳压器输出滤波电容，稳定输出电压",
+            "pins": []
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF ±10% 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "3.3V稳压器输入滤波电容，稳定输入电压",
+            "pins": []
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "10uF ±10% 10V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "3.3V稳压器输出滤波电容，稳定输出电压",
+            "pins": []
+        },
+        {
+            "id": "C7",
+            "type": "CAP",
+            "value": "22pF ±5% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配16MHz晶振谐振频率",
+            "pins": []
+        },
+        {
+            "id": "C8",
+            "type": "CAP",
+            "value": "22pF ±5% 50V",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容，匹配16MHz晶振谐振频率",
+            "pins": []
+        },
+        {
+            "id": "C9",
+            "type": "CAP",
+            "value": "100nF ±10%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "自动复位耦合电容，实现下载时自动复位MCU",
+            "pins": []
+        }
+    ]
+}

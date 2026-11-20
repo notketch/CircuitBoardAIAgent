@@ -1,0 +1,169 @@
+{
+    "project": "Arduino Pro Mini 3.3V/8MHz 最小系统板",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "采用贴片元器件为主，兼顾小型化和易焊接性",
+        "预留标准6Pin FTDI串口下载接口，支持自动复位下载，需外接USB转TTL模块完成程序烧录",
+        "支持3.3V~6V宽电压输入，板载3.3V LDO稳压，也可直接输入3.3V供电",
+        "MCU预刷入Arduino Pro Mini 3.3V/8MHz对应的Bootloader，可直接通过Arduino IDE开发"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "主控芯片，运行Arduino固件，处理输入输出逻辑",
+            "pins": [
+                {"number": "7", "name": "VCC"},
+                {"number": "8,22", "name": "GND"},
+                {"number": "20", "name": "AVCC"},
+                {"number": "9", "name": "XTAL1"},
+                {"number": "10", "name": "XTAL2"},
+                {"number": "29", "name": "RESET"},
+                {"number": "2", "name": "RXD(PD0)"},
+                {"number": "3", "name": "TXD(PD1)"},
+                {"number": "19", "name": "D13/PB5(LED引脚)"}
+            ],
+            "notes": "兼容Arduino Pro Mini官方固件，3.3V下8MHz工作稳定，工业级温度范围，通用性强易采购"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz ±20ppm 20pF",
+            "footprint": "SMD_3225_4P",
+            "quantity": 1,
+            "description": "无源晶振，为MCU提供精准的时钟基准",
+            "pins": [
+                {"number": "1", "name": "OUT"},
+                {"number": "3", "name": "IN"},
+                {"number": "2,4", "name": "GND"}
+            ],
+            "notes": "低温漂贴片晶振，频率精度满足Arduino串口通信时序要求"
+        },
+        {
+            "id": "C1,C2",
+            "type": "CAP",
+            "value": "22pF ±5% NP0",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "晶振负载匹配电容，保证晶振稳定起振、频率准确",
+            "pins": [
+                {"number": "1", "name": "引脚1"},
+                {"number": "2", "name": "引脚2"}
+            ],
+            "notes": "NP0材质温度稳定性极佳，适合高频时钟电路"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位引脚上拉电阻，默认拉高复位引脚，保证MCU正常工作",
+            "pins": [
+                {"number": "1", "name": "引脚1"},
+                {"number": "2", "name": "引脚2"}
+            ],
+            "notes": "常规通用阻值，采购成本低"
+        },
+        {
+            "id": "SW1",
+            "type": "BUTTON",
+            "value": "6x6mm轻触开关",
+            "footprint": "SMD_6x6mm_H4.3mm",
+            "quantity": 1,
+            "description": "手动复位按键，按下时拉低复位引脚触发MCU重启",
+            "pins": [
+                {"number": "1,2", "name": "引脚1"},
+                {"number": "3,4", "name": "引脚2"}
+            ],
+            "notes": "常用贴片轻触开关，寿命≥10万次，手感好易焊接"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源去耦电容，滤除电源高频噪声，保证供电稳定",
+            "pins": [
+                {"number": "1", "name": "引脚1"},
+                {"number": "2", "name": "引脚2"}
+            ],
+            "notes": "X7R材质耐压≥10V，满足3.3V系统使用需求"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "MIC5205-3.3V",
+            "footprint": "SOT-23-5",
+            "quantity": 1,
+            "description": "3.3V低压差线性稳压器，将输入电压转换为稳定的3.3V给系统供电",
+            "pins": [
+                {"number": "1", "name": "EN"},
+                {"number": "2", "name": "GND"},
+                {"number": "3", "name": "VIN"},
+                {"number": "5", "name": "VOUT"}
+            ],
+            "notes": "最大输出电流150mA，压差低至100mV，静态电流小，完全满足最小系统功耗需求"
+        },
+        {
+            "id": "C4,C5",
+            "type": "CAP",
+            "value": "1uF ±10% X7R",
+            "footprint": "0805_2012Metric",
+            "quantity": 2,
+            "description": "LDO输入/输出滤波电容，抑制电压纹波，保证稳压输出稳定",
+            "pins": [
+                {"number": "1", "name": "引脚1"},
+                {"number": "2", "name": "引脚2"}
+            ],
+            "notes": "X7R材质耐压≥10V，兼容3.3V~6V输入场景"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "220Ω ±5%",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LED限流电阻，限制LED工作电流，防止过流烧毁",
+            "pins": [
+                {"number": "1", "name": "引脚1"},
+                {"number": "2", "name": "引脚2"}
+            ],
+            "notes": "匹配3.3V系统红色LED的正向压降，工作电流约5mA亮度适中"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色0805LED",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "用户LED，连接MCU的D13引脚，可通过程序控制亮灭，也可作为电源指示灯",
+            "pins": [
+                {"number": "1", "name": "阳极"},
+                {"number": "2", "name": "阴极"}
+            ],
+            "notes": "常规红色贴片LED，正向压降约1.8V，亮度高一致性好"
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "2.54mm 6Pin垂直排针",
+            "footprint": "Header_1x06_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "FTDI串口下载接口，用于程序烧录和串口通信，支持自动复位下载",
+            "pins": [
+                {"number": "1", "name": "DTR"},
+                {"number": "2", "name": "RX"},
+                {"number": "3", "name": "TX"},
+                {"number": "4", "name": "VCC"},
+                {"number": "5", "name": "GND"},
+                {"number": "6", "name": "CTS"}
+            ],
+            "notes": "兼容标准FTDI下载线引脚定义，通用性强"
+        }
+    ]
+}

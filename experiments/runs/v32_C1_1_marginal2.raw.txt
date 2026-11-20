@@ -1,0 +1,148 @@
+{
+    "project": "Arduino 最小系统板",
+    "requirement": "帮我设计一块 Arduino 最小系统板",
+    "assumptions": [
+        "采用ATmega328P作为主控，预烧录Arduino Uno引导程序",
+        "使用CH340C作为USB转串口芯片，支持USB下载与串口通信",
+        "支持Micro USB 5V供电，板载5V线性稳压电路",
+        "引出全部IO引脚，兼容标准Arduino Uno引脚定义"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-PU",
+            "footprint": "DIP-28",
+            "quantity": 1,
+            "description": "Arduino兼容8位主控芯片"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "16MHz",
+            "footprint": "HC-49S_TH",
+            "quantity": 1,
+            "description": "主控外部时钟晶振"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "晶振负载电容"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "MCU电源去耦电容"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-5V",
+            "footprint": "SOT-223",
+            "quantity": 1,
+            "description": "5V线性稳压器"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压器输入滤波电容"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "稳压器输出滤波电容"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "复位上拉电阻"
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "轻触开关",
+            "footprint": "6x6mm_TH",
+            "quantity": 1,
+            "description": "系统复位按键"
+        },
+        {
+            "id": "J1",
+            "type": "USB_CONNECTOR",
+            "value": "Micro USB母座",
+            "footprint": "Micro-USB-B-TH",
+            "quantity": 1,
+            "description": "USB供电及通信接口"
+        },
+        {
+            "id": "U3",
+            "type": "IC",
+            "value": "CH340C",
+            "footprint": "SOP-16",
+            "quantity": 1,
+            "description": "USB转串口转换芯片"
+        },
+        {
+            "id": "C6",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "CH340电源去耦电容"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "电源状态指示灯"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805_2012Metric",
+            "quantity": 1,
+            "description": "LED限流电阻"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "2.54mm 1x15P排针",
+            "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "数字IO引脚排针"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "2.54mm 1x8P排针",
+            "footprint": "PinHeader_1x8_P2.54mm_Vertical",
+            "quantity": 1,
+            "description": "模拟IO及电源引脚排针"
+        }
+    ]
+}

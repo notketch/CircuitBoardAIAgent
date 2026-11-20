@@ -1,0 +1,141 @@
+{
+    "project": "3.3V 8MHz Arduino Pro Mini最小系统板",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+        "采用ATmega328P作为主控MCU",
+        "电源输入范围5V~12V DC",
+        "支持ISP串口下载程序",
+        "使用2.54mm标准排针作为外接接口"
+    ],
+    "components": [
+        {
+            "id": "U1",
+            "type": "MCU",
+            "value": "ATmega328P-AU",
+            "footprint": "TQFP-32_7x7mm_P0.8mm",
+            "quantity": 1,
+            "description": "8位AVR微控制器 32KB Flash",
+            "notes": "预烧录3.3V 8MHz Arduino Bootloader"
+        },
+        {
+            "id": "U2",
+            "type": "REGULATOR",
+            "value": "AMS1117-3.3",
+            "footprint": "SOT-223-3_L6.5_W3.5_P2.30mm",
+            "quantity": 1,
+            "description": "3.3V线性稳压器 最大输出800mA"
+        },
+        {
+            "id": "Y1",
+            "type": "CRYSTAL",
+            "value": "8MHz",
+            "footprint": "SMD3225_4P_L3.2_W2.5mm_P1.27mm",
+            "quantity": 1,
+            "description": "8MHz无源晶振 负载电容18pF"
+        },
+        {
+            "id": "C1",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "晶振负载电容"
+        },
+        {
+            "id": "C2",
+            "type": "CAP",
+            "value": "22pF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "晶振负载电容"
+        },
+        {
+            "id": "C3",
+            "type": "CAP",
+            "value": "100nF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "MCU电源去耦电容"
+        },
+        {
+            "id": "C4",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "稳压器输入滤波电容"
+        },
+        {
+            "id": "C5",
+            "type": "CAP",
+            "value": "10uF",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "稳压器输出滤波电容"
+        },
+        {
+            "id": "R1",
+            "type": "RES",
+            "value": "10kΩ",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "复位信号上拉电阻"
+        },
+        {
+            "id": "R2",
+            "type": "RES",
+            "value": "1kΩ",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "电源LED限流电阻"
+        },
+        {
+            "id": "D1",
+            "type": "DIODE",
+            "value": "1N4001",
+            "footprint": "SMA_L4.4_W2.6_P2.54mm",
+            "quantity": 1,
+            "description": "电源输入防反接二极管"
+        },
+        {
+            "id": "LED1",
+            "type": "LED",
+            "value": "红色",
+            "footprint": "0805",
+            "quantity": 1,
+            "description": "3.3V电源指示灯"
+        },
+        {
+            "id": "SW1",
+            "type": "SWITCH",
+            "value": "轻触开关",
+            "footprint": "TS-1187A_L6.0_W3.5_P2.54mm",
+            "quantity": 1,
+            "description": "系统复位轻触开关"
+        },
+        {
+            "id": "J1",
+            "type": "HEADER",
+            "value": "1x6P",
+            "footprint": "2.54mm单排排针_1x6",
+            "quantity": 1,
+            "description": "串口下载&电源输入接口"
+        },
+        {
+            "id": "J2",
+            "type": "HEADER",
+            "value": "1x12P",
+            "footprint": "2.54mm单排排针_1x12",
+            "quantity": 1,
+            "description": "数字GPIO接口排针"
+        },
+        {
+            "id": "J3",
+            "type": "HEADER",
+            "value": "1x12P",
+            "footprint": "2.54mm单排排针_1x12",
+            "quantity": 1,
+            "description": "模拟输入&电源接口排针"
+        }
+    ]
+}
