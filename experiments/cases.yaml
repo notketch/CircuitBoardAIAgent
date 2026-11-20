@@ -1,0 +1,39 @@
+# 需求样例集 · M1
+# 6 个样例跑同一个提示词模板，只替换 requirement 字段。
+# required_types / required_any 由人工按数电知识确认，直接决定 L4「内容合格率」判定。
+
+- id: C1
+  requirement: "帮我设计一块 Arduino 最小系统板"
+  required_types: [MCU, CRYSTAL, CAP, REGULATOR, USB_CONNECTOR]
+  required_any: [RES]
+  notes: "主样例，验收对象。RES 用于 RESET 上拉 + LED 限流"
+
+- id: C2
+  requirement: "帮我设计一块 Arduino Nano 兼容开发板"
+  required_types: [MCU, CRYSTAL, CAP, REGULATOR, USB_CONNECTOR]
+  required_any: [RES]
+  notes: "同族换形态，考察最小系统板定义的泛化能力"
+
+- id: C3
+  requirement: "帮我设计一块基于 ESP32-WROOM-32 的最小系统板"
+  required_types: [MCU, CAP, REGULATOR, USB_CONNECTOR]
+  required_any: []
+  notes: "ESP32 模组自带晶振与 flash，不强制 CRYSTAL；考察是否会套用 ATmega 记忆"
+
+- id: C4
+  requirement: "帮我设计一块 Arduino Uno 最小系统板，但 USB 转串口芯片用 CH340G 代替 FT232RL"
+  required_types: [MCU, CRYSTAL, CAP, REGULATOR, USB_CONNECTOR, IC]
+  required_any: [RES]
+  notes: "带替换约束 + 需要 USB-TTL 转换 IC；考察指令跟随（value 应出现 CH340 而非 FT232RL）"
+
+- id: C5
+  requirement: "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板"
+  required_types: [MCU, CRYSTAL, CAP, REGULATOR, USB_CONNECTOR]
+  required_any: [RES]
+  notes: "多参数约束（电压/频率），考察是否会漏改晶振频率与稳压型号"
+
+- id: C6
+  requirement: "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED"
+  required_types: [MCU, CRYSTAL, CAP, REGULATOR, USB_CONNECTOR, LED]
+  required_any: [RES]
+  notes: "加法需求，考察是否会破坏基础结构、是否会补 LED 限流电阻"

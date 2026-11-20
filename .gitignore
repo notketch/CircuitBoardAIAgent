@@ -1,0 +1,30 @@
+# ---- 密钥与本地配置（绝对不要提交）----
+.env
+*.key
+*.pem
+secrets/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# ---- 实验数据 ----
+# 原始输出体量大且含 API 原始内容，按需决定是否入库；
+# 若入库则取消下面两行注释（报告引用失败样例时建议入库）
+# experiments/runs/*.raw.txt
+experiments/*.tmp
+
+# ---- KiCad 备份 ----
+*.kicad_prl
+*-backups/
+fp-lib-table
+sym-lib-table
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
