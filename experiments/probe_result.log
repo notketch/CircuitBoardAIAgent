@@ -1,0 +1,25 @@
+
+===== SDU-AI/Qwen3-235B-A22B-Instruct-2507 =====
+  #1   19.9s finish=stop ct=  523 parse=FAIL     chars=1332
+  #2   74.2s finish=stop ct= 1964 parse=FAIL     chars=5341
+  #3  100.9s finish=stop ct= 1944 parse=FAIL     chars=5014
+  --> 成功 3/3, 平均 65.0s
+
+===== Ali-dashscope/Qwen3.5-Plus =====
+  #1  225.5s finish=stop ct= 6364 parse=raw      chars=5251
+  #2  150.8s finish=stop ct= 5987 parse=raw      chars=5407
+  #3  165.0s finish=stop ct= 6680 parse=raw      chars=5295
+  --> 成功 3/3, 平均 180.4s
+
+===== ByteDance-volcengine/Doubao-Seed-2.0-pro =====
+  #1   93.5s finish=stop ct= 3756 parse=raw      chars=4889
+  #2   81.5s finish=stop ct= 5221 parse=raw      chars=7155
+  #3   73.9s finish=stop ct= 4384 parse=raw      chars=6684
+  --> 成功 3/3, 平均 83.0s
+
+===== SDU-AI/GLM-5 =====
+  #1 FAILED after 4 retries: AuthenticationError: Error code: 401 - Authentication Error, All connection attempts failed
+  #2 FAILED after 4 retries: AuthenticationError: Error code: 401 - Authentication Error, All connection attempts failed
+  #3 FAILED after 4 retries: AuthenticationError: Error code: 401 - Authentication Error, All connection attempts failed
+
+最佳候选: ByteDance-volcengine/Doubao-Seed-2.0-pro -> 输出已存 experiments/runs/probe_best.txt

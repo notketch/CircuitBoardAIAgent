@@ -58,7 +58,7 @@ CSV_FILE = ROOT / "experiments" / "validity_report.csv"
 CSV_FIELDS = [
     "version", "case_id", "rep", "temperature", "tag",
     "raw_parse", "stripped_parse", "schema_valid", "coverage_ok",
-    "api_failed", "truncated", "error_type",
+    "api_failed", "truncated", "error_type", "finish_reason",
     "latency_ms", "prompt_tokens", "completion_tokens",
     "model", "timestamp",
 ]
@@ -82,8 +82,12 @@ def build_client():
     return OpenAI(api_key=api_key, base_url=base_url, timeout=60.0, max_retries=0)
 
 
-def call_llm(client, model, prompt, temperature, max_tokens=4000, retries=3):
-    """调用 LLM，返回 (text, usage_dict, error)。error 为 None 表示成功。"""
+def call_llm(client, model, prompt, temperature, max_tokens=4000, retries=5):
+    """调用 LLM，返回 (text, usage_dict, error)。error 为 None 表示成功。
+
+    重试 5 次指数退避——课程/个人网关存在上游抖动
+    （实测出现过 'All connection attempts failed' 与流式乱码截断）。
+    """
     last_err = None
     for attempt in range(retries):
         try:
@@ -99,13 +103,14 @@ def call_llm(client, model, prompt, temperature, max_tokens=4000, retries=3):
                 "completion_tokens": getattr(resp.usage, "completion_tokens", None),
             }
             finish = getattr(resp.choices[0], "finish_reason", None)
+            usage["finish_reason"] = finish
             if finish == "length":
                 usage["truncated"] = True
             return text, usage, None
         except Exception as exc:  # noqa: BLE001
             last_err = exc
             if attempt < retries - 1:
-                time.sleep(2 ** attempt * 1.5)
+                time.sleep(2 ** attempt * 2)
     return "", {}, last_err
 
 
@@ -233,7 +238,8 @@ def main():
                 )
                 latency = int((time.time() - t0) * 1000)
 
-                raw_path = RUNS_DIR / f"v{args.version}_{case['id']}_{rep}.raw.txt"
+                tag_suffix = f"_{args.tag}" if args.tag else ""
+                raw_path = RUNS_DIR / f"v{args.version}_{case['id']}_{rep}{tag_suffix}.raw.txt"
                 raw_path.write_text(text or f"<<API_ERROR>> {err}", encoding="utf-8")
 
                 api_failed = err is not None
@@ -280,6 +286,7 @@ def main():
                     "api_failed": int(api_failed),
                     "truncated": int(truncated),
                     "error_type": etype,
+                    "finish_reason": usage.get("finish_reason") or "",
                     "latency_ms": latency,
                     "prompt_tokens": usage.get("prompt_tokens"),
                     "completion_tokens": usage.get("completion_tokens"),
