@@ -58,7 +58,7 @@ CSV_FILE = ROOT / "experiments" / "validity_report.csv"
 CSV_FIELDS = [
     "version", "case_id", "rep", "temperature", "tag",
     "raw_parse", "stripped_parse", "schema_valid", "coverage_ok",
-    "api_failed", "truncated", "error_type", "finish_reason",
+    "api_failed", "truncated", "error_type", "error_detail", "finish_reason",
     "latency_ms", "prompt_tokens", "completion_tokens",
     "model", "timestamp",
 ]
@@ -79,7 +79,8 @@ def build_client():
         sys.exit("未设置环境变量 LLM_API_KEY")
 
     base_url = os.environ.get("LLM_BASE_URL") or None
-    return OpenAI(api_key=api_key, base_url=base_url, timeout=60.0, max_retries=0)
+    # 超时 150s：实测网关在并发下生成 85-150s，60s 会误杀（2026-11-20 调）
+    return OpenAI(api_key=api_key, base_url=base_url, timeout=150.0, max_retries=0)
 
 
 def call_llm(client, model, prompt, temperature, max_tokens=4000, retries=5):
@@ -286,6 +287,7 @@ def main():
                     "api_failed": int(api_failed),
                     "truncated": int(truncated),
                     "error_type": etype,
+                    "error_detail": (emsg if not api_failed else str(err)[:120])[:200],
                     "finish_reason": usage.get("finish_reason") or "",
                     "latency_ms": latency,
                     "prompt_tokens": usage.get("prompt_tokens"),
