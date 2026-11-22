@@ -23,6 +23,7 @@ KICAD_SYMBOLS = os.environ.get("KICAD8_SYMBOL_DIR", r"D:/KiCad8/share/kicad/symb
 OUT = os.path.join(os.path.dirname(__file__), "..", "references", "pin_map.json")
 
 # 覆盖 Arduino 最小系统板 + 常见外设的关键符号
+# M2 补充：FT232RL / CH340G / USB_B / ESP32-WROOM-32（网表样例集 C1-C6 的符号都要能反查）
 TARGETS = [
     ("Device:R", "电阻"),
     ("Device:C", "电容"),
@@ -36,6 +37,10 @@ TARGETS = [
     ("Connector_Generic:Conn_01x02", "2Pin 连接器"),
     ("Connector_Generic:Conn_01x08", "排针"),
     ("Transistor_FET:2N7000", "MOSFET"),
+    ("Interface_USB:FT232RL", "USB 转串口（Arduino Uno 方案）"),
+    ("Interface_USB:CH340G", "USB 转串口（国产替代方案）"),
+    ("Connector:USB_B", "USB-B 母座"),
+    ("RF_Module:ESP32-WROOM-32", "ESP32 模组（自带晶振，用于 C3 样例）"),
 ]
 
 

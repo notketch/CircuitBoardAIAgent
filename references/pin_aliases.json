@@ -1,0 +1,190 @@
+{
+  "_meta": {
+    "description": "引脚别名反查表：网表功能引脚名 → KiCad 8 符号引脚号。M2 决策 A「引脚名是主键、引脚号由脚本从符号库反查」的 curated 落地。",
+    "created": "2026-11-23",
+    "sources": [
+      "references/pin_map.json（由 scripts/build_pin_map.py 从 D:/KiCad8/share/kicad/symbols 生成）",
+      "FT232RL / CH340G / ATmega328P / AMS1117-3.3 datasheet 引脚功能定义"
+    ],
+    "resolution_chain": "网表功能名 → KiCad 符号引脚名 → 引脚号（本文件已把两级压缩为 功能名→引脚号）",
+    "notes": [
+      "值为列表：同名多引脚（如 ATmega328P 的 GND = 8/22）按名连接即全部连上，返回全部引脚号",
+      "Device:R / Device:C 等无源件符号的引脚名在 KiCad 库中为 '~'，无法按名区分，故按引脚号区分：功能名 '1'/'2' 直接映射引脚号 1/2",
+      "KiCad 符号库升级后必须重跑 build_pin_map.py 并人工复核本文件（kicad_integration_notes.md 风险 R7）",
+      "本文件供 scripts/check_netlist.py 做 N9 校验（pin_number 交叉校验），也供支线 A 的 json_to_sch.py 反查引脚号"
+    ]
+  },
+  "symbols": {
+    "MCU_Microchip_ATmega:ATmega328P-P": {
+      "description": "ATmega328P DIP-28",
+      "pins": {
+        "VCC": ["7"],
+        "AVCC": ["20"],
+        "GND": ["8", "22"],
+        "RESET": ["1"],
+        "AREF": ["21"],
+        "XTAL1": ["9"],
+        "XTAL2": ["10"],
+        "PD0": ["2"], "PD1": ["3"], "PD2": ["4"], "PD3": ["5"], "PD4": ["6"],
+        "PD5": ["11"], "PD6": ["12"], "PD7": ["13"],
+        "PB0": ["14"], "PB1": ["15"], "PB2": ["16"], "PB3": ["17"],
+        "PB4": ["18"], "PB5": ["19"],
+        "PC0": ["23"], "PC1": ["24"], "PC2": ["25"], "PC3": ["26"],
+        "PC4": ["27"], "PC5": ["28"]
+      },
+      "symbol_pin_names": {
+        "RESET": "~{RESET}/PC6",
+        "XTAL1": "XTAL1/PB6",
+        "XTAL2": "XTAL2/PB7"
+      }
+    },
+    "Interface_USB:FT232RL": {
+      "description": "FT232RL USB 转串口（SSOP-28）",
+      "pins": {
+        "VCC": ["20"],
+        "VCCIO": ["4"],
+        "GND": ["7", "18", "21"],
+        "AGND": ["25"],
+        "3V3OUT": ["17"],
+        "RESET": ["19"],
+        "TXD": ["1"],
+        "RXD": ["5"],
+        "USBDP": ["15"],
+        "USBDM": ["16"],
+        "XTAL1": ["27"],
+        "XTAL2": ["28"],
+        "DTR": ["2"],
+        "RTS": ["3"]
+      },
+      "symbol_pin_names": {
+        "USBDP": "USBD+",
+        "USBDM": "USBD-",
+        "RESET": "~{RESET}",
+        "XTAL1": "OSCI",
+        "XTAL2": "OSCO"
+      }
+    },
+    "Interface_USB:CH340G": {
+      "description": "CH340G USB 转串口（SOP-16）",
+      "pins": {
+        "GND": ["1"],
+        "TXD": ["2"],
+        "RXD": ["3"],
+        "V3": ["4"],
+        "USBDP": ["5"],
+        "USBDM": ["6"],
+        "XTAL1": ["7"],
+        "XTAL2": ["8"],
+        "DTR": ["13"],
+        "RTS": ["14"],
+        "VCC": ["16"]
+      },
+      "symbol_pin_names": {
+        "USBDP": "UD+",
+        "USBDM": "UD-",
+        "XTAL1": "XI",
+        "XTAL2": "XO",
+        "DTR": "~{DTR}",
+        "RTS": "~{RTS}"
+      }
+    },
+    "Connector:USB_B": {
+      "description": "USB-B 母座",
+      "pins": {
+        "VBUS": ["1"],
+        "D-": ["2"],
+        "D+": ["3"],
+        "GND": ["4"],
+        "Shield": ["5"]
+      },
+      "symbol_pin_names": {}
+    },
+    "Regulator_Linear:AMS1117-3.3": {
+      "description": "AMS1117-3.3 线性稳压器（SOT-223）",
+      "pins": {
+        "GND": ["1"],
+        "VOUT": ["2"],
+        "VIN": ["3"]
+      },
+      "symbol_pin_names": {
+        "VOUT": "VO",
+        "VIN": "VI"
+      }
+    },
+    "Device:R": {
+      "description": "电阻（引脚名为 ~，按号区分）",
+      "pins": { "1": ["1"], "2": ["2"] },
+      "symbol_pin_names": { "1": "~", "2": "~" }
+    },
+    "Device:R_Small": {
+      "description": "小电阻（引脚名为 ~，按号区分）",
+      "pins": { "1": ["1"], "2": ["2"] },
+      "symbol_pin_names": { "1": "~", "2": "~" }
+    },
+    "Device:C": {
+      "description": "电容（引脚名为 ~，按号区分）",
+      "pins": { "1": ["1"], "2": ["2"] },
+      "symbol_pin_names": { "1": "~", "2": "~" }
+    },
+    "Device:Crystal": {
+      "description": "晶振",
+      "pins": { "1": ["1"], "2": ["2"] },
+      "symbol_pin_names": {}
+    },
+    "Device:LED": {
+      "description": "LED",
+      "pins": { "A": ["2"], "K": ["1"] },
+      "symbol_pin_names": {}
+    },
+    "Device:D": {
+      "description": "二极管",
+      "pins": { "A": ["2"], "K": ["1"] },
+      "symbol_pin_names": {}
+    },
+    "Switch:SW_Push": {
+      "description": "轻触按键",
+      "pins": { "1": ["1"], "2": ["2"] },
+      "symbol_pin_names": {}
+    },
+    "Connector_Generic:Conn_01x02": {
+      "description": "2Pin 连接器",
+      "pins": { "1": ["1"], "2": ["2"] },
+      "symbol_pin_names": { "1": "Pin_1", "2": "Pin_2" }
+    },
+    "Connector_Generic:Conn_01x08": {
+      "description": "8Pin 排针",
+      "pins": {
+        "1": ["1"], "2": ["2"], "3": ["3"], "4": ["4"],
+        "5": ["5"], "6": ["6"], "7": ["7"], "8": ["8"]
+      },
+      "symbol_pin_names": {
+        "1": "Pin_1", "2": "Pin_2", "3": "Pin_3", "4": "Pin_4",
+        "5": "Pin_5", "6": "Pin_6", "7": "Pin_7", "8": "Pin_8"
+      }
+    },
+    "Transistor_FET:2N7000": {
+      "description": "2N7000 MOSFET",
+      "pins": { "G": ["2"], "S": ["1"], "D": ["3"] },
+      "symbol_pin_names": {}
+    },
+    "RF_Module:ESP32-WROOM-32": {
+      "description": "ESP32-WROOM-32 模组（C3 样例）",
+      "pins": {
+        "GND": ["1", "15", "38", "39"],
+        "VDD": ["2"],
+        "EN": ["3"],
+        "IO0": ["25"], "IO2": ["24"], "IO4": ["26"], "IO5": ["29"],
+        "IO12": ["14"], "IO13": ["16"], "IO14": ["13"], "IO15": ["23"],
+        "IO16": ["27"], "IO17": ["28"], "IO18": ["30"], "IO19": ["31"],
+        "IO21": ["33"], "IO22": ["36"], "IO23": ["37"],
+        "IO25": ["10"], "IO26": ["11"], "IO27": ["12"],
+        "IO32": ["8"], "IO33": ["9"], "IO34": ["6"], "IO35": ["7"],
+        "TXD0": ["35"], "RXD0": ["34"]
+      },
+      "symbol_pin_names": {
+        "TXD0": "TXD0/IO1",
+        "RXD0": "RXD0/IO3"
+      }
+    }
+  }
+}

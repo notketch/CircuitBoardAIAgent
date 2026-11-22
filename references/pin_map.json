@@ -826,6 +826,1077 @@
         ]
       },
       "multi_pin_names": {}
+    },
+    "Interface_USB:FT232RL": {
+      "description": "USB 转串口（Arduino Uno 方案）",
+      "pin_count": 26,
+      "pins": [
+        {
+          "number": "1",
+          "name": "TXD",
+          "x": 20.32,
+          "y": 17.78,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.OUTPUT"
+        },
+        {
+          "number": "10",
+          "name": "DCD",
+          "x": 20.32,
+          "y": 2.54,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "11",
+          "name": "CTS",
+          "x": 20.32,
+          "y": 10.16,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "12",
+          "name": "CBUS4",
+          "x": 20.32,
+          "y": -17.78,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "13",
+          "name": "CBUS2",
+          "x": 20.32,
+          "y": -12.7,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "14",
+          "name": "CBUS3",
+          "x": 20.32,
+          "y": -15.24,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "15",
+          "name": "USBD+",
+          "x": -20.32,
+          "y": 10.16,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "16",
+          "name": "USBD-",
+          "x": -20.32,
+          "y": 7.62,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "17",
+          "name": "3V3OUT",
+          "x": -20.32,
+          "y": 17.78,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.POWER_OUT"
+        },
+        {
+          "number": "18",
+          "name": "GND",
+          "x": 2.54,
+          "y": -25.4,
+          "rotation": 90.0,
+          "length": 3.81,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "19",
+          "name": "~{RESET}",
+          "x": -20.32,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "2",
+          "name": "DTR",
+          "x": 20.32,
+          "y": 7.62,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.OUTPUT"
+        },
+        {
+          "number": "20",
+          "name": "VCC",
+          "x": 2.54,
+          "y": 25.4,
+          "rotation": 270.0,
+          "length": 3.81,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "21",
+          "name": "GND",
+          "x": 5.08,
+          "y": -25.4,
+          "rotation": 90.0,
+          "length": 3.81,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "22",
+          "name": "CBUS1",
+          "x": 20.32,
+          "y": -10.16,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "23",
+          "name": "CBUS0",
+          "x": 20.32,
+          "y": -7.62,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "25",
+          "name": "AGND",
+          "x": -5.08,
+          "y": -25.4,
+          "rotation": 90.0,
+          "length": 3.81,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "26",
+          "name": "TEST",
+          "x": -20.32,
+          "y": -17.78,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "27",
+          "name": "OSCI",
+          "x": -20.32,
+          "y": -5.08,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "28",
+          "name": "OSCO",
+          "x": -20.32,
+          "y": -10.16,
+          "rotation": 0.0,
+          "length": 3.81,
+          "pin_type": "PinType.OUTPUT"
+        },
+        {
+          "number": "3",
+          "name": "RTS",
+          "x": 20.32,
+          "y": 12.7,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.OUTPUT"
+        },
+        {
+          "number": "4",
+          "name": "VCCIO",
+          "x": -2.54,
+          "y": 25.4,
+          "rotation": 270.0,
+          "length": 3.81,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "5",
+          "name": "RXD",
+          "x": 20.32,
+          "y": 15.24,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "6",
+          "name": "RI",
+          "x": 20.32,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "7",
+          "name": "GND",
+          "x": 0.0,
+          "y": -25.4,
+          "rotation": 90.0,
+          "length": 3.81,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "9",
+          "name": "DCR",
+          "x": 20.32,
+          "y": 5.08,
+          "rotation": 180.0,
+          "length": 3.81,
+          "pin_type": "PinType.INPUT"
+        }
+      ],
+      "name_to_numbers": {
+        "3V3OUT": [
+          "17"
+        ],
+        "AGND": [
+          "25"
+        ],
+        "CBUS0": [
+          "23"
+        ],
+        "CBUS1": [
+          "22"
+        ],
+        "CBUS2": [
+          "13"
+        ],
+        "CBUS3": [
+          "14"
+        ],
+        "CBUS4": [
+          "12"
+        ],
+        "CTS": [
+          "11"
+        ],
+        "DCD": [
+          "10"
+        ],
+        "DCR": [
+          "9"
+        ],
+        "DTR": [
+          "2"
+        ],
+        "GND": [
+          "18",
+          "21",
+          "7"
+        ],
+        "OSCI": [
+          "27"
+        ],
+        "OSCO": [
+          "28"
+        ],
+        "RI": [
+          "6"
+        ],
+        "RTS": [
+          "3"
+        ],
+        "RXD": [
+          "5"
+        ],
+        "TEST": [
+          "26"
+        ],
+        "TXD": [
+          "1"
+        ],
+        "USBD+": [
+          "15"
+        ],
+        "USBD-": [
+          "16"
+        ],
+        "VCC": [
+          "20"
+        ],
+        "VCCIO": [
+          "4"
+        ],
+        "~{RESET}": [
+          "19"
+        ]
+      },
+      "multi_pin_names": {
+        "GND": [
+          "18",
+          "21",
+          "7"
+        ]
+      }
+    },
+    "Interface_USB:CH340G": {
+      "description": "USB 转串口（国产替代方案）",
+      "pin_count": 16,
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "x": 0.0,
+          "y": -15.24,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "10",
+          "name": "~{DSR}",
+          "x": 10.16,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "11",
+          "name": "~{RI}",
+          "x": 10.16,
+          "y": -2.54,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "12",
+          "name": "~{DCD}",
+          "x": 10.16,
+          "y": -5.08,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "13",
+          "name": "~{DTR}",
+          "x": 10.16,
+          "y": -7.62,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.OUTPUT"
+        },
+        {
+          "number": "14",
+          "name": "~{RTS}",
+          "x": 10.16,
+          "y": -10.16,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.OUTPUT"
+        },
+        {
+          "number": "15",
+          "name": "R232",
+          "x": -10.16,
+          "y": 7.62,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "16",
+          "name": "VCC",
+          "x": -2.54,
+          "y": 15.24,
+          "rotation": 270.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "2",
+          "name": "TXD",
+          "x": 10.16,
+          "y": 10.16,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.OUTPUT"
+        },
+        {
+          "number": "3",
+          "name": "RXD",
+          "x": 10.16,
+          "y": 7.62,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "4",
+          "name": "V3",
+          "x": 0.0,
+          "y": 15.24,
+          "rotation": 270.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_OUT"
+        },
+        {
+          "number": "5",
+          "name": "UD+",
+          "x": -10.16,
+          "y": 2.54,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "6",
+          "name": "UD-",
+          "x": -10.16,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "7",
+          "name": "XI",
+          "x": -10.16,
+          "y": -5.08,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "8",
+          "name": "XO",
+          "x": -10.16,
+          "y": -10.16,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.OUTPUT"
+        },
+        {
+          "number": "9",
+          "name": "~{CTS}",
+          "x": 10.16,
+          "y": 2.54,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        }
+      ],
+      "name_to_numbers": {
+        "GND": [
+          "1"
+        ],
+        "R232": [
+          "15"
+        ],
+        "RXD": [
+          "3"
+        ],
+        "TXD": [
+          "2"
+        ],
+        "UD+": [
+          "5"
+        ],
+        "UD-": [
+          "6"
+        ],
+        "V3": [
+          "4"
+        ],
+        "VCC": [
+          "16"
+        ],
+        "XI": [
+          "7"
+        ],
+        "XO": [
+          "8"
+        ],
+        "~{CTS}": [
+          "9"
+        ],
+        "~{DCD}": [
+          "12"
+        ],
+        "~{DSR}": [
+          "10"
+        ],
+        "~{DTR}": [
+          "13"
+        ],
+        "~{RI}": [
+          "11"
+        ],
+        "~{RTS}": [
+          "14"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "Connector:USB_B": {
+      "description": "USB-B 母座",
+      "pin_count": 5,
+      "pins": [
+        {
+          "number": "1",
+          "name": "VBUS",
+          "x": 7.62,
+          "y": 5.08,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_OUT"
+        },
+        {
+          "number": "2",
+          "name": "D-",
+          "x": 7.62,
+          "y": -2.54,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "3",
+          "name": "D+",
+          "x": 7.62,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "4",
+          "name": "GND",
+          "x": 0.0,
+          "y": -10.16,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_OUT"
+        },
+        {
+          "number": "5",
+          "name": "Shield",
+          "x": -2.54,
+          "y": -10.16,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        }
+      ],
+      "name_to_numbers": {
+        "D+": [
+          "3"
+        ],
+        "D-": [
+          "2"
+        ],
+        "GND": [
+          "4"
+        ],
+        "Shield": [
+          "5"
+        ],
+        "VBUS": [
+          "1"
+        ]
+      },
+      "multi_pin_names": {}
+    },
+    "RF_Module:ESP32-WROOM-32": {
+      "description": "ESP32 模组（自带晶振，用于 C3 样例）",
+      "pin_count": 39,
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "x": 0.0,
+          "y": -35.56,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "10",
+          "name": "IO25",
+          "x": 15.24,
+          "y": -12.7,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "11",
+          "name": "IO26",
+          "x": 15.24,
+          "y": -15.24,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "12",
+          "name": "IO27",
+          "x": 15.24,
+          "y": -17.78,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "13",
+          "name": "IO14",
+          "x": 15.24,
+          "y": 10.16,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "14",
+          "name": "IO12",
+          "x": 15.24,
+          "y": 15.24,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "15",
+          "name": "GND",
+          "x": 0.0,
+          "y": -35.56,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "16",
+          "name": "IO13",
+          "x": 15.24,
+          "y": 12.7,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "17",
+          "name": "SHD/SD2",
+          "x": -15.24,
+          "y": -5.08,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "18",
+          "name": "SWP/SD3",
+          "x": -15.24,
+          "y": -7.62,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "19",
+          "name": "SCS/CMD",
+          "x": -15.24,
+          "y": -12.7,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "2",
+          "name": "VDD",
+          "x": 0.0,
+          "y": 35.56,
+          "rotation": 270.0,
+          "length": 2.54,
+          "pin_type": "PinType.POWER_IN"
+        },
+        {
+          "number": "20",
+          "name": "SCK/CLK",
+          "x": -15.24,
+          "y": -10.16,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "21",
+          "name": "SDO/SD0",
+          "x": -15.24,
+          "y": 0.0,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "22",
+          "name": "SDI/SD1",
+          "x": -15.24,
+          "y": -2.54,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "23",
+          "name": "IO15",
+          "x": 15.24,
+          "y": 7.62,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "24",
+          "name": "IO2",
+          "x": 15.24,
+          "y": 25.4,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "25",
+          "name": "IO0",
+          "x": 15.24,
+          "y": 30.48,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "26",
+          "name": "IO4",
+          "x": 15.24,
+          "y": 20.32,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "27",
+          "name": "IO16",
+          "x": 15.24,
+          "y": 5.08,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "28",
+          "name": "IO17",
+          "x": 15.24,
+          "y": 2.54,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "29",
+          "name": "IO5",
+          "x": 15.24,
+          "y": 17.78,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "3",
+          "name": "EN",
+          "x": -15.24,
+          "y": 30.48,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "30",
+          "name": "IO18",
+          "x": 15.24,
+          "y": 0.0,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "31",
+          "name": "IO19",
+          "x": 15.24,
+          "y": -2.54,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "32",
+          "name": "NC",
+          "x": -12.7,
+          "y": -27.94,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "33",
+          "name": "IO21",
+          "x": 15.24,
+          "y": -5.08,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "34",
+          "name": "RXD0/IO3",
+          "x": 15.24,
+          "y": 22.86,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "35",
+          "name": "TXD0/IO1",
+          "x": 15.24,
+          "y": 27.94,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "36",
+          "name": "IO22",
+          "x": 15.24,
+          "y": -7.62,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "37",
+          "name": "IO23",
+          "x": 15.24,
+          "y": -10.16,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "38",
+          "name": "GND",
+          "x": 0.0,
+          "y": -35.56,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "39",
+          "name": "GND",
+          "x": 0.0,
+          "y": -35.56,
+          "rotation": 90.0,
+          "length": 2.54,
+          "pin_type": "PinType.PASSIVE"
+        },
+        {
+          "number": "4",
+          "name": "SENSOR_VP",
+          "x": -15.24,
+          "y": 25.4,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "5",
+          "name": "SENSOR_VN",
+          "x": -15.24,
+          "y": 22.86,
+          "rotation": 0.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "6",
+          "name": "IO34",
+          "x": 15.24,
+          "y": -25.4,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "7",
+          "name": "IO35",
+          "x": 15.24,
+          "y": -27.94,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.INPUT"
+        },
+        {
+          "number": "8",
+          "name": "IO32",
+          "x": 15.24,
+          "y": -20.32,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        },
+        {
+          "number": "9",
+          "name": "IO33",
+          "x": 15.24,
+          "y": -22.86,
+          "rotation": 180.0,
+          "length": 2.54,
+          "pin_type": "PinType.BIDIRECTIONAL"
+        }
+      ],
+      "name_to_numbers": {
+        "EN": [
+          "3"
+        ],
+        "GND": [
+          "1",
+          "15",
+          "38",
+          "39"
+        ],
+        "IO0": [
+          "25"
+        ],
+        "IO12": [
+          "14"
+        ],
+        "IO13": [
+          "16"
+        ],
+        "IO14": [
+          "13"
+        ],
+        "IO15": [
+          "23"
+        ],
+        "IO16": [
+          "27"
+        ],
+        "IO17": [
+          "28"
+        ],
+        "IO18": [
+          "30"
+        ],
+        "IO19": [
+          "31"
+        ],
+        "IO2": [
+          "24"
+        ],
+        "IO21": [
+          "33"
+        ],
+        "IO22": [
+          "36"
+        ],
+        "IO23": [
+          "37"
+        ],
+        "IO25": [
+          "10"
+        ],
+        "IO26": [
+          "11"
+        ],
+        "IO27": [
+          "12"
+        ],
+        "IO32": [
+          "8"
+        ],
+        "IO33": [
+          "9"
+        ],
+        "IO34": [
+          "6"
+        ],
+        "IO35": [
+          "7"
+        ],
+        "IO4": [
+          "26"
+        ],
+        "IO5": [
+          "29"
+        ],
+        "NC": [
+          "32"
+        ],
+        "RXD0/IO3": [
+          "34"
+        ],
+        "SCK/CLK": [
+          "20"
+        ],
+        "SCS/CMD": [
+          "19"
+        ],
+        "SDI/SD1": [
+          "22"
+        ],
+        "SDO/SD0": [
+          "21"
+        ],
+        "SENSOR_VN": [
+          "5"
+        ],
+        "SENSOR_VP": [
+          "4"
+        ],
+        "SHD/SD2": [
+          "17"
+        ],
+        "SWP/SD3": [
+          "18"
+        ],
+        "TXD0/IO1": [
+          "35"
+        ],
+        "VDD": [
+          "2"
+        ]
+      },
+      "multi_pin_names": {
+        "GND": [
+          "1",
+          "15",
+          "38",
+          "39"
+        ]
+      }
     }
   }
 }
