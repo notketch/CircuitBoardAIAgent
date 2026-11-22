@@ -93,3 +93,61 @@ python scripts/topup_runs.py --version 2           # 补跑 v2 失败单元格�
 
 **Q: 在线判定和离线分析结果不一致？**
 以 `scripts/analyze_runs.py` 的离线细分为准（它能区分 F3 字段问题与 F4 枚举越界，在线分类器只记首个 schema 错误）。M1 实验曾逐条对账 60 行，0 不一致。
+
+---
+
+# M2 网表提示词评测 · 补充说明（2026-11-23）
+
+## A. 与 M1 的差异
+
+| 维度 | M1（BOM） | M2（网表） |
+|---|---|---|
+| 脚本 | `scripts/eval_bom.py` | `scripts/eval_netlist.py`（改造，行为保持一致） |
+| schema | `schema/bom_schema.json` | `schema/netlist_schema.json` |
+| 判定口径 | 四层（L1-L4，主指标 L3） | 五层（L1-L5，**主指标 L5 电气合理率**） |
+| 失败编码 | F1-F7 | N1-N9（一一对应，新增 N5/N9） |
+| 规则级归因 | 无 | e1-e10 十列（C-Lint 规则通过率） |
+| 输入 | 需求句 | 需求句 + 每样例 BOM（`experiments/netlist_boms.json`） |
+| max_tokens | 4000 | **8000**（输出大 3-5 倍） |
+| raw 落盘 | `experiments/runs/` | `experiments/netlist_runs/`（与 BOM 分开） |
+| 明细 CSV | `experiments/validity_report.csv` | `experiments/netlist_validity_report.csv` |
+
+## B. BOM 输入来源（netlist_boms.json）
+
+- **C1 用人工核对的黄金 BOM**（`examples/bom_arduino_minimal.json`）——验收样例的输入必须是可信的。
+- C2-C6 取 M1 v4 批次中**通过 bom_schema 校验的代表输出**（每个样例取首个通过校验的 rep）。
+  理由：M2 考察"给定 BOM 后能否生成正确网表"，BOM 本身的质量由 M1 保证（v4 的 L4 为 100%）。
+
+## C. 常用命令
+
+```bash
+# v1 基线批次（6 样例 × 10 次 = 60 次调用）
+python scripts/eval_netlist.py --version 1 --reps 10 --tag baseline
+
+# v2 / v3 批次同理
+python scripts/eval_netlist.py --version 2 --reps 10
+python scripts/eval_netlist.py --version 3 --reps 10
+
+# 稳定性对照（高温）
+python scripts/eval_netlist.py --version 3 --reps 30 --temperature 0.7 --cases C1 --tag stability
+
+# 规则消融（只启用部分 E 规则，测单条规则的边际收益）
+python scripts/eval_netlist.py --version 3 --reps 5 --rules E4,E5 --tag ablation
+
+# 校验单份网表（不调 LLM）
+python scripts/check_netlist.py --json examples/netlist_arduino_minimal.json \
+    --bom examples/bom_arduino_minimal.json --report
+```
+
+## D. 手动重判已有 raw（不调 LLM，改规则后重算 CSV 用）
+
+```bash
+python scripts/rejudge_netlist.py --version 1            # 重判 netlist_runs 里某版本全部 raw
+python scripts/rejudge_netlist.py --version 3 --cases C1 # 只重判 C1
+```
+
+## E. 排雷提醒（M2 特有）
+
+- **并发 ≤ 2**：M2 输出大（单次 completion 2000-4000 tokens），3 并发会把网关打满（M1 实测 21/21 全失败）。
+- **截断**：CSV 的 `truncated` 列；若 v1 截断率高，考虑两阶段生成（先生成骨架再逐网展开）。
+- **N9 静默错误**：JSON 合法、pin 名也对、只有编号错——只有对着 `references/pin_aliases.json` 查才能发现，这正是 M2 相对 M1 新增的失败维度。
