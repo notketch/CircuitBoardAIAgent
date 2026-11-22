@@ -1,0 +1,1058 @@
+{
+  "C1": {
+    "project": "arduino_minimal",
+    "requirement": "帮我设计一块 Arduino 最小系统板",
+    "assumptions": [
+      "通过 USB 5V 供电，未做外部电源自动切换（省略 LM358 比较器与 PMOS 选电电路）",
+      "使用外部 16MHz 无源晶振作为 MCU 时钟",
+      "USB 转串口使用 FT232RL，需外接 16MHz 晶振",
+      "复位按键直接接 RESET 网络，省略 DTR 自动复位电容之外的复杂复位逻辑"
+    ],
+    "components": [
+      {
+        "id": "U1",
+        "type": "MCU",
+        "value": "ATmega328P",
+        "manufacturer": "Microchip",
+        "mpn": "ATmega328P-PU",
+        "footprint": "DIP-28_W7.62mm",
+        "quantity": 1,
+        "description": "8 位 AVR 主控，16MHz",
+        "pins": [
+          {
+            "number": null,
+            "name": "VCC",
+            "role": "power"
+          },
+          {
+            "number": null,
+            "name": "AVCC",
+            "role": "power"
+          },
+          {
+            "number": null,
+            "name": "GND",
+            "role": "ground"
+          },
+          {
+            "number": null,
+            "name": "RESET",
+            "role": "reset"
+          },
+          {
+            "number": null,
+            "name": "XTAL1",
+            "role": "clock_in"
+          },
+          {
+            "number": null,
+            "name": "XTAL2",
+            "role": "clock_out"
+          }
+        ],
+        "notes": "选 DIP 封装便于课程演示与插拔"
+      },
+      {
+        "id": "U2",
+        "type": "IC",
+        "value": "FT232RL",
+        "manufacturer": "FTDI",
+        "mpn": "FT232RL",
+        "footprint": "SSOP-28_5.3x9.2mm",
+        "quantity": 1,
+        "description": "USB 转串口桥接芯片",
+        "pins": [
+          {
+            "number": null,
+            "name": "VCC",
+            "role": "power"
+          },
+          {
+            "number": null,
+            "name": "VCCIO",
+            "role": "power"
+          },
+          {
+            "number": null,
+            "name": "GND",
+            "role": "ground"
+          },
+          {
+            "number": null,
+            "name": "USBDP",
+            "role": "usb_dp"
+          },
+          {
+            "number": null,
+            "name": "USBDM",
+            "role": "usb_dm"
+          },
+          {
+            "number": null,
+            "name": "TXD",
+            "role": "io"
+          },
+          {
+            "number": null,
+            "name": "RXD",
+            "role": "io"
+          }
+        ],
+        "notes": "Arduino Uno R3 原装 USB 串口方案"
+      },
+      {
+        "id": "U3",
+        "type": "REGULATOR",
+        "value": "AMS1117-3.3",
+        "manufacturer": "Advanced Monolithic Systems",
+        "mpn": "AMS1117-3.3",
+        "footprint": "SOT-223",
+        "quantity": 1,
+        "description": "3.3V 线性稳压器",
+        "pins": [
+          {
+            "number": null,
+            "name": "VIN",
+            "role": "power"
+          },
+          {
+            "number": null,
+            "name": "GND",
+            "role": "ground"
+          },
+          {
+            "number": null,
+            "name": "VOUT",
+            "role": "power"
+          }
+        ],
+        "notes": "为 3.3V 外设供电；输入输出各配 10uF"
+      },
+      {
+        "id": "Y1",
+        "type": "CRYSTAL",
+        "value": "16MHz",
+        "footprint": "SMD-3224",
+        "quantity": 1,
+        "description": "MCU 外部时钟晶振",
+        "pins": [
+          {
+            "number": null,
+            "name": "XTAL1",
+            "role": "clock_in"
+          },
+          {
+            "number": null,
+            "name": "XTAL2",
+            "role": "clock_out"
+          }
+        ],
+        "notes": "Arduino 经典 16MHz，配 22pF 负载电容"
+      },
+      {
+        "id": "Y2",
+        "type": "CRYSTAL",
+        "value": "16MHz",
+        "footprint": "SMD-3224",
+        "quantity": 1,
+        "description": "FT232RL 时钟晶振",
+        "pins": [
+          {
+            "number": null,
+            "name": "XTAL1",
+            "role": "clock_in"
+          },
+          {
+            "number": null,
+            "name": "XTAL2",
+            "role": "clock_out"
+          }
+        ],
+        "notes": "FT232RL 需外部 16MHz 晶振"
+      },
+      {
+        "id": "C1",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "MCU VCC 去耦电容",
+        "notes": "靠近 U1 电源脚放置"
+      },
+      {
+        "id": "C2",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "MCU AVCC 去耦电容",
+        "notes": "模拟电源去耦"
+      },
+      {
+        "id": "C3",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "FT232RL VCC 去耦电容",
+        "notes": "USB 桥接芯片电源退耦"
+      },
+      {
+        "id": "C4",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "FT232RL VCCIO 去耦电容",
+        "notes": "IO 电源退耦"
+      },
+      {
+        "id": "C5",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "Y1 晶振负载电容",
+        "notes": "接 XTAL1 与 GND 之间"
+      },
+      {
+        "id": "C6",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "Y1 晶振负载电容",
+        "notes": "接 XTAL2 与 GND 之间"
+      },
+      {
+        "id": "C7",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "Y2 晶振负载电容",
+        "notes": "FT232RL 晶振匹配"
+      },
+      {
+        "id": "C8",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "Y2 晶振负载电容",
+        "notes": "FT232RL 晶振匹配"
+      },
+      {
+        "id": "C9",
+        "type": "CAP",
+        "value": "10uF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输入电容",
+        "notes": "AMS1117 输入端"
+      },
+      {
+        "id": "C10",
+        "type": "CAP",
+        "value": "10uF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输出电容",
+        "notes": "AMS1117 输出端"
+      },
+      {
+        "id": "R1",
+        "type": "RES",
+        "value": "10k",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "RESET 上拉电阻",
+        "notes": "保证复位引脚默认高电平"
+      },
+      {
+        "id": "R2",
+        "type": "RES",
+        "value": "1k",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源指示 LED 限流电阻",
+        "notes": "5V 下约 4mA 电流"
+      },
+      {
+        "id": "LED1",
+        "type": "LED",
+        "value": "红色",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源指示灯",
+        "notes": "上电常亮，与 R2 串联接 5V"
+      },
+      {
+        "id": "J1",
+        "type": "USB_CONNECTOR",
+        "value": "USB-B 母座",
+        "footprint": "USB_B_Vertical",
+        "quantity": 1,
+        "description": "USB 供电与通信接口",
+        "pins": [
+          {
+            "number": null,
+            "name": "VBUS",
+            "role": "power"
+          },
+          {
+            "number": null,
+            "name": "D+",
+            "role": "usb_dp"
+          },
+          {
+            "number": null,
+            "name": "D-",
+            "role": "usb_dm"
+          },
+          {
+            "number": null,
+            "name": "GND",
+            "role": "ground"
+          }
+        ],
+        "notes": "Arduino Uno 经典 USB-B 接口"
+      },
+      {
+        "id": "SW1",
+        "type": "SWITCH",
+        "value": "轻触按键",
+        "footprint": "SW_PUSH_6mm",
+        "quantity": 1,
+        "description": "手动复位按键",
+        "notes": "按下时将 RESET 拉低"
+      }
+    ]
+  },
+  "C2": {
+    "project": "arduino_nano_compatible",
+    "requirement": "帮我设计一块 Arduino Nano 兼容开发板",
+    "assumptions": [
+      "兼容原版Arduino Nano引脚定义",
+      "采用CH340G作为USB转串口芯片",
+      "使用16MHz无源晶振符合Nano时钟配置",
+      "板载Mini USB接口支持供电与下载"
+    ],
+    "components": [
+      {
+        "id": "U1",
+        "type": "MCU",
+        "value": "ATmega328P",
+        "manufacturer": "Microchip",
+        "mpn": "ATmega328P-AU",
+        "footprint": "TQFP-32_7x7mm_P0.8mm",
+        "quantity": 1,
+        "description": "8位AVR架构主控芯片"
+      },
+      {
+        "id": "U2",
+        "type": "IC",
+        "value": "CH340G",
+        "manufacturer": "WCH",
+        "mpn": "CH340G",
+        "footprint": "SOP-16_3.9x9.9mm_P1.27mm",
+        "quantity": 1,
+        "description": "USB转串口通信芯片"
+      },
+      {
+        "id": "U3",
+        "type": "REGULATOR",
+        "value": "AMS1117-5.0",
+        "mpn": "AMS1117-5.0",
+        "footprint": "SOT-223",
+        "quantity": 1,
+        "description": "5V线性稳压器"
+      },
+      {
+        "id": "Y1",
+        "type": "CRYSTAL",
+        "value": "16MHz",
+        "footprint": "SMD-3225_4Pin",
+        "quantity": 1,
+        "description": "MCU外部时钟晶振"
+      },
+      {
+        "id": "C1",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "晶振负载电容"
+      },
+      {
+        "id": "C2",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "晶振负载电容"
+      },
+      {
+        "id": "C3",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "ATmega328P电源去耦电容"
+      },
+      {
+        "id": "C4",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "CH340G电源去耦电容"
+      },
+      {
+        "id": "C5",
+        "type": "CAP",
+        "value": "10µF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输入滤波电容"
+      },
+      {
+        "id": "C6",
+        "type": "CAP",
+        "value": "10µF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输出滤波电容"
+      },
+      {
+        "id": "R1",
+        "type": "RES",
+        "value": "10kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "RESET引脚上拉电阻"
+      },
+      {
+        "id": "R2",
+        "type": "RES",
+        "value": "1kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源LED限流电阻"
+      },
+      {
+        "id": "R3",
+        "type": "RES",
+        "value": "1kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "D13指示灯限流电阻"
+      },
+      {
+        "id": "LED1",
+        "type": "LED",
+        "value": "红色",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源状态指示灯"
+      },
+      {
+        "id": "LED2",
+        "type": "LED",
+        "value": "黄色",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "D13用户指示灯"
+      },
+      {
+        "id": "J1",
+        "type": "USB_CONNECTOR",
+        "value": "Mini USB母座",
+        "footprint": "USB_Mini-B_Horizontal",
+        "quantity": 1,
+        "description": "USB供电与通信接口"
+      },
+      {
+        "id": "SW1",
+        "type": "SWITCH",
+        "value": "轻触按键",
+        "footprint": "SW_PUSH_6x6mm",
+        "quantity": 1,
+        "description": "手动复位按键"
+      },
+      {
+        "id": "J2",
+        "type": "HEADER",
+        "value": "2.54mm 1x15P排针",
+        "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+        "quantity": 1,
+        "description": "左侧IO引出排针"
+      },
+      {
+        "id": "J3",
+        "type": "HEADER",
+        "value": "2.54mm 1x15P排针",
+        "footprint": "PinHeader_1x15_P2.54mm_Vertical",
+        "quantity": 1,
+        "description": "右侧IO引出排针"
+      }
+    ]
+  },
+  "C3": {
+    "project": "esp32_wroom32_minimal_system",
+    "requirement": "帮我设计一块基于 ESP32-WROOM-32 的最小系统板",
+    "assumptions": [
+      "通过Micro USB 5V供电",
+      "ESP32-WROOM-32模组内置40MHz晶振，无需外部时钟电路",
+      "USB转串口采用CH340G方案"
+    ],
+    "components": [
+      {
+        "id": "U1",
+        "type": "MCU",
+        "value": "ESP32-WROOM-32",
+        "manufacturer": "Espressif",
+        "mpn": "ESP32-WROOM-32",
+        "footprint": "ESP32-WROOM-32_38Pin",
+        "quantity": 1,
+        "description": "WiFi/BLE双模主控模组"
+      },
+      {
+        "id": "U2",
+        "type": "REGULATOR",
+        "value": "AMS1117-3.3",
+        "mpn": "AMS1117-3.3",
+        "footprint": "SOT-223",
+        "quantity": 1,
+        "description": "3.3V线性稳压器"
+      },
+      {
+        "id": "U3",
+        "type": "IC",
+        "value": "CH340G",
+        "mpn": "CH340G",
+        "footprint": "SSOP-16_3.9x9.9mm",
+        "quantity": 1,
+        "description": "USB转串口通信芯片"
+      },
+      {
+        "id": "J1",
+        "type": "USB_CONNECTOR",
+        "value": "Micro USB母座",
+        "footprint": "Micro-USB_B_SMD",
+        "quantity": 1,
+        "description": "USB供电与通信接口"
+      },
+      {
+        "id": "C1",
+        "type": "CAP",
+        "value": "10µF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输入滤波电容"
+      },
+      {
+        "id": "C2",
+        "type": "CAP",
+        "value": "10µF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输出滤波电容"
+      },
+      {
+        "id": "C3",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "ESP32电源去耦电容"
+      },
+      {
+        "id": "C4",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "CH340G电源去耦电容"
+      },
+      {
+        "id": "R1",
+        "type": "RES",
+        "value": "10kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "RESET引脚上拉电阻"
+      },
+      {
+        "id": "R2",
+        "type": "RES",
+        "value": "1kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源LED限流电阻"
+      },
+      {
+        "id": "LED1",
+        "type": "LED",
+        "value": "红色",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "3.3V电源指示灯"
+      },
+      {
+        "id": "SW1",
+        "type": "SWITCH",
+        "value": "轻触按键",
+        "footprint": "SW_PUSH_6x6mm",
+        "quantity": 1,
+        "description": "系统复位按键"
+      },
+      {
+        "id": "SW2",
+        "type": "SWITCH",
+        "value": "轻触按键",
+        "footprint": "SW_PUSH_6x6mm",
+        "quantity": 1,
+        "description": "BOOT下载按键"
+      }
+    ]
+  },
+  "C4": {
+    "project": "arduino_uno_minimal_ch340",
+    "requirement": "帮我设计一块 Arduino Uno 最小系统板，但 USB 转串口芯片用 CH340G 代替 FT232RL",
+    "assumptions": [
+      "支持USB 5V或外部DC 7-12V供电",
+      "主控采用ATmega328P-PU DIP封装",
+      "使用16MHz无源晶振作为MCU时钟",
+      "CH340G内置晶振无需外部时钟电路"
+    ],
+    "components": [
+      {
+        "id": "U1",
+        "type": "MCU",
+        "value": "ATmega328P",
+        "manufacturer": "Microchip",
+        "mpn": "ATmega328P-PU",
+        "footprint": "DIP-28_W7.62mm",
+        "quantity": 1,
+        "description": "8位AVR主控芯片"
+      },
+      {
+        "id": "U2",
+        "type": "IC",
+        "value": "CH340G",
+        "manufacturer": "WCH",
+        "mpn": "CH340G",
+        "footprint": "SOP-16_150mil",
+        "quantity": 1,
+        "description": "USB转串口通信芯片"
+      },
+      {
+        "id": "U3",
+        "type": "REGULATOR",
+        "value": "AMS1117-5.0",
+        "manufacturer": "AMS",
+        "mpn": "AMS1117-5.0",
+        "footprint": "SOT-223",
+        "quantity": 1,
+        "description": "5V线性稳压器"
+      },
+      {
+        "id": "Y1",
+        "type": "CRYSTAL",
+        "value": "16MHz",
+        "footprint": "SMD-3225_4P",
+        "quantity": 1,
+        "description": "MCU外部无源晶振"
+      },
+      {
+        "id": "C1",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "晶振XTAL1端负载电容"
+      },
+      {
+        "id": "C2",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "晶振XTAL2端负载电容"
+      },
+      {
+        "id": "C3",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "ATmega328P电源去耦电容"
+      },
+      {
+        "id": "C4",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "CH340G电源去耦电容"
+      },
+      {
+        "id": "C5",
+        "type": "CAP",
+        "value": "10µF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输入滤波电容"
+      },
+      {
+        "id": "C6",
+        "type": "CAP",
+        "value": "10µF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输出滤波电容"
+      },
+      {
+        "id": "R1",
+        "type": "RES",
+        "value": "10kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "RESET引脚上拉电阻"
+      },
+      {
+        "id": "R2",
+        "type": "RES",
+        "value": "1kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源LED限流电阻"
+      },
+      {
+        "id": "LED1",
+        "type": "LED",
+        "value": "红色",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "5V电源指示灯"
+      },
+      {
+        "id": "J1",
+        "type": "USB_CONNECTOR",
+        "value": "USB-B母座",
+        "footprint": "USB_B_Vertical",
+        "quantity": 1,
+        "description": "USB供电及通信接口"
+      },
+      {
+        "id": "SW1",
+        "type": "SWITCH",
+        "value": "轻触按键",
+        "footprint": "SW_PUSH_6x6mm",
+        "quantity": 1,
+        "description": "系统复位按键"
+      },
+      {
+        "id": "J2",
+        "type": "HEADER",
+        "value": "2.54mm单排排针",
+        "footprint": "PinHeader_1x06_P2.54mm",
+        "quantity": 1,
+        "description": "电源接口排针"
+      },
+      {
+        "id": "J3",
+        "type": "HEADER",
+        "value": "2.54mm单排排针",
+        "footprint": "PinHeader_1x14_P2.54mm",
+        "quantity": 1,
+        "description": "数字IO接口排针"
+      },
+      {
+        "id": "J4",
+        "type": "HEADER",
+        "value": "2.54mm单排排针",
+        "footprint": "PinHeader_1x06_P2.54mm",
+        "quantity": 1,
+        "description": "模拟IO接口排针"
+      }
+    ]
+  },
+  "C5": {
+    "project": "arduino_pro_mini_3v3_8mhz",
+    "requirement": "帮我设计一块 3.3V / 8MHz 的 Arduino Pro Mini 最小系统板",
+    "assumptions": [
+      "板载无USB转串口电路，需外接FTDI模块下载程序",
+      "采用8MHz无源晶振作为主控时钟源",
+      "输入电压4.5V~12V，稳压输出3.3V给系统供电"
+    ],
+    "components": [
+      {
+        "id": "U1",
+        "type": "MCU",
+        "value": "ATmega328P",
+        "manufacturer": "Microchip",
+        "mpn": "ATmega328P-AU",
+        "footprint": "TQFP-32_7x7mm_P0.8mm",
+        "quantity": 1,
+        "description": "8位AVR架构主控芯片"
+      },
+      {
+        "id": "U2",
+        "type": "REGULATOR",
+        "value": "AMS1117-3.3V",
+        "manufacturer": "AMS",
+        "mpn": "AMS1117-3.3",
+        "footprint": "SOT-223",
+        "quantity": 1,
+        "description": "3.3V线性稳压器"
+      },
+      {
+        "id": "Y1",
+        "type": "CRYSTAL",
+        "value": "8MHz",
+        "mpn": null,
+        "footprint": "SMD_3225_2P",
+        "quantity": 1,
+        "description": "主控外部无源晶振"
+      },
+      {
+        "id": "C1",
+        "type": "CAP",
+        "value": "100nF",
+        "mpn": null,
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "主控电源去耦电容"
+      },
+      {
+        "id": "C2",
+        "type": "CAP",
+        "value": "22pF",
+        "mpn": null,
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "晶振负载电容"
+      },
+      {
+        "id": "C3",
+        "type": "CAP",
+        "value": "22pF",
+        "mpn": null,
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "晶振负载电容"
+      },
+      {
+        "id": "C4",
+        "type": "CAP",
+        "value": "10µF",
+        "mpn": null,
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输入滤波电容"
+      },
+      {
+        "id": "C5",
+        "type": "CAP",
+        "value": "10µF",
+        "mpn": null,
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输出滤波电容"
+      },
+      {
+        "id": "R1",
+        "type": "RES",
+        "value": "10kΩ",
+        "mpn": null,
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "RESET上拉电阻"
+      },
+      {
+        "id": "R2",
+        "type": "RES",
+        "value": "1kΩ",
+        "mpn": null,
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源LED限流电阻"
+      },
+      {
+        "id": "LED1",
+        "type": "LED",
+        "value": "红色",
+        "mpn": null,
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "3.3V电源指示灯"
+      },
+      {
+        "id": "SW1",
+        "type": "SWITCH",
+        "value": "轻触按键",
+        "mpn": null,
+        "footprint": "SW_PUSH_6x6mm",
+        "quantity": 1,
+        "description": "系统复位按键"
+      },
+      {
+        "id": "J1",
+        "type": "HEADER",
+        "value": "2.54mm 2x3排针",
+        "mpn": null,
+        "footprint": "Header_2x03_P2.54mm_Vertical",
+        "quantity": 1,
+        "description": "FTDI程序下载接口"
+      },
+      {
+        "id": "J2",
+        "type": "HEADER",
+        "value": "2.54mm 1x12排针",
+        "mpn": null,
+        "footprint": "Header_1x12_P2.54mm_Vertical",
+        "quantity": 2,
+        "description": "IO扩展排针"
+      }
+    ]
+  },
+  "C6": {
+    "project": "arduino_minimal_with_pwr_led",
+    "requirement": "帮我设计一块 Arduino 最小系统板，需要带一个电源指示 LED",
+    "assumptions": [
+      "采用USB 5V供电，支持外部6-12V DC输入",
+      "使用16MHz无源晶振作为主控时钟",
+      "USB转串口采用CH340G芯片，兼容标准Arduino bootloader",
+      "主控使用ATmega328P-PU DIP封装，便于插拔调试"
+    ],
+    "components": [
+      {
+        "id": "U1",
+        "type": "MCU",
+        "value": "ATmega328P",
+        "manufacturer": "Microchip",
+        "mpn": "ATmega328P-PU",
+        "footprint": "DIP-28_W7.62mm",
+        "quantity": 1,
+        "description": "8位AVR架构主控芯片"
+      },
+      {
+        "id": "U2",
+        "type": "IC",
+        "value": "CH340G",
+        "manufacturer": "WCH",
+        "mpn": "CH340G",
+        "footprint": "SOP-16_3.9x9.9mm",
+        "quantity": 1,
+        "description": "USB转串口通信芯片"
+      },
+      {
+        "id": "U3",
+        "type": "REGULATOR",
+        "value": "AMS1117-5.0",
+        "mpn": "AMS1117-5.0",
+        "footprint": "SOT-223",
+        "quantity": 1,
+        "description": "5V线性稳压器"
+      },
+      {
+        "id": "Y1",
+        "type": "CRYSTAL",
+        "value": "16MHz",
+        "footprint": "SMD-3224",
+        "quantity": 1,
+        "description": "主控外部时钟晶振"
+      },
+      {
+        "id": "C1",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "ATmega328P电源去耦电容"
+      },
+      {
+        "id": "C2",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "CH340G电源去耦电容"
+      },
+      {
+        "id": "C3",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "晶振负载电容"
+      },
+      {
+        "id": "C4",
+        "type": "CAP",
+        "value": "22pF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "晶振负载电容"
+      },
+      {
+        "id": "C5",
+        "type": "CAP",
+        "value": "10µF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输入滤波电容"
+      },
+      {
+        "id": "C6",
+        "type": "CAP",
+        "value": "10µF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "稳压器输出滤波电容"
+      },
+      {
+        "id": "R1",
+        "type": "RES",
+        "value": "10kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "RESET引脚上拉电阻"
+      },
+      {
+        "id": "R2",
+        "type": "RES",
+        "value": "1kΩ",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源LED限流电阻"
+      },
+      {
+        "id": "LED1",
+        "type": "LED",
+        "value": "红色",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "电源状态指示灯"
+      },
+      {
+        "id": "J1",
+        "type": "USB_CONNECTOR",
+        "value": "Micro USB母座",
+        "footprint": "USB_Micro-B_Receptacle",
+        "quantity": 1,
+        "description": "USB供电与通信接口"
+      },
+      {
+        "id": "SW1",
+        "type": "SWITCH",
+        "value": "轻触按键",
+        "footprint": "SW_PUSH_6mm",
+        "quantity": 1,
+        "description": "手动复位按键"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+﻿version,case_id,rep,temperature,tag,raw_parse,stripped_parse,schema_valid,consistency_ok,electrical_ok,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,api_failed,truncated,error_type,error_detail,finish_reason,latency_ms,prompt_tokens,completion_tokens,model,timestamp
+1,C1,1,0.2,smoke,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,N2,schema: : 'schema_version' is a required property,stop,82541,2553,6407,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-23 01:22:58
