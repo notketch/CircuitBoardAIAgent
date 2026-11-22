@@ -127,9 +127,9 @@
       "symbol_pin_names": { "1": "~", "2": "~" }
     },
     "Device:Crystal": {
-      "description": "晶振",
-      "pins": { "1": ["1"], "2": ["2"] },
-      "symbol_pin_names": {}
+      "description": "晶振（引脚名沿用 BOM 冻结命名 XTAL1/XTAL2；符号库脚名为 1/2）",
+      "pins": { "XTAL1": ["1"], "XTAL2": ["2"], "1": ["1"], "2": ["2"] },
+      "symbol_pin_names": { "XTAL1": "1", "XTAL2": "2" }
     },
     "Device:LED": {
       "description": "LED",
