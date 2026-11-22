@@ -1,0 +1,220 @@
+{
+    "components": [
+        {"id": "U1", "type": "MCU", "value": "ATmega328P", "manufacturer": "Microchip", "mpn": "ATmega328P-AU", "footprint": "TQFP-32_7x7mm_P0.8mm", "quantity": 1, "description": "8位AVR架构主控芯片"},
+        {"id": "U2", "type": "REGULATOR", "value": "AMS1117-3.3V", "manufacturer": "AMS", "mpn": "AMS1117-3.3", "footprint": "SOT-223", "quantity": 1, "description": "3.3V线性稳压器"},
+        {"id": "Y1", "type": "CRYSTAL", "value": "8MHz", "mpn": null, "footprint": "SMD_3225_2P", "quantity": 1, "description": "主控外部无源晶振"},
+        {"id": "C1", "type": "CAP", "value": "100nF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "主控电源去耦电容"},
+        {"id": "C2", "type": "CAP", "value": "22pF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C3", "type": "CAP", "value": "22pF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C4", "type": "CAP", "value": "10µF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输入滤波电容"},
+        {"id": "C5", "type": "CAP", "value": "10µF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输出滤波电容"},
+        {"id": "R1", "type": "RES", "value": "10kΩ", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "RESET上拉电阻"},
+        {"id": "R2", "type": "RES", "value": "1kΩ", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "电源LED限流电阻"},
+        {"id": "LED1", "type": "LED", "value": "红色", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "3.3V电源指示灯"},
+        {"id": "SW1", "type": "SWITCH", "value": "轻触按键", "mpn": null, "footprint": "SW_PUSH_6x6mm", "quantity": 1, "description": "系统复位按键"},
+        {"id": "J1", "type": "HEADER", "value": "2.54mm 2x3排针", "mpn": null, "footprint": "Header_2x03_P2.54mm_Vertical", "quantity": 1, "description": "FTDI程序下载接口"},
+        {"id": "J2", "type": "HEADER", "value": "2.54mm 1x12排针", "mpn": null, "footprint": "Header_1x12_P2.54mm_Vertical", "quantity": 2, "description": "IO扩展排针"}
+    ],
+    "nets": [
+        {
+            "name": "VIN",
+            "connections": [
+                {"ref": "U2", "pin": "3"},
+                {"ref": "C4", "pin": "1"},
+                {"ref": "J2", "pin": "RAW"}
+            ],
+            "notes": "外部输入4.5V~12V电源输入网络"
+        },
+        {
+            "name": "GND",
+            "connections": [
+                {"ref": "U1", "pin": "8"},
+                {"ref": "U1", "pin": "21"},
+                {"ref": "U2", "pin": "1"},
+                {"ref": "C1", "pin": "2"},
+                {"ref": "C2", "pin": "2"},
+                {"ref": "C3", "pin": "2"},
+                {"ref": "C4", "pin": "2"},
+                {"ref": "C5", "pin": "2"},
+                {"ref": "SW1", "pin": "2"},
+                {"ref": "LED1", "pin": "K"},
+                {"ref": "J1", "pin": "6"},
+                {"ref": "J2", "pin": "GND1"},
+                {"ref": "J2", "pin": "GND2"}
+            ],
+            "notes": "系统公共地网络"
+        },
+        {
+            "name": "3V3",
+            "connections": [
+                {"ref": "U1", "pin": "7"},
+                {"ref": "U1", "pin": "20"},
+                {"ref": "U1", "pin": "22"},
+                {"ref": "U2", "pin": "2"},
+                {"ref": "U2", "pin": "TAB"},
+                {"ref": "C1", "pin": "1"},
+                {"ref": "C5", "pin": "1"},
+                {"ref": "R1", "pin": "1"},
+                {"ref": "R2", "pin": "1"},
+                {"ref": "J1", "pin": "4"},
+                {"ref": "J2", "pin": "VCC"}
+            ],
+            "notes": "系统3.3V稳压电源网络"
+        },
+        {
+            "name": "XTAL1",
+            "connections": [
+                {"ref": "U1", "pin": "9"},
+                {"ref": "Y1", "pin": "1"},
+                {"ref": "C2", "pin": "1"}
+            ],
+            "notes": "晶振输入网络"
+        },
+        {
+            "name": "XTAL2",
+            "connections": [
+                {"ref": "U1", "pin": "10"},
+                {"ref": "Y1", "pin": "2"},
+                {"ref": "C3", "pin": "1"}
+            ],
+            "notes": "晶振输出网络"
+        },
+        {
+            "name": "RESET",
+            "connections": [
+                {"ref": "U1", "pin": "1"},
+                {"ref": "R1", "pin": "2"},
+                {"ref": "SW1", "pin": "1"},
+                {"ref": "J1", "pin": "1"},
+                {"ref": "J2", "pin": "RST"}
+            ],
+            "notes": "系统复位信号网络"
+        },
+        {
+            "name": "UART_RX",
+            "connections": [
+                {"ref": "U1", "pin": "2"},
+                {"ref": "J1", "pin": "3"},
+                {"ref": "J2", "pin": "D0"}
+            ],
+            "notes": "串口接收信号网络，对应Arduino D0引脚"
+        },
+        {
+            "name": "UART_TX",
+            "connections": [
+                {"ref": "U1", "pin": "3"},
+                {"ref": "J1", "pin": "2"},
+                {"ref": "J2", "pin": "D1"}
+            ],
+            "notes": "串口发送信号网络，对应Arduino D1引脚"
+        },
+        {
+            "name": "POWER_LED",
+            "connections": [
+                {"ref": "R2", "pin": "2"},
+                {"ref": "LED1", "pin": "A"}
+            ],
+            "notes": "电源指示灯限流网络"
+        },
+        {
+            "name": "D2",
+            "connections": [{"ref": "U1", "pin": "4"}, {"ref": "J2", "pin": "D2"}],
+            "notes": "Arduino D2引脚，对应PD2"
+        },
+        {
+            "name": "D3",
+            "connections": [{"ref": "U1", "pin": "5"}, {"ref": "J2", "pin": "D3"}],
+            "notes": "Arduino D3引脚，对应PD3"
+        },
+        {
+            "name": "D4",
+            "connections": [{"ref": "U1", "pin": "6"}, {"ref": "J2", "pin": "D4"}],
+            "notes": "Arduino D4引脚，对应PD4"
+        },
+        {
+            "name": "D5",
+            "connections": [{"ref": "U1", "pin": "11"}, {"ref": "J2", "pin": "D5"}],
+            "notes": "Arduino D5引脚，对应PD5"
+        },
+        {
+            "name": "D6",
+            "connections": [{"ref": "U1", "pin": "12"}, {"ref": "J2", "pin": "D6"}],
+            "notes": "Arduino D6引脚，对应PD6"
+        },
+        {
+            "name": "D7",
+            "connections": [{"ref": "U1", "pin": "13"}, {"ref": "J2", "pin": "D7"}],
+            "notes": "Arduino D7引脚，对应PD7"
+        },
+        {
+            "name": "D8",
+            "connections": [{"ref": "U1", "pin": "14"}, {"ref": "J2", "pin": "D8"}],
+            "notes": "Arduino D8引脚，对应PB0"
+        },
+        {
+            "name": "D9",
+            "connections": [{"ref": "U1", "pin": "15"}, {"ref": "J2", "pin": "D9"}],
+            "notes": "Arduino D9引脚，对应PB1"
+        },
+        {
+            "name": "D10",
+            "connections": [{"ref": "U1", "pin": "16"}, {"ref": "J2", "pin": "D10"}],
+            "notes": "Arduino D10引脚，对应PB2"
+        },
+        {
+            "name": "D11",
+            "connections": [{"ref": "U1", "pin": "17"}, {"ref": "J2", "pin": "D11"}],
+            "notes": "Arduino D11引脚，对应PB3"
+        },
+        {
+            "name": "D12",
+            "connections": [{"ref": "U1", "pin": "18"}, {"ref": "J2", "pin": "D12"}],
+            "notes": "Arduino D12引脚，对应PB4"
+        },
+        {
+            "name": "D13",
+            "connections": [{"ref": "U1", "pin": "19"}, {"ref": "J2", "pin": "D13"}],
+            "notes": "Arduino D13引脚，对应PB5"
+        },
+        {
+            "name": "A0",
+            "connections": [{"ref": "U1", "pin": "23"}, {"ref": "J2", "pin": "A0"}],
+            "notes": "Arduino A0引脚，对应PC0"
+        },
+        {
+            "name": "A1",
+            "connections": [{"ref": "U1", "pin": "24"}, {"ref": "J2", "pin": "A1"}],
+            "notes": "Arduino A1引脚，对应PC1"
+        },
+        {
+            "name": "A2",
+            "connections": [{"ref": "U1", "pin": "25"}, {"ref": "J2", "pin": "A2"}],
+            "notes": "Arduino A2引脚，对应PC2"
+        },
+        {
+            "name": "A3",
+            "connections": [{"ref": "U1", "pin": "26"}, {"ref": "J2", "pin": "A3"}],
+            "notes": "Arduino A3引脚，对应PC3"
+        },
+        {
+            "name": "A4",
+            "connections": [{"ref": "U1", "pin": "27"}, {"ref": "J2", "pin": "A4"}],
+            "notes": "Arduino A4引脚，对应PC4/SDA"
+        },
+        {
+            "name": "A5",
+            "connections": [{"ref": "U1", "pin": "28"}, {"ref": "J2", "pin": "A5"}],
+            "notes": "Arduino A5引脚，对应PC5/SCL"
+        },
+        {
+            "name": "A6",
+            "connections": [{"ref": "U1", "pin": "30"}, {"ref": "J2", "pin": "A6"}],
+            "notes": "Arduino A6引脚，对应ADC6"
+        },
+        {
+            "name": "A7",
+            "connections": [{"ref": "U1", "pin": "31"}, {"ref": "J2", "pin": "A7"}],
+            "notes": "Arduino A7引脚，对应ADC7"
+        }
+    ]
+}

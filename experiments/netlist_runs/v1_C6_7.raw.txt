@@ -1,0 +1,132 @@
+{
+    "components": [
+        {"id": "U1", "type": "MCU", "value": "ATmega328P", "manufacturer": "Microchip", "mpn": "ATmega328P-PU", "footprint": "DIP-28_W7.62mm", "quantity": 1, "description": "8位AVR架构主控芯片"},
+        {"id": "U2", "type": "IC", "value": "CH340G", "manufacturer": "WCH", "mpn": "CH340G", "footprint": "SOP-16_3.9x9.9mm", "quantity": 1, "description": "USB转串口通信芯片"},
+        {"id": "U3", "type": "REGULATOR", "value": "AMS1117-5.0", "mpn": "AMS1117-5.0", "footprint": "SOT-223", "quantity": 1, "description": "5V线性稳压器"},
+        {"id": "Y1", "type": "CRYSTAL", "value": "16MHz", "footprint": "SMD-3224", "quantity": 1, "description": "主控外部时钟晶振"},
+        {"id": "C1", "type": "CAP", "value": "100nF", "footprint": "0805_2012Metric", "quantity": 1, "description": "ATmega328P电源去耦电容"},
+        {"id": "C2", "type": "CAP", "value": "100nF", "footprint": "0805_2012Metric", "quantity": 1, "description": "CH340G电源去耦电容"},
+        {"id": "C3", "type": "CAP", "value": "22pF", "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C4", "type": "CAP", "value": "22pF", "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C5", "type": "CAP", "value": "10µF", "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输入滤波电容"},
+        {"id": "C6", "type": "CAP", "value": "10µF", "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输出滤波电容"},
+        {"id": "R1", "type": "RES", "value": "10kΩ", "footprint": "0805_2012Metric", "quantity": 1, "description": "RESET引脚上拉电阻"},
+        {"id": "R2", "type": "RES", "value": "1kΩ", "footprint": "0805_2012Metric", "quantity": 1, "description": "电源LED限流电阻"},
+        {"id": "LED1", "type": "LED", "value": "红色", "footprint": "0805_2012Metric", "quantity": 1, "description": "电源状态指示灯"},
+        {"id": "J1", "type": "USB_CONNECTOR", "value": "Micro USB母座", "footprint": "USB_Micro-B_Receptacle", "quantity": 1, "description": "USB供电与通信接口"},
+        {"id": "SW1", "type": "SWITCH", "value": "轻触按键", "footprint": "SW_PUSH_6mm", "quantity": 1, "description": "手动复位按键"}
+    ],
+    "nets": [
+        {
+            "name": "NET_VIN",
+            "connections": [
+                {"ref": "U3", "pin": "1"},
+                {"ref": "C5", "pin": "1"}
+            ],
+            "notes": "外部6-12V直流电源输入，接稳压器输入端"
+        },
+        {
+            "name": "NET_5V",
+            "connections": [
+                {"ref": "U3", "pin": "3"},
+                {"ref": "C6", "pin": "1"},
+                {"ref": "J1", "pin": "1"},
+                {"ref": "U1", "pin": "7"},
+                {"ref": "U1", "pin": "20"},
+                {"ref": "U2", "pin": "16"},
+                {"ref": "C1", "pin": "1"},
+                {"ref": "C2", "pin": "1"},
+                {"ref": "R1", "pin": "1"},
+                {"ref": "R2", "pin": "1"}
+            ],
+            "notes": "系统5V电源轨，给所有数字器件供电"
+        },
+        {
+            "name": "NET_GND",
+            "connections": [
+                {"ref": "U3", "pin": "2"},
+                {"ref": "C5", "pin": "2"},
+                {"ref": "C6", "pin": "2"},
+                {"ref": "J1", "pin": "5"},
+                {"ref": "U1", "pin": "8"},
+                {"ref": "U1", "pin": "22"},
+                {"ref": "U2", "pin": "1"},
+                {"ref": "U2", "pin": "15"},
+                {"ref": "C1", "pin": "2"},
+                {"ref": "C2", "pin": "2"},
+                {"ref": "C3", "pin": "2"},
+                {"ref": "C4", "pin": "2"},
+                {"ref": "LED1", "pin": "K"},
+                {"ref": "SW1", "pin": "2"}
+            ],
+            "notes": "系统公共地"
+        },
+        {
+            "name": "NET_PWR_LED",
+            "connections": [
+                {"ref": "R2", "pin": "2"},
+                {"ref": "LED1", "pin": "A"}
+            ],
+            "notes": "电源指示LED通路，5V经限流电阻点亮LED"
+        },
+        {
+            "name": "NET_RST",
+            "connections": [
+                {"ref": "U1", "pin": "1"},
+                {"ref": "R1", "pin": "2"},
+                {"ref": "SW1", "pin": "1"}
+            ],
+            "notes": "主控复位信号，上拉到5V，按键按下拉低触发复位"
+        },
+        {
+            "name": "NET_XTAL1",
+            "connections": [
+                {"ref": "U1", "pin": "9"},
+                {"ref": "Y1", "pin": "1"},
+                {"ref": "C3", "pin": "1"}
+            ],
+            "notes": "主控晶振输入引脚，接16MHz晶振和负载电容"
+        },
+        {
+            "name": "NET_XTAL2",
+            "connections": [
+                {"ref": "U1", "pin": "10"},
+                {"ref": "Y1", "pin": "2"},
+                {"ref": "C4", "pin": "1"}
+            ],
+            "notes": "主控晶振输出引脚，接16MHz晶振和负载电容"
+        },
+        {
+            "name": "NET_USB_DM",
+            "connections": [
+                {"ref": "J1", "pin": "2"},
+                {"ref": "U2", "pin": "6"}
+            ],
+            "notes": "USB差分负信号，连接USB接口和CH340G"
+        },
+        {
+            "name": "NET_USB_DP",
+            "connections": [
+                {"ref": "J1", "pin": "3"},
+                {"ref": "U2", "pin": "7"}
+            ],
+            "notes": "USB差分正信号，连接USB接口和CH340G"
+        },
+        {
+            "name": "NET_UART_TX",
+            "connections": [
+                {"ref": "U2", "pin": "3"},
+                {"ref": "U1", "pin": "2"}
+            ],
+            "notes": "串口发送通路，CH340G发数据到ATmega328P的RX引脚"
+        },
+        {
+            "name": "NET_UART_RX",
+            "connections": [
+                {"ref": "U2", "pin": "2"},
+                {"ref": "U1", "pin": "3"}
+            ],
+            "notes": "串口接收通路，ATmega328P的TX引脚发数据到CH340G"
+        }
+    ]
+}

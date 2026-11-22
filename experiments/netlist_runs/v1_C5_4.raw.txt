@@ -1,0 +1,219 @@
+{
+    "components": [
+        {"id": "U1", "type": "MCU", "value": "ATmega328P", "manufacturer": "Microchip", "mpn": "ATmega328P-AU", "footprint": "TQFP-32_7x7mm_P0.8mm", "quantity": 1, "description": "8位AVR架构主控芯片"},
+        {"id": "U2", "type": "REGULATOR", "value": "AMS1117-3.3V", "manufacturer": "AMS", "mpn": "AMS1117-3.3", "footprint": "SOT-223", "quantity": 1, "description": "3.3V线性稳压器"},
+        {"id": "Y1", "type": "CRYSTAL", "value": "8MHz", "mpn": null, "footprint": "SMD_3225_2P", "quantity": 1, "description": "主控外部无源晶振"},
+        {"id": "C1", "type": "CAP", "value": "100nF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "主控电源去耦电容"},
+        {"id": "C2", "type": "CAP", "value": "22pF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C3", "type": "CAP", "value": "22pF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C4", "type": "CAP", "value": "10µF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输入滤波电容"},
+        {"id": "C5", "type": "CAP", "value": "10µF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输出滤波电容"},
+        {"id": "R1", "type": "RES", "value": "10kΩ", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "RESET上拉电阻"},
+        {"id": "R2", "type": "RES", "value": "1kΩ", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "电源LED限流电阻"},
+        {"id": "LED1", "type": "LED", "value": "红色", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "3.3V电源指示灯"},
+        {"id": "SW1", "type": "SWITCH", "value": "轻触按键", "mpn": null, "footprint": "SW_PUSH_6x6mm", "quantity": 1, "description": "系统复位按键"},
+        {"id": "J1", "type": "HEADER", "value": "2.54mm 2x3排针", "mpn": null, "footprint": "Header_2x03_P2.54mm_Vertical", "quantity": 1, "description": "FTDI程序下载接口"},
+        {"id": "J2", "type": "HEADER", "value": "2.54mm 1x12排针", "mpn": null, "footprint": "Header_1x12_P2.54mm_Vertical", "quantity": 2, "description": "IO扩展排针"}
+    ],
+    "nets": [
+        {
+            "name": "VIN",
+            "connections": [
+                {"ref": "U2", "pin": "3"},
+                {"ref": "C4", "pin": "1"}
+            ],
+            "notes": "外部输入电源4.5V~12V"
+        },
+        {
+            "name": "GND",
+            "connections": [
+                {"ref": "U1", "pin": "15"},
+                {"ref": "U1", "pin": "24"},
+                {"ref": "U1", "pin": "30"},
+                {"ref": "U2", "pin": "1"},
+                {"ref": "C1", "pin": "2"},
+                {"ref": "C2", "pin": "2"},
+                {"ref": "C3", "pin": "2"},
+                {"ref": "C4", "pin": "2"},
+                {"ref": "C5", "pin": "2"},
+                {"ref": "SW1", "pin": "2"},
+                {"ref": "SW1", "pin": "4"},
+                {"ref": "LED1", "pin": "K"},
+                {"ref": "J1", "pin": "1"},
+                {"ref": "J2[2]", "pin": "12"}
+            ],
+            "notes": "系统公共地"
+        },
+        {
+            "name": "3V3",
+            "connections": [
+                {"ref": "U2", "pin": "2"},
+                {"ref": "C5", "pin": "1"},
+                {"ref": "U1", "pin": "14"},
+                {"ref": "U1", "pin": "22"},
+                {"ref": "U1", "pin": "29"},
+                {"ref": "C1", "pin": "1"},
+                {"ref": "R1", "pin": "1"},
+                {"ref": "R2", "pin": "1"},
+                {"ref": "J1", "pin": "3"},
+                {"ref": "J2[2]", "pin": "11"}
+            ],
+            "notes": "3.3V系统工作电源"
+        },
+        {
+            "name": "NET_XTAL1",
+            "connections": [
+                {"ref": "U1", "pin": "7"},
+                {"ref": "Y1", "pin": "1"},
+                {"ref": "C2", "pin": "1"}
+            ],
+            "notes": "主控时钟输入"
+        },
+        {
+            "name": "NET_XTAL2",
+            "connections": [
+                {"ref": "U1", "pin": "8"},
+                {"ref": "Y1", "pin": "2"},
+                {"ref": "C3", "pin": "1"}
+            ],
+            "notes": "主控时钟输出"
+        },
+        {
+            "name": "NET_RESET",
+            "connections": [
+                {"ref": "U1", "pin": "25"},
+                {"ref": "R1", "pin": "2"},
+                {"ref": "SW1", "pin": "1"},
+                {"ref": "SW1", "pin": "3"},
+                {"ref": "J1", "pin": "6"}
+            ],
+            "notes": "系统复位信号，低电平有效"
+        },
+        {
+            "name": "NET_PWR_LED",
+            "connections": [
+                {"ref": "R2", "pin": "2"},
+                {"ref": "LED1", "pin": "A"}
+            ],
+            "notes": "电源指示灯驱动信号"
+        },
+        {
+            "name": "NET_UART_RX",
+            "connections": [
+                {"ref": "U1", "pin": "9"},
+                {"ref": "J1", "pin": "4"},
+                {"ref": "J2[1]", "pin": "1"}
+            ],
+            "notes": "串口接收信号，接FTDI模块TX"
+        },
+        {
+            "name": "NET_UART_TX",
+            "connections": [
+                {"ref": "U1", "pin": "10"},
+                {"ref": "J1", "pin": "5"},
+                {"ref": "J2[1]", "pin": "2"}
+            ],
+            "notes": "串口发送信号，接FTDI模块RX"
+        },
+        {
+            "name": "D2",
+            "connections": [{"ref": "U1", "pin": "11"}, {"ref": "J2[1]", "pin": "3"}],
+            "notes": "数字IO2/外部中断0"
+        },
+        {
+            "name": "D3",
+            "connections": [{"ref": "U1", "pin": "12"}, {"ref": "J2[1]", "pin": "4"}],
+            "notes": "数字IO3/外部中断1/PWM"
+        },
+        {
+            "name": "D4",
+            "connections": [{"ref": "U1", "pin": "13"}, {"ref": "J2[1]", "pin": "5"}],
+            "notes": "数字IO4"
+        },
+        {
+            "name": "D5",
+            "connections": [{"ref": "U1", "pin": "26"}, {"ref": "J2[1]", "pin": "6"}],
+            "notes": "数字IO5/PWM"
+        },
+        {
+            "name": "D6",
+            "connections": [{"ref": "U1", "pin": "27"}, {"ref": "J2[1]", "pin": "7"}],
+            "notes": "数字IO6/PWM"
+        },
+        {
+            "name": "D7",
+            "connections": [{"ref": "U1", "pin": "28"}, {"ref": "J2[1]", "pin": "8"}],
+            "notes": "数字IO7"
+        },
+        {
+            "name": "D8",
+            "connections": [{"ref": "U1", "pin": "16"}, {"ref": "J2[1]", "pin": "9"}],
+            "notes": "数字IO8"
+        },
+        {
+            "name": "D9",
+            "connections": [{"ref": "U1", "pin": "17"}, {"ref": "J2[1]", "pin": "10"}],
+            "notes": "数字IO9/PWM"
+        },
+        {
+            "name": "D10",
+            "connections": [{"ref": "U1", "pin": "18"}, {"ref": "J2[1]", "pin": "11"}],
+            "notes": "数字IO10/PWM/SPI SS"
+        },
+        {
+            "name": "D11",
+            "connections": [{"ref": "U1", "pin": "19"}, {"ref": "J2[1]", "pin": "12"}],
+            "notes": "数字IO11/PWM/SPI MOSI"
+        },
+        {
+            "name": "D12",
+            "connections": [{"ref": "U1", "pin": "20"}, {"ref": "J2[2]", "pin": "1"}],
+            "notes": "数字IO12/SPI MISO"
+        },
+        {
+            "name": "D13",
+            "connections": [{"ref": "U1", "pin": "21"}, {"ref": "J2[2]", "pin": "2"}],
+            "notes": "数字IO13/SPI SCK"
+        },
+        {
+            "name": "A0",
+            "connections": [{"ref": "U1", "pin": "6"}, {"ref": "J2[2]", "pin": "3"}],
+            "notes": "模拟输入0"
+        },
+        {
+            "name": "A1",
+            "connections": [{"ref": "U1", "pin": "5"}, {"ref": "J2[2]", "pin": "4"}],
+            "notes": "模拟输入1"
+        },
+        {
+            "name": "A2",
+            "connections": [{"ref": "U1", "pin": "4"}, {"ref": "J2[2]", "pin": "5"}],
+            "notes": "模拟输入2"
+        },
+        {
+            "name": "A3",
+            "connections": [{"ref": "U1", "pin": "3"}, {"ref": "J2[2]", "pin": "6"}],
+            "notes": "模拟输入3"
+        },
+        {
+            "name": "A4",
+            "connections": [{"ref": "U1", "pin": "2"}, {"ref": "J2[2]", "pin": "7"}],
+            "notes": "模拟输入4/I2C SDA"
+        },
+        {
+            "name": "A5",
+            "connections": [{"ref": "U1", "pin": "1"}, {"ref": "J2[2]", "pin": "8"}],
+            "notes": "模拟输入5/I2C SCL"
+        },
+        {
+            "name": "A6",
+            "connections": [{"ref": "U1", "pin": "31"}, {"ref": "J2[2]", "pin": "9"}],
+            "notes": "模拟输入6"
+        },
+        {
+            "name": "A7",
+            "connections": [{"ref": "U1", "pin": "32"}, {"ref": "J2[2]", "pin": "10"}],
+            "notes": "模拟输入7"
+        }
+    ]
+}

@@ -1,0 +1,178 @@
+{
+    "components": [
+        {"id": "U1", "type": "MCU", "value": "ATmega328P", "manufacturer": "Microchip", "mpn": "ATmega328P-PU", "footprint": "DIP-28_W7.62mm", "quantity": 1, "description": "8位AVR主控芯片"},
+        {"id": "U2", "type": "IC", "value": "CH340G", "manufacturer": "WCH", "mpn": "CH340G", "footprint": "SOP-16_150mil", "quantity": 1, "description": "USB转串口通信芯片"},
+        {"id": "U3", "type": "REGULATOR", "value": "AMS1117-5.0", "manufacturer": "AMS", "mpn": "AMS1117-5.0", "footprint": "SOT-223", "quantity": 1, "description": "5V线性稳压器"},
+        {"id": "Y1", "type": "CRYSTAL", "value": "16MHz", "footprint": "SMD-3225_4P", "quantity": 1, "description": "MCU外部无源晶振"},
+        {"id": "C1", "type": "CAP", "value": "22pF", "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振XTAL1端负载电容"},
+        {"id": "C2", "type": "CAP", "value": "22pF", "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振XTAL2端负载电容"},
+        {"id": "C3", "type": "CAP", "value": "100nF", "footprint": "0805_2012Metric", "quantity": 1, "description": "ATmega328P电源去耦电容"},
+        {"id": "C4", "type": "CAP", "value": "100nF", "footprint": "0805_2012Metric", "quantity": 1, "description": "CH340G电源去耦电容"},
+        {"id": "C5", "type": "CAP", "value": "10µF", "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输入滤波电容"},
+        {"id": "C6", "type": "CAP", "value": "10µF", "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输出滤波电容"},
+        {"id": "R1", "type": "RES", "value": "10kΩ", "footprint": "0805_2012Metric", "quantity": 1, "description": "RESET引脚上拉电阻"},
+        {"id": "R2", "type": "RES", "value": "1kΩ", "footprint": "0805_2012Metric", "quantity": 1, "description": "电源LED限流电阻"},
+        {"id": "LED1", "type": "LED", "value": "红色", "footprint": "0805_2012Metric", "quantity": 1, "description": "5V电源指示灯"},
+        {"id": "J1", "type": "USB_CONNECTOR", "value": "USB-B母座", "footprint": "USB_B_Vertical", "quantity": 1, "description": "USB供电及通信接口"},
+        {"id": "SW1", "type": "SWITCH", "value": "轻触按键", "footprint": "SW_PUSH_6x6mm", "quantity": 1, "description": "系统复位按键"},
+        {"id": "J2", "type": "HEADER", "value": "2.54mm单排排针", "footprint": "PinHeader_1x06_P2.54mm", "quantity": 1, "description": "电源接口排针"},
+        {"id": "J3", "type": "HEADER", "value": "2.54mm单排排针", "footprint": "PinHeader_1x14_P2.54mm", "quantity": 1, "description": "数字IO接口排针"},
+        {"id": "J4", "type": "HEADER", "value": "2.54mm单排排针", "footprint": "PinHeader_1x06_P2.54mm", "quantity": 1, "description": "模拟IO接口排针"}
+    ],
+    "nets": [
+        {
+            "name": "VIN",
+            "connections": [{"ref": "U3", "pin": "3"}, {"ref": "C5", "pin": "1"}, {"ref": "J2", "pin": "1"}],
+            "notes": "外部7-12V直流输入网络，连接稳压器输入端和电源排针VIN引脚"
+        },
+        {
+            "name": "GND",
+            "connections": [
+                {"ref": "U1", "pin": "8"}, {"ref": "U1", "pin": "22"}, {"ref": "U2", "pin": "5"}, {"ref": "U3", "pin": "1"},
+                {"ref": "C1", "pin": "2"}, {"ref": "C2", "pin": "2"}, {"ref": "C3", "pin": "2"}, {"ref": "C4", "pin": "2"},
+                {"ref": "C5", "pin": "2"}, {"ref": "C6", "pin": "2"}, {"ref": "SW1", "pin": "2"}, {"ref": "LED1", "pin": "K"},
+                {"ref": "J1", "pin": "4"}, {"ref": "J2", "pin": "3"}
+            ],
+            "notes": "系统公共地网络"
+        },
+        {
+            "name": "5V",
+            "connections": [
+                {"ref": "U1", "pin": "7"}, {"ref": "U1", "pin": "20"}, {"ref": "U2", "pin": "16"}, {"ref": "U3", "pin": "2"},
+                {"ref": "C3", "pin": "1"}, {"ref": "C4", "pin": "1"}, {"ref": "C6", "pin": "1"}, {"ref": "R1", "pin": "1"},
+                {"ref": "R2", "pin": "1"}, {"ref": "J1", "pin": "1"}, {"ref": "J2", "pin": "2"}
+            ],
+            "notes": "系统5V电源网络，来自USB接口或稳压器输出"
+        },
+        {
+            "name": "NET_MCU_XTAL1",
+            "connections": [{"ref": "Y1", "pin": "1"}, {"ref": "U1", "pin": "9"}, {"ref": "C1", "pin": "1"}],
+            "notes": "MCU晶振输入引脚，连接晶振和负载电容"
+        },
+        {
+            "name": "NET_MCU_XTAL2",
+            "connections": [{"ref": "Y1", "pin": "2"}, {"ref": "U1", "pin": "10"}, {"ref": "C2", "pin": "1"}],
+            "notes": "MCU晶振输出引脚，连接晶振和负载电容"
+        },
+        {
+            "name": "NET_MCU_RESET",
+            "connections": [{"ref": "U1", "pin": "1"}, {"ref": "R1", "pin": "2"}, {"ref": "SW1", "pin": "1"}, {"ref": "U2", "pin": "8"}],
+            "notes": "MCU复位信号网络，连接上拉电阻、复位按键和CH340G的DTR引脚实现自动下载"
+        },
+        {
+            "name": "NET_USB_DM",
+            "connections": [{"ref": "J1", "pin": "2"}, {"ref": "U2", "pin": "4"}],
+            "notes": "USB D-差分信号网络"
+        },
+        {
+            "name": "NET_USB_DP",
+            "connections": [{"ref": "J1", "pin": "3"}, {"ref": "U2", "pin": "3"}],
+            "notes": "USB D+差分信号网络"
+        },
+        {
+            "name": "NET_D0",
+            "connections": [{"ref": "U2", "pin": "1"}, {"ref": "U1", "pin": "2"}, {"ref": "J3", "pin": "1"}],
+            "notes": "数字IO0/串口RXD，连接CH340G发送端和数字排针引脚"
+        },
+        {
+            "name": "NET_D1",
+            "connections": [{"ref": "U2", "pin": "2"}, {"ref": "U1", "pin": "3"}, {"ref": "J3", "pin": "2"}],
+            "notes": "数字IO1/串口TXD，连接CH340G接收端和数字排针引脚"
+        },
+        {
+            "name": "NET_D2",
+            "connections": [{"ref": "U1", "pin": "4"}, {"ref": "J3", "pin": "3"}],
+            "notes": "数字IO2"
+        },
+        {
+            "name": "NET_D3",
+            "connections": [{"ref": "U1", "pin": "5"}, {"ref": "J3", "pin": "4"}],
+            "notes": "数字IO3/PWM输出"
+        },
+        {
+            "name": "NET_D4",
+            "connections": [{"ref": "U1", "pin": "6"}, {"ref": "J3", "pin": "5"}],
+            "notes": "数字IO4"
+        },
+        {
+            "name": "NET_D5",
+            "connections": [{"ref": "U1", "pin": "11"}, {"ref": "J3", "pin": "6"}],
+            "notes": "数字IO5/PWM输出"
+        },
+        {
+            "name": "NET_D6",
+            "connections": [{"ref": "U1", "pin": "12"}, {"ref": "J3", "pin": "7"}],
+            "notes": "数字IO6/PWM输出"
+        },
+        {
+            "name": "NET_D7",
+            "connections": [{"ref": "U1", "pin": "13"}, {"ref": "J3", "pin": "8"}],
+            "notes": "数字IO7"
+        },
+        {
+            "name": "NET_D8",
+            "connections": [{"ref": "U1", "pin": "14"}, {"ref": "J3", "pin": "9"}],
+            "notes": "数字IO8"
+        },
+        {
+            "name": "NET_D9",
+            "connections": [{"ref": "U1", "pin": "15"}, {"ref": "J3", "pin": "10"}],
+            "notes": "数字IO9/PWM输出"
+        },
+        {
+            "name": "NET_D10",
+            "connections": [{"ref": "U1", "pin": "16"}, {"ref": "J3", "pin": "11"}],
+            "notes": "数字IO10/PWM输出/SPI片选"
+        },
+        {
+            "name": "NET_D11",
+            "connections": [{"ref": "U1", "pin": "17"}, {"ref": "J3", "pin": "12"}],
+            "notes": "数字IO11/PWM输出/SPI MOSI"
+        },
+        {
+            "name": "NET_D12",
+            "connections": [{"ref": "U1", "pin": "18"}, {"ref": "J3", "pin": "13"}],
+            "notes": "数字IO12/SPI MISO"
+        },
+        {
+            "name": "NET_D13",
+            "connections": [{"ref": "U1", "pin": "19"}, {"ref": "J3", "pin": "14"}],
+            "notes": "数字IO13/SPI SCK/内置LED引脚"
+        },
+        {
+            "name": "NET_A0",
+            "connections": [{"ref": "U1", "pin": "23"}, {"ref": "J4", "pin": "1"}],
+            "notes": "模拟输入IO0"
+        },
+        {
+            "name": "NET_A1",
+            "connections": [{"ref": "U1", "pin": "24"}, {"ref": "J4", "pin": "2"}],
+            "notes": "模拟输入IO1"
+        },
+        {
+            "name": "NET_A2",
+            "connections": [{"ref": "U1", "pin": "25"}, {"ref": "J4", "pin": "3"}],
+            "notes": "模拟输入IO2"
+        },
+        {
+            "name": "NET_A3",
+            "connections": [{"ref": "U1", "pin": "26"}, {"ref": "J4", "pin": "4"}],
+            "notes": "模拟输入IO3"
+        },
+        {
+            "name": "NET_A4",
+            "connections": [{"ref": "U1", "pin": "27"}, {"ref": "J4", "pin": "5"}],
+            "notes": "模拟输入IO4/I2C SDA"
+        },
+        {
+            "name": "NET_A5",
+            "connections": [{"ref": "U1", "pin": "28"}, {"ref": "J4", "pin": "6"}],
+            "notes": "模拟输入IO5/I2C SCL"
+        },
+        {
+            "name": "NET_PWR_LED",
+            "connections": [{"ref": "R2", "pin": "2"}, {"ref": "LED1", "pin": "A"}],
+            "notes": "电源指示灯限流电阻连接LED阳极"
+        }
+    ]
+}

@@ -1,0 +1,97 @@
+
+=== v1 | T=0.2 | reps=10 | cases=['C1', 'C2', 'C3', 'C4', 'C5', 'C6'] ===
+  -- v1 C1#1   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#2   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#3   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#4   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#5   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#6   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#7   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#8   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#9   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C1#10  raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#1   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#2   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#3   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#4   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#5   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#6   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#7   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#8   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#9   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C2#10  raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#1   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#2   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#3   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#4   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#5   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#6   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#7   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#8   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#9   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C3#10  raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#1   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#2   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#3   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#4   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#5   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#6   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#7   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#8   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#9   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C4#10  raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#1   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#2   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#3   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#4   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#5   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#6   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#7   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#8   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#9   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C5#10  raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#1   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#2   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#3   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#4   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#5   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#6   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#7   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#8   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#9   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  -- v1 C6#10  raw=1 strip=1 schema=0 L4=0 L5=0 N2
+
+===== v1 汇总 (T=0.2) =====
+  调用总数        : 60   API 失败率: 0.0%
+  L1 严格 JSON 率 : 100.0%
+  L2 宽松解析率   : 100.0%
+  L3 Schema 合格率: 0.0%
+  L4 结构一致率   : 0.0%
+  L5 电气合理率   : 0.0%   <-- 主指标
+
+  失败模式分布:
+    N2: 60
+
+  C-Lint 规则通过率（规则级归因）:
+    E1: 0% (n=60)
+    E2: 0% (n=60)
+    E3: 0% (n=60)
+    E4: 0% (n=60)
+    E5: 0% (n=60)
+    E6: 0% (n=60)
+    E7: 0% (n=60)
+    E8: 0% (n=60)
+    E9: 0% (n=60)
+    E10: 0% (n=60)
+
+  逐样例 L5:
+    C1: 0%  (n=10)
+    C2: 0%  (n=10)
+    C3: 0%  (n=10)
+    C4: 0%  (n=10)
+    C5: 0%  (n=10)
+    C6: 0%  (n=10)
+
+  明细已写入: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_validity_report.csv
+  原始输出已存: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_runs
+

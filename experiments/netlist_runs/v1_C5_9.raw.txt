@@ -1,0 +1,216 @@
+{
+    "components": [
+        {"id": "U1", "type": "MCU", "value": "ATmega328P", "manufacturer": "Microchip", "mpn": "ATmega328P-AU", "footprint": "TQFP-32_7x7mm_P0.8mm", "quantity": 1, "description": "8位AVR架构主控芯片"},
+        {"id": "U2", "type": "REGULATOR", "value": "AMS1117-3.3V", "manufacturer": "AMS", "mpn": "AMS1117-3.3", "footprint": "SOT-223", "quantity": 1, "description": "3.3V线性稳压器"},
+        {"id": "Y1", "type": "CRYSTAL", "value": "8MHz", "mpn": null, "footprint": "SMD_3225_2P", "quantity": 1, "description": "主控外部无源晶振"},
+        {"id": "C1", "type": "CAP", "value": "100nF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "主控电源去耦电容"},
+        {"id": "C2", "type": "CAP", "value": "22pF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C3", "type": "CAP", "value": "22pF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C4", "type": "CAP", "value": "10µF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输入滤波电容"},
+        {"id": "C5", "type": "CAP", "value": "10µF", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输出滤波电容"},
+        {"id": "R1", "type": "RES", "value": "10kΩ", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "RESET上拉电阻"},
+        {"id": "R2", "type": "RES", "value": "1kΩ", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "电源LED限流电阻"},
+        {"id": "LED1", "type": "LED", "value": "红色", "mpn": null, "footprint": "0805_2012Metric", "quantity": 1, "description": "3.3V电源指示灯"},
+        {"id": "SW1", "type": "SWITCH", "value": "轻触按键", "mpn": null, "footprint": "SW_PUSH_6x6mm", "quantity": 1, "description": "系统复位按键"},
+        {"id": "J1", "type": "HEADER", "value": "2.54mm 2x3排针", "mpn": null, "footprint": "Header_2x03_P2.54mm_Vertical", "quantity": 1, "description": "FTDI程序下载接口"},
+        {"id": "J2", "type": "HEADER", "value": "2.54mm 1x12排针", "mpn": null, "footprint": "Header_1x12_P2.54mm_Vertical", "quantity": 2, "description": "IO扩展排针"}
+    ],
+    "nets": [
+        {
+            "name": "VIN",
+            "connections": [
+                {"ref": "U2", "pin": "3"},
+                {"ref": "C4", "pin": "1"}
+            ],
+            "notes": "外部4.5V~12V电源输入网络，为稳压器提供输入"
+        },
+        {
+            "name": "GND",
+            "connections": [
+                {"ref": "U2", "pin": "1"},
+                {"ref": "C4", "pin": "2"},
+                {"ref": "C5", "pin": "2"},
+                {"ref": "C1", "pin": "2"},
+                {"ref": "C2", "pin": "2"},
+                {"ref": "C3", "pin": "2"},
+                {"ref": "SW1", "pin": "2"},
+                {"ref": "LED1", "pin": "K"},
+                {"ref": "U1", "pin": "8"},
+                {"ref": "U1", "pin": "19"},
+                {"ref": "U1", "pin": "21"},
+                {"ref": "U1", "pin": "28"},
+                {"ref": "U1", "pin": "32"},
+                {"ref": "J1", "pin": "6"},
+                {"ref": "J2[1]", "pin": "12"},
+                {"ref": "J2[2]", "pin": "12"}
+            ],
+            "notes": "系统公共地网络"
+        },
+        {
+            "name": "3V3",
+            "connections": [
+                {"ref": "U2", "pin": "2"},
+                {"ref": "C5", "pin": "1"},
+                {"ref": "C1", "pin": "1"},
+                {"ref": "R1", "pin": "1"},
+                {"ref": "R2", "pin": "1"},
+                {"ref": "U1", "pin": "7"},
+                {"ref": "U1", "pin": "18"},
+                {"ref": "U1", "pin": "27"},
+                {"ref": "J1", "pin": "4"},
+                {"ref": "J2[2]", "pin": "11"}
+            ],
+            "notes": "稳压器输出3.3V系统电源网络"
+        },
+        {
+            "name": "NET_POWER_LED",
+            "connections": [
+                {"ref": "R2", "pin": "2"},
+                {"ref": "LED1", "pin": "A"}
+            ],
+            "notes": "电源指示灯限流连接网络"
+        },
+        {
+            "name": "NET_XTAL1",
+            "connections": [
+                {"ref": "Y1", "pin": "1"},
+                {"ref": "C2", "pin": "1"},
+                {"ref": "U1", "pin": "9"}
+            ],
+            "notes": "主控晶振输入脚网络，接8MHz晶振一端和负载电容"
+        },
+        {
+            "name": "NET_XTAL2",
+            "connections": [
+                {"ref": "Y1", "pin": "2"},
+                {"ref": "C3", "pin": "1"},
+                {"ref": "U1", "pin": "10"}
+            ],
+            "notes": "主控晶振输出脚网络，接8MHz晶振另一端和负载电容"
+        },
+        {
+            "name": "NET_RESET",
+            "connections": [
+                {"ref": "R1", "pin": "2"},
+                {"ref": "SW1", "pin": "1"},
+                {"ref": "U1", "pin": "17"},
+                {"ref": "J1", "pin": "1"},
+                {"ref": "J2[2]", "pin": "10"}
+            ],
+            "notes": "系统复位信号网络，上拉到3V3，按键接地复位，接FTDI的DTR实现下载自动复位"
+        },
+        {
+            "name": "NET_MCU_RX",
+            "connections": [
+                {"ref": "U1", "pin": "22"},
+                {"ref": "J1", "pin": "3"},
+                {"ref": "J2[1]", "pin": "1"}
+            ],
+            "notes": "MCU串口接收引脚，接FTDI模块的发送引脚，同时引出到IO排针D0"
+        },
+        {
+            "name": "NET_MCU_TX",
+            "connections": [
+                {"ref": "U1", "pin": "23"},
+                {"ref": "J1", "pin": "2"},
+                {"ref": "J2[1]", "pin": "2"}
+            ],
+            "notes": "MCU串口发送引脚，接FTDI模块的接收引脚，同时引出到IO排针D1"
+        },
+        {
+            "name": "NET_D2",
+            "connections": [{"ref": "U1", "pin": "24"}, {"ref": "J2[1]", "pin": "3"}],
+            "notes": "IO引脚D2引出网络"
+        },
+        {
+            "name": "NET_D3",
+            "connections": [{"ref": "U1", "pin": "25"}, {"ref": "J2[1]", "pin": "4"}],
+            "notes": "IO引脚D3引出网络"
+        },
+        {
+            "name": "NET_D4",
+            "connections": [{"ref": "U1", "pin": "26"}, {"ref": "J2[1]", "pin": "5"}],
+            "notes": "IO引脚D4引出网络"
+        },
+        {
+            "name": "NET_D5",
+            "connections": [{"ref": "U1", "pin": "29"}, {"ref": "J2[1]", "pin": "6"}],
+            "notes": "IO引脚D5引出网络"
+        },
+        {
+            "name": "NET_D6",
+            "connections": [{"ref": "U1", "pin": "30"}, {"ref": "J2[1]", "pin": "7"}],
+            "notes": "IO引脚D6引出网络"
+        },
+        {
+            "name": "NET_D7",
+            "connections": [{"ref": "U1", "pin": "31"}, {"ref": "J2[1]", "pin": "8"}],
+            "notes": "IO引脚D7引出网络"
+        },
+        {
+            "name": "NET_A0",
+            "connections": [{"ref": "U1", "pin": "11"}, {"ref": "J2[1]", "pin": "9"}],
+            "notes": "模拟输入引脚A0引出网络"
+        },
+        {
+            "name": "NET_A1",
+            "connections": [{"ref": "U1", "pin": "12"}, {"ref": "J2[1]", "pin": "10"}],
+            "notes": "模拟输入引脚A1引出网络"
+        },
+        {
+            "name": "NET_A2",
+            "connections": [{"ref": "U1", "pin": "13"}, {"ref": "J2[1]", "pin": "11"}],
+            "notes": "模拟输入引脚A2引出网络"
+        },
+        {
+            "name": "NET_A3",
+            "connections": [{"ref": "U1", "pin": "14"}, {"ref": "J2[1]", "pin": "12"}],
+            "notes": "模拟输入引脚A3引出网络"
+        },
+        {
+            "name": "NET_D8",
+            "connections": [{"ref": "U1", "pin": "1"}, {"ref": "J2[2]", "pin": "1"}],
+            "notes": "IO引脚D8引出网络"
+        },
+        {
+            "name": "NET_D9",
+            "connections": [{"ref": "U1", "pin": "2"}, {"ref": "J2[2]", "pin": "2"}],
+            "notes": "IO引脚D9引出网络"
+        },
+        {
+            "name": "NET_D10",
+            "connections": [{"ref": "U1", "pin": "3"}, {"ref": "J2[2]", "pin": "3"}],
+            "notes": "IO引脚D10引出网络，SPI片选引脚"
+        },
+        {
+            "name": "NET_D11",
+            "connections": [{"ref": "U1", "pin": "4"}, {"ref": "J2[2]", "pin": "4"}],
+            "notes": "IO引脚D11引出网络，SPI MOSI引脚"
+        },
+        {
+            "name": "NET_D12",
+            "connections": [{"ref": "U1", "pin": "5"}, {"ref": "J2[2]", "pin": "5"}],
+            "notes": "IO引脚D12引出网络，SPI MISO引脚"
+        },
+        {
+            "name": "NET_D13",
+            "connections": [{"ref": "U1", "pin": "6"}, {"ref": "J2[2]", "pin": "6"}],
+            "notes": "IO引脚D13引出网络，SPI SCK引脚"
+        },
+        {
+            "name": "NET_A4",
+            "connections": [{"ref": "U1", "pin": "15"}, {"ref": "J2[2]", "pin": "7"}],
+            "notes": "模拟输入引脚A4引出网络，I2C SDA引脚"
+        },
+        {
+            "name": "NET_A5",
+            "connections": [{"ref": "U1", "pin": "16"}, {"ref": "J2[2]", "pin": "8"}],
+            "notes": "模拟输入引脚A5引出网络，I2C SCL引脚"
+        },
+        {
+            "name": "NET_AREF",
+            "connections": [{"ref": "U1", "pin": "20"}, {"ref": "J2[2]", "pin": "9"}],
+            "notes": "ADC参考电压引脚引出网络"
+        }
+    ]
+}

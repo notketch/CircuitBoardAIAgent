@@ -1,0 +1,115 @@
+{
+    "components": [
+        {"id": "U1", "type": "MCU", "value": "ATmega328P", "manufacturer": "Microchip", "mpn": "ATmega328P-AU", "footprint": "TQFP-32_7x7mm_P0.8mm", "quantity": 1, "description": "8位AVR架构主控芯片"},
+        {"id": "U2", "type": "IC", "value": "CH340G", "manufacturer": "WCH", "mpn": "CH340G", "footprint": "SOP-16_3.9x9.9mm_P1.27mm", "quantity": 1, "description": "USB转串口通信芯片"},
+        {"id": "U3", "type": "REGULATOR", "value": "AMS1117-5.0", "mpn": "AMS1117-5.0", "footprint": "SOT-223", "quantity": 1, "description": "5V线性稳压器"},
+        {"id": "Y1", "type": "CRYSTAL", "value": "16MHz", "footprint": "SMD-3225_4Pin", "quantity": 1, "description": "MCU外部时钟晶振"},
+        {"id": "C1", "type": "CAP", "value": "22pF", "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C2", "type": "CAP", "value": "22pF", "footprint": "0805_2012Metric", "quantity": 1, "description": "晶振负载电容"},
+        {"id": "C3", "type": "CAP", "value": "100nF", "footprint": "0805_2012Metric", "quantity": 1, "description": "ATmega328P电源去耦电容"},
+        {"id": "C4", "type": "CAP", "value": "100nF", "footprint": "0805_2012Metric", "quantity": 1, "description": "CH340G电源去耦电容"},
+        {"id": "C5", "type": "CAP", "value": "10µF", "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输入滤波电容"},
+        {"id": "C6", "type": "CAP", "value": "10µF", "footprint": "0805_2012Metric", "quantity": 1, "description": "稳压器输出滤波电容"},
+        {"id": "R1", "type": "RES", "value": "10kΩ", "footprint": "0805_2012Metric", "quantity": 1, "description": "RESET引脚上拉电阻"},
+        {"id": "R2", "type": "RES", "value": "1kΩ", "footprint": "0805_2012Metric", "quantity": 1, "description": "电源LED限流电阻"},
+        {"id": "R3", "type": "RES", "value": "1kΩ", "footprint": "0805_2012Metric", "quantity": 1, "description": "D13指示灯限流电阻"},
+        {"id": "LED1", "type": "LED", "value": "红色", "footprint": "0805_2012Metric", "quantity": 1, "description": "电源状态指示灯"},
+        {"id": "LED2", "type": "LED", "value": "黄色", "footprint": "0805_2012Metric", "quantity": 1, "description": "D13用户指示灯"},
+        {"id": "J1", "type": "USB_CONNECTOR", "value": "Mini USB母座", "footprint": "USB_Mini-B_Horizontal", "quantity": 1, "description": "USB供电与通信接口"},
+        {"id": "SW1", "type": "SWITCH", "value": "轻触按键", "footprint": "SW_PUSH_6x6mm", "quantity": 1, "description": "手动复位按键"},
+        {"id": "J2", "type": "HEADER", "value": "2.54mm 1x15P排针", "footprint": "PinHeader_1x15_P2.54mm_Vertical", "quantity": 1, "description": "左侧IO引出排针"},
+        {"id": "J3", "type": "HEADER", "value": "2.54mm 1x15P排针", "footprint": "PinHeader_1x15_P2.54mm_Vertical", "quantity": 1, "description": "右侧IO引出排针"}
+    ],
+    "nets": [
+        {
+            "name": "VBUS",
+            "connections": [{"ref": "J1", "pin": "1"}, {"ref": "U3", "pin": "1"}, {"ref": "C5", "pin": "1"}, {"ref": "J3", "pin": "15"}],
+            "notes": "USB输入电压，同时作为外部供电输入VIN引脚"
+        },
+        {
+            "name": "GND",
+            "connections": [{"ref": "J1", "pin": "5"}, {"ref": "U3", "pin": "2"}, {"ref": "C5", "pin": "2"}, {"ref": "C6", "pin": "2"}, {"ref": "U1", "pin": "16"}, {"ref": "U1", "pin": "21"}, {"ref": "U2", "pin": "8"}, {"ref": "C3", "pin": "2"}, {"ref": "C4", "pin": "2"}, {"ref": "C1", "pin": "2"}, {"ref": "C2", "pin": "2"}, {"ref": "SW1", "pin": "2"}, {"ref": "LED1", "pin": "K"}, {"ref": "LED2", "pin": "K"}, {"ref": "J2", "pin": "4"}, {"ref": "J3", "pin": "14"}],
+            "notes": "系统公共地网络"
+        },
+        {
+            "name": "5V",
+            "connections": [{"ref": "U3", "pin": "3"}, {"ref": "U3", "pin": "4"}, {"ref": "C6", "pin": "1"}, {"ref": "U1", "pin": "15"}, {"ref": "U1", "pin": "30"}, {"ref": "U2", "pin": "16"}, {"ref": "C3", "pin": "1"}, {"ref": "R1", "pin": "1"}, {"ref": "R2", "pin": "1"}, {"ref": "J3", "pin": "12"}],
+            "notes": "系统5V主电源"
+        },
+        {
+            "name": "CH340_V3_DECOUPLE",
+            "connections": [{"ref": "U2", "pin": "5"}, {"ref": "C4", "pin": "1"}],
+            "notes": "CH340G内部3.3V输出去耦"
+        },
+        {
+            "name": "XTAL1",
+            "connections": [{"ref": "Y1", "pin": "1"}, {"ref": "U1", "pin": "18"}, {"ref": "C1", "pin": "1"}],
+            "notes": "MCU外部晶振输入网络"
+        },
+        {
+            "name": "XTAL2",
+            "connections": [{"ref": "Y1", "pin": "2"}, {"ref": "U1", "pin": "17"}, {"ref": "C2", "pin": "1"}],
+            "notes": "MCU外部晶振输出网络"
+        },
+        {
+            "name": "RESET",
+            "connections": [{"ref": "U1", "pin": "29"}, {"ref": "R1", "pin": "2"}, {"ref": "SW1", "pin": "1"}, {"ref": "J2", "pin": "3"}, {"ref": "J3", "pin": "13"}],
+            "notes": "MCU复位信号，10k上拉到5V，按键按下拉低复位"
+        },
+        {
+            "name": "USB_DP",
+            "connections": [{"ref": "J1", "pin": "3"}, {"ref": "U2", "pin": "3"}],
+            "notes": "USB D+信号连接"
+        },
+        {
+            "name": "USB_DM",
+            "connections": [{"ref": "J1", "pin": "2"}, {"ref": "U2", "pin": "4"}],
+            "notes": "USB D-信号连接"
+        },
+        {
+            "name": "UART_RX",
+            "connections": [{"ref": "U2", "pin": "1"}, {"ref": "U1", "pin": "7"}, {"ref": "J2", "pin": "2"}],
+            "notes": "CH340发送端接MCU RXD引脚，引出为D0排针"
+        },
+        {
+            "name": "UART_TX",
+            "connections": [{"ref": "U2", "pin": "2"}, {"ref": "U1", "pin": "8"}, {"ref": "J2", "pin": "1"}],
+            "notes": "CH340接收端接MCU TXD引脚，引出为D1排针"
+        },
+        {
+            "name": "PWR_LED",
+            "connections": [{"ref": "R2", "pin": "2"}, {"ref": "LED1", "pin": "A"}],
+            "notes": "电源指示灯限流电阻连接LED阳极"
+        },
+        {
+            "name": "D13_SIGNAL",
+            "connections": [{"ref": "U1", "pin": "6"}, {"ref": "R3", "pin": "1"}, {"ref": "J3", "pin": "1"}],
+            "notes": "MCU PB5(D13)引脚，引出到排针同时接用户指示灯"
+        },
+        {
+            "name": "USER_LED",
+            "connections": [{"ref": "R3", "pin": "2"}, {"ref": "LED2", "pin": "A"}],
+            "notes": "D13用户指示灯限流电阻连接LED阳极"
+        },
+        {"name": "D2", "connections": [{"ref": "U1", "pin": "9"}, {"ref": "J2", "pin": "5"}], "notes": "D2 IO引脚引出"},
+        {"name": "D3", "connections": [{"ref": "U1", "pin": "10"}, {"ref": "J2", "pin": "6"}], "notes": "D3 IO引脚引出"},
+        {"name": "D4", "connections": [{"ref": "U1", "pin": "11"}, {"ref": "J2", "pin": "7"}], "notes": "D4 IO引脚引出"},
+        {"name": "D5", "connections": [{"ref": "U1", "pin": "12"}, {"ref": "J2", "pin": "8"}], "notes": "D5 IO引脚引出"},
+        {"name": "D6", "connections": [{"ref": "U1", "pin": "13"}, {"ref": "J2", "pin": "9"}], "notes": "D6 IO引脚引出"},
+        {"name": "D7", "connections": [{"ref": "U1", "pin": "14"}, {"ref": "J2", "pin": "10"}], "notes": "D7 IO引脚引出"},
+        {"name": "D8", "connections": [{"ref": "U1", "pin": "1"}, {"ref": "J2", "pin": "11"}], "notes": "D8 IO引脚引出"},
+        {"name": "D9", "connections": [{"ref": "U1", "pin": "2"}, {"ref": "J2", "pin": "12"}], "notes": "D9 IO引脚引出"},
+        {"name": "D10", "connections": [{"ref": "U1", "pin": "3"}, {"ref": "J2", "pin": "13"}], "notes": "D10 IO引脚引出"},
+        {"name": "D11", "connections": [{"ref": "U1", "pin": "4"}, {"ref": "J2", "pin": "14"}], "notes": "D11 IO引脚引出"},
+        {"name": "D12", "connections": [{"ref": "U1", "pin": "5"}, {"ref": "J2", "pin": "15"}], "notes": "D12 IO引脚引出"},
+        {"name": "AREF", "connections": [{"ref": "U1", "pin": "20"}, {"ref": "J3", "pin": "3"}], "notes": "模拟参考电压引脚引出"},
+        {"name": "A0", "connections": [{"ref": "U1", "pin": "23"}, {"ref": "J3", "pin": "4"}], "notes": "A0模拟输入引脚引出"},
+        {"name": "A1", "connections": [{"ref": "U1", "pin": "24"}, {"ref": "J3", "pin": "5"}], "notes": "A1模拟输入引脚引出"},
+        {"name": "A2", "connections": [{"ref": "U1", "pin": "25"}, {"ref": "J3", "pin": "6"}], "notes": "A2模拟输入引脚引出"},
+        {"name": "A3", "connections": [{"ref": "U1", "pin": "26"}, {"ref": "J3", "pin": "7"}], "notes": "A3模拟输入引脚引出"},
+        {"name": "A4_SDA", "connections": [{"ref": "U1", "pin": "27"}, {"ref": "J3", "pin": "8"}], "notes": "A4/SDA引脚引出"},
+        {"name": "A5_SCL", "connections": [{"ref": "U1", "pin": "28"}, {"ref": "J3", "pin": "9"}], "notes": "A5/SCL引脚引出"},
+        {"name": "A6", "connections": [{"ref": "U1", "pin": "19"}, {"ref": "J3", "pin": "10"}], "notes": "A6模拟输入引脚引出"},
+        {"name": "A7", "connections": [{"ref": "U1", "pin": "22"}, {"ref": "J3", "pin": "11"}], "notes": "A7模拟输入引脚引出"}
+    ]
+}
