@@ -1,6 +1,6 @@
 # M2 执行报告 · 连接关系提示词 + 网表 JSON Schema 定稿
 
-> 负责人：主线 ｜ 周期：2026-11-23（W2 D1–D3 计划内）+ W3 部分 ｜ 状态：**schema 与工具链全部定稿；提示词批次实验因课程 API 预算耗尽中止，恢复命令已就绪**
+> 负责人：主线 ｜ 周期：2026-11-23（W2 D1–D3 计划内）+ W3 部分 ｜ 状态：**schema 与工具链全部定稿；v1 批次完成；v2/v31/v3/stability 批次于 2026-11-24 晚以新密钥恢复执行中**
 > 模型：`ByteDance-volcengine/Doubao-Seed-2.0-pro`（与 M1 同一模型 id，保证数据可横向比较）
 
 ---
@@ -107,7 +107,12 @@ M2 的五层漏斗比 M1 的四层多出来的 L4/L5 不是摆设。
 - 无任何成功输出，无数据损失；事故记录见 `experiments/api_incident_netlist_v2.csv`。
 - 这正是 M2 计划 §6 风险表预见的"课程 API 额度不够"（概率中/影响中），预案是"冒烟估预算 + 样例降次 + 优先保 v3"。
 
-### 5.2 恢复方案（预算提升或更换密钥后，按序执行）
+### 5.2 恢复执行（2026-11-24 晚，新密钥已生效）
+
+- 更换新 API 密钥后网关恢复（冒烟测试 2.5s 返回），`bash scripts/run_netlist_batches.sh` 已启动，四批顺序执行中：
+  v2 结构类（60 次）→ v31 边际（20 次）→ v3 内容类（60 次）→ v3@T=0.7 稳定性（10 次），合计约 150 次调用。
+- 原始输出与判定 CSV 持续落盘 `experiments/netlist_runs/` 与 `experiments/netlist_validity_report.csv`，报告 §3–§4 的各表待批次完成后由 `scripts/analyze_netlist.py --markdown` 生成补入。
+- 历史命令存档（供复现）：
 
 ```bash
 # 1) v2：结构类约束（治 N1-N5），预期 L3 大幅回升
@@ -162,6 +167,6 @@ python scripts/eval_netlist.py --version 3 --reps 10 --temperature 0.7 --cases C
 
 ## 8. 遗留事项（按优先级）
 
-1. **【阻塞】API 预算**：提升网关预算或更换密钥后，按 §5.2 跑 v2/v31/v3/stability 四个批次（约 200 次调用，预计 4–5 小时），补全版本对比表、失败模式分布表、C-Lint 命中表、逐样例 L5 表。
+1. **【进行中】批次补跑**：2026-11-24 晚已换新密钥恢复，四批执行中（见 §5.2）。全部完成后由 `analyze_netlist.py --markdown` 生成版本对比表、失败模式分布表、C-Lint 命中表、逐样例 L5 表，补入 §3–§4。
 2. **盲测三连**：把 `docs/M2_schema_release.md` 发给支线 A/B，记录三个边界问题的回答（答不上来 = 补文档）。
 3. **发布**：预算恢复、v3 数据达标后，按计划 §步骤 11 正式发布 schema v1.0 给支线 A/B（当前 schema 本身已定稿，可先行分发）。
