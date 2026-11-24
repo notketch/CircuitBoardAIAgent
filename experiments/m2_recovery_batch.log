@@ -1,0 +1,104 @@
+=== [1/4] v2 结构类批次（治 N1-N5）===
+
+=== v2 | T=0.2 | reps=10 | cases=['C1', 'C2', 'C3', 'C4', 'C5', 'C6'] ===
+  OK v2 C1#1   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  -- v2 C1#2   raw=1 strip=1 schema=1 L4=0 L5=0 N3
+  -- v2 C1#3   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  -- v2 C1#4   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  -- v2 C1#5   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  -- v2 C1#6   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  OK v2 C1#7   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  OK v2 C1#8   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  -- v2 C1#9   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  OK v2 C1#10  raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v2 C2#1   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C2#2   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C2#3   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C2#4   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C2#5   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C2#6   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C2#7   raw=1 strip=1 schema=1 L4=0 L5=0 N3
+  -- v2 C2#8   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C2#9   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C2#10  raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C3#1   raw=1 strip=1 schema=1 L4=0 L5=0 N6
+  -- v2 C3#2   raw=1 strip=1 schema=1 L4=0 L5=0 N6
+  -- v2 C3#3   raw=1 strip=1 schema=1 L4=0 L5=0 N6
+  -- v2 C3#4   raw=1 strip=1 schema=1 L4=0 L5=0 N6
+  OK v2 C3#5   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v2 C3#6   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C3#7   raw=1 strip=1 schema=1 L4=0 L5=0 N6
+  -- v2 C3#8   raw=1 strip=1 schema=1 L4=0 L5=0 N6
+  -- v2 C3#9   raw=1 strip=1 schema=1 L4=0 L5=0 N3
+  -- v2 C3#10  raw=1 strip=1 schema=1 L4=0 L5=0 N6
+  -- v2 C4#1   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C4#2   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C4#3   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C4#4   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C4#5   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C4#6   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C4#7   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C4#8   raw=1 strip=1 schema=1 L4=0 L5=0 N3
+  -- v2 C4#9   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C4#10  raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C5#1   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C5#2   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C5#3   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C5#4   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C5#5   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C5#6   raw=1 strip=1 schema=1 L4=0 L5=0 N6
+  -- v2 C5#7   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C5#8   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C5#9   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  -- v2 C5#10  raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v2 C6#1   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C6#2   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C6#3   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  -- v2 C6#4   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C6#5   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C6#6   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C6#7   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C6#8   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C6#9   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v2 C6#10  raw=1 strip=1 schema=1 L4=0 L5=0 N5
+
+===== v2 汇总 (T=0.2) =====
+  调用总数        : 60   API 失败率: 0.0%
+  L1 严格 JSON 率 : 100.0%
+  L2 宽松解析率   : 100.0%
+  L3 Schema 合格率: 100.0%
+  L4 结构一致率   : 0.0%
+  L5 电气合理率   : 8.3%   <-- 主指标
+
+  失败模式分布:
+    N4: 18
+    N5: 18
+    N6: 8
+    N7: 7
+    N3: 4
+    N9: 2
+
+  C-Lint 规则通过率（规则级归因）:
+    E1: 58% (n=60)
+    E2: 100% (n=60)
+    E3: 73% (n=60)
+    E4: 58% (n=60)
+    E5: 37% (n=60)
+    E6: 82% (n=60)
+    E7: 90% (n=60)
+    E8: 97% (n=60)
+    E9: 50% (n=60)
+    E10: 65% (n=60)
+
+  逐样例 L5:
+    C1: 40%  (n=10)
+    C2: 0%  (n=10)
+    C3: 10%  (n=10)
+    C4: 0%  (n=10)
+    C5: 0%  (n=10)
+    C6: 0%  (n=10)
+
+  明细已写入: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_validity_report.csv
+  原始输出已存: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_runs
+
+scripts/run_netlist_batches.sh: line 18: ature: command not found

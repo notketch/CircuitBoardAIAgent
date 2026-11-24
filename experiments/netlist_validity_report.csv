@@ -60,3 +60,153 @@
 1,C6,8,0.2,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,N2,schema: : 'schema_version' is a required property,stop,74167,1455,4838,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-23 02:47:06
 1,C6,9,0.2,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,N2,schema: : 'schema_version' is a required property,stop,68905,1455,4556,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-23 02:48:15
 1,C6,10,0.2,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,N2,schema: : 'schema_version' is a required property,stop,64472,1455,3994,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-23 02:49:19
+2,C1,1,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,70755,3303,4750,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:09:51
+2,C1,2,0.2,,1,1,1,0,0,1,1,1,1,1,0,0,1,1,1,0,0,N3,C1.1 不在该元件 pins 列表中; C2.1 不在该元件 pins 列表中; C3.1 不在该元件 pins 列表中; C4.1 不在该元件 pins 列表中; C9.1 不在该元件 pins 列表中; R1.1 ,stop,70360,3303,4879,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:11:01
+2,C1,3,0.2,,1,1,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,N7,E6: U1.RESET 网 RESET 缺少到电源的上拉电阻,stop,61824,3303,4643,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:12:03
+2,C1,4,0.2,,1,1,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,N7,E6: U1.RESET 网 RESET 缺少到电源的上拉电阻,stop,95108,3303,6001,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:13:38
+2,C1,5,0.2,,1,1,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,N7,E6: U1.RESET 网 RESET 缺少到电源的上拉电阻,stop,65873,3303,4609,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:14:44
+2,C1,6,0.2,,1,1,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,N7,E6: U1.RESET 网 RESET 缺少到电源的上拉电阻,stop,80395,3303,5741,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:16:05
+2,C1,7,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,89363,3303,6595,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:17:34
+2,C1,8,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,83729,3303,5800,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:18:58
+2,C1,9,0.2,,1,1,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,N7,E6: U1.RESET 网 RESET 缺少到电源的上拉电阻,stop,70061,3303,4743,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:20:08
+2,C1,10,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,71597,3303,5114,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:21:20
+2,C2,1,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,59754,2429,3997,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:22:19
+2,C2,2,0.2,,1,1,1,0,0,1,1,0,1,0,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,68516,2429,4825,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:23:28
+2,C2,3,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,73135,2429,5149,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:24:41
+2,C2,4,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,78556,2429,5417,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:26:00
+2,C2,5,0.2,,1,1,1,0,0,0,1,1,0,0,1,1,1,0,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,63792,2429,4359,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:27:04
+2,C2,6,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,80274,2429,5308,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:28:24
+2,C2,7,0.2,,1,1,1,0,0,1,1,1,1,0,0,0,0,0,1,0,0,N3,J1.VCC 不在该元件 pins 列表中; U3.VIN 不在该元件 pins 列表中; C5.1 不在该元件 pins 列表中; J1.GND 不在该元件 pins 列表中; U3.GND 不在该元件 pins 列表,stop,105455,2429,7764,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:30:09
+2,C2,8,0.2,,1,1,1,0,0,1,1,0,1,0,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,77240,2429,4572,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:31:27
+2,C2,9,0.2,,1,1,1,0,0,1,1,0,1,0,1,0,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,70476,2429,4480,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:32:37
+2,C2,10,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,80657,2429,5251,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:33:58
+2,C3,1,0.2,,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,N6,U1.GND（电源脚）接在 GND（class=ground）上; U2.GND（电源脚）接在 GND（class=ground）上; U3.GND（电源脚）接在 GND（class=ground）上,stop,98706,2072,6633,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:35:37
+2,C3,2,0.2,,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,N6,U1.GND（电源脚）接在 GND（class=ground）上; U2.GND（电源脚）接在 GND（class=ground）上; U3.GND（电源脚）接在 GND（class=ground）上,stop,50129,2072,3021,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:36:27
+2,C3,3,0.2,,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,N6,U1.GND（电源脚）接在 GND（class=ground）上; U2.GND（电源脚）接在 GND（class=ground）上; U3.GND（电源脚）接在 GND（class=ground）上,stop,51740,2072,3290,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:37:19
+2,C3,4,0.2,,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,N6,U1.GND（电源脚）接在 GND（class=ground）上; U2.GND（电源脚）接在 GND（class=ground）上; U3.GND（电源脚）接在 GND（class=ground）上,stop,102991,2072,7133,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:39:02
+2,C3,5,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U2.VIN 的 pin_number=1，符号库反查应为 ['3']（以引脚名为准）; U2.GND 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U3.GND 的 pin_number=,stop,64602,2072,3826,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:40:06
+2,C3,6,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U3.VCC 出现在 2 个网中,stop,55501,2072,3872,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:41:02
+2,C3,7,0.2,,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,N6,U1.GND（电源脚）接在 GND（class=ground）上; U2.GND（电源脚）接在 GND（class=ground）上; U3.GND（电源脚）接在 GND（class=ground）上,stop,65212,2072,4107,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:42:07
+2,C3,8,0.2,,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,N6,U1.GND（电源脚）接在 GND（class=ground）上; U2.GND（电源脚）接在 GND（class=ground）上; U3.GND（电源脚）接在 GND（class=ground）上,stop,79188,2072,4979,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:43:26
+2,C3,9,0.2,,1,1,1,0,0,1,1,1,1,1,1,0,0,1,1,0,0,N3,J1.VBUS 不在该元件 pins 列表中; U2.VIN 不在该元件 pins 列表中; U3.VCC 不在该元件 pins 列表中; C1.1 不在该元件 pins 列表中; C4.1 不在该元件 pins 列表中,stop,58836,2072,3757,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:44:25
+2,C3,10,0.2,,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,N6,U1.GND（电源脚）接在 GND（class=ground）上; U2.GND（电源脚）接在 GND（class=ground）上; U3.GND（电源脚）接在 GND（class=ground）上,stop,65751,2072,4404,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:45:31
+2,C4,1,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,N4,元件 J3 孤立（未出现在任何网中）; 元件 J4 孤立（未出现在任何网中）,stop,72309,2423,4665,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:46:43
+2,C4,2,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,N4,元件 J4 孤立（未出现在任何网中）,stop,81634,2423,5431,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:48:05
+2,C4,3,0.2,,1,1,1,0,0,0,1,1,0,0,1,1,1,0,0,0,0,N5,U1.GND 出现在 2 个网中; U2.GND 出现在 3 个网中,stop,106100,2423,6709,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:49:51
+2,C4,4,0.2,,1,1,1,0,0,1,1,1,1,0,0,1,1,0,0,0,0,N4,元件 J3 孤立（未出现在任何网中）; 元件 J4 孤立（未出现在任何网中）,stop,70318,2423,5120,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:51:01
+2,C4,5,0.2,,1,1,1,0,0,1,1,1,1,0,0,1,1,0,1,0,0,N5,U2.GND 出现在 2 个网中,stop,88708,2423,5807,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:52:30
+2,C4,6,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,N4,元件 J3 孤立（未出现在任何网中）; 元件 J4 孤立（未出现在任何网中）,stop,74204,2423,4385,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:53:44
+2,C4,7,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中; U2.GND 出现在 2 个网中; U1.RXD 出现在 2 个网中; U1.TXD 出现在 2 个网中,stop,91198,2423,6615,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:55:15
+2,C4,8,0.2,,1,1,1,0,0,1,1,1,1,0,0,0,1,0,0,0,0,N3,C5.1 不在该元件 pins 列表中; J2.VIN 不在该元件 pins 列表中; C1.2 不在该元件 pins 列表中; C2.2 不在该元件 pins 列表中; C3.2 不在该元件 pins 列表中; C4.,stop,69589,2423,4442,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:56:25
+2,C4,9,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中; U2.GND 出现在 2 个网中,stop,100796,2423,6737,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 19:58:06
+2,C4,10,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,116601,2423,6413,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:00:03
+2,C5,1,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,63055,2233,3542,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:01:06
+2,C5,2,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,0,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,56744,2233,3562,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:02:02
+2,C5,3,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,J2.1 出现在 2 个网中,stop,112200,2233,6663,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:03:55
+2,C5,4,0.2,,1,1,1,0,0,0,1,0,0,1,1,1,1,0,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,70982,2233,4481,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:05:06
+2,C5,5,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,0,0,0,0,N5,U1.GND 出现在 2 个网中,stop,66060,2233,4148,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:06:12
+2,C5,6,0.2,,1,1,1,0,0,0,1,1,0,0,1,1,1,1,1,0,0,N6,U1.GND（电源脚）接在 GND（class=ground）上; U2.GND（电源脚）接在 GND（class=ground）上,stop,75779,2233,5084,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:07:28
+2,C5,7,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,65333,2233,3930,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:08:33
+2,C5,8,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,63859,2233,4045,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:09:37
+2,C5,9,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,1,1,0,0,N7,E5: Y1.1 所在网 XTAL1 未接到任何时钟输入/输出脚; Y1.2 所在网 XTAL2 未接到任何时钟输入/输出脚,stop,69392,2233,4381,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:10:46
+2,C5,10,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,0,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,60543,2233,4373,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:11:47
+2,C6,1,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中; U2.GND 出现在 2 个网中,stop,81795,2205,4937,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:13:09
+2,C6,2,0.2,,1,1,1,0,0,0,1,0,0,0,0,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,55443,2205,3623,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:14:04
+2,C6,3,0.2,,1,1,1,0,0,1,1,1,1,0,1,1,1,1,1,0,0,N7,E5: Y1.1 所在网 XTAL1 未接到任何时钟输入/输出脚; Y1.2 所在网 XTAL2 未接到任何时钟输入/输出脚,stop,86529,2205,4945,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:15:31
+2,C6,4,0.2,,1,1,1,0,0,0,1,1,0,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,55600,2205,3801,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:16:26
+2,C6,5,0.2,,1,1,1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,110385,2205,7616,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:18:17
+2,C6,6,0.2,,1,1,1,0,0,0,1,1,0,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,87864,2205,5645,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:19:45
+2,C6,7,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,67371,2205,3646,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:20:52
+2,C6,8,0.2,,1,1,1,0,0,1,1,0,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,62455,2205,3632,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:21:55
+2,C6,9,0.2,,1,1,1,0,0,0,1,1,0,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,66241,2205,4047,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:23:01
+2,C6,10,0.2,,1,1,1,0,0,0,1,0,0,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,81216,2205,5022,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:24:22
+31,C1,1,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,92781,3774,6103,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:26:22
+31,C1,2,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,81790,3774,5333,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:27:44
+31,C1,3,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,92668,3774,4969,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:29:16
+31,C1,4,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,85707,3774,5214,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:30:42
+31,C1,5,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,97720,3774,5746,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:32:20
+31,C1,6,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,65202,3774,4838,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:33:25
+31,C1,7,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,83798,3774,5767,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:34:49
+31,C1,8,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,84667,3774,5413,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:36:13
+31,C1,9,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; J1.D+ 的 pin_number=2，符号库反查应为 ['3']（以引脚名为准）; J1.D- 的 pin_number=3，,stop,70638,3774,4888,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:37:24
+31,C1,10,0.2,marginal,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,75352,3774,4664,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:38:39
+31,C6,1,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,62879,2676,3729,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:39:42
+31,C6,2,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中; U2.GND 出现在 2 个网中,stop,62548,2676,3910,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:40:45
+31,C6,3,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,1,1,0,0,N7,E5: Y1.1 所在网 XTAL1 未接到任何时钟输入/输出脚; Y1.2 所在网 XTAL2 未接到任何时钟输入/输出脚,stop,61767,2676,4167,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:41:47
+31,C6,4,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,1,1,0,0,N7,E5: Y1.1 所在网 XTAL1 未接到任何时钟输入/输出脚; Y1.2 所在网 XTAL2 未接到任何时钟输入/输出脚,stop,69386,2676,4419,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:42:56
+31,C6,5,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,85064,2676,4594,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:44:21
+31,C6,6,0.2,marginal,1,1,1,0,0,1,1,1,1,0,0,0,0,0,1,0,0,N3,U1.VCC 不在该元件 pins 列表中; U1.AVCC 不在该元件 pins 列表中; U2.VCC 不在该元件 pins 列表中; U3.VOUT 不在该元件 pins 列表中; J1.VBUS 不在该元件 pi,stop,121022,2676,6849,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:46:22
+31,C6,7,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,75569,2676,4425,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:47:38
+31,C6,8,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,73839,2676,4166,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:48:52
+31,C6,9,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,65105,2676,3978,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:49:57
+31,C6,10,0.2,marginal,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,123525,2676,7516,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:52:00
+3,C1,1,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,93523,9025,5367,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:53:38
+3,C1,2,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,83170,9025,5307,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:55:01
+3,C1,3,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,79064,9025,5522,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:56:20
+3,C1,4,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,85130,9025,5357,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:57:45
+3,C1,5,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,82643,9025,5390,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 20:59:08
+3,C1,6,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,84901,9025,5515,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:00:33
+3,C1,7,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,92145,9025,5995,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:02:05
+3,C1,8,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,78483,9025,4634,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:03:23
+3,C1,9,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,101047,9025,6233,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:05:04
+3,C1,10,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,86309,9025,6060,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:06:31
+3,C2,1,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U2.GND 的 pin_number=13，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED2.K 的 pin_number,stop,228573,8151,4953,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:10:19
+3,C2,2,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,J3.GND 出现在 2 个网中,stop,77233,8151,5424,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:11:37
+3,C2,3,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U2.GND 的 pin_number=15，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED2.K 的 pin_number,stop,80921,8151,5330,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:12:58
+3,C2,4,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U1.VCC 的 pin_number=4，符号库反查应为 ['7']（以引脚名为准）; U1.AVCC 的 pin_number=3，符号库反查应为 ['20']（以引脚名为准）; U1.GND 的 pin_numbe,stop,74887,8151,4896,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:14:12
+3,C2,5,0.2,,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,0,0,N7,E3: R3（RES）两个引脚接在同一网 NET_D13_LED（短接）,stop,229536,8151,5245,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:18:02
+3,C2,6,0.2,,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,0,0,N7,E3: R3（RES）两个引脚接在同一网 NET_D13_LED（短接）,stop,78141,8151,5270,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:19:20
+3,C2,7,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED2.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=,stop,130755,8151,10014,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:21:31
+3,C2,8,0.2,,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,0,0,N7,E3: R3（RES）两个引脚接在同一网 NET_D13_LED（短接）,stop,98800,8151,6515,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:23:10
+3,C2,9,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,70941,8151,5339,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:24:21
+3,C2,10,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.VCC 出现在 2 个网中; U1.GND 出现在 3 个网中; U2.GND 出现在 2 个网中,stop,85900,8151,5780,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:25:47
+3,C3,1,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U3.GND 的 pin_number=15，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number,stop,57494,7794,3699,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:26:44
+3,C3,2,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U3.USBDP 的 pin_number=6，符号库反查应为 ['5']（以引脚名为准）; U3.USBDM 的 pin_num,stop,52921,7794,3819,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:27:37
+3,C3,3,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,61120,7794,4082,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:28:38
+3,C3,4,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,62148,7794,4077,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:29:40
+3,C3,5,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,42693,7794,3339,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:30:23
+3,C3,6,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,48250,7794,3300,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:31:11
+3,C3,7,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U3.GND 的 pin_number=15，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U3.USBDP 的 pin_numb,stop,54134,7794,3487,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:32:06
+3,C3,8,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,96456,7794,7284,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:33:42
+3,C3,9,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,43610,7794,3106,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:34:26
+3,C3,10,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,47797,7794,3281,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:35:13
+3,C4,1,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U2.USBDP 的 pin_number=6，符号库反查应为 ['5']（以引脚名为准）; U2.USBDM 的 pin_num,stop,243308,8145,6966,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:39:17
+3,C4,2,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,N4,元件 J4 孤立（未出现在任何网中）,stop,64313,8145,4289,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:40:21
+3,C4,3,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,59512,8145,3664,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:41:21
+3,C4,4,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,0,0,0,N4,元件 J4 孤立（未出现在任何网中）,stop,133869,8145,9863,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:43:34
+3,C4,5,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,0,0,0,N5,U3.VIN 出现在 2 个网中,stop,76485,8145,5320,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:44:51
+3,C4,6,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N3,J2.D11 不在该元件 pins 列表中,stop,100863,8145,6748,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:46:32
+3,C4,7,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U2.USBDP 的 pin_number=7，符号库反查应为 ['5']（以引脚名为准）; U2.TXD 的 pin_numbe,stop,85385,8145,5830,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:47:57
+3,C4,8,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,106846,8145,7466,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:49:44
+3,C4,9,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,N4,元件 J4 孤立（未出现在任何网中）,stop,78605,8145,5016,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:51:03
+3,C4,10,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U2.GND 的 pin_number=13，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number,stop,76973,8145,5448,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:52:20
+3,C5,1,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,126133,7955,8719,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:54:26
+3,C5,2,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,69602,7955,4437,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:55:36
+3,C5,3,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,97119,7955,7813,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:57:13
+3,C5,4,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,J2.IO1 出现在 2 个网中; J2.IO2 出现在 2 个网中; J2.IO3 出现在 2 个网中; J2.IO4 出现在 2 个网中; J2.IO5 出现在 2 个网中; J2.IO6 出现在 2 个网中; J2,stop,94956,7955,6534,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 21:58:48
+3,C5,5,0.2,,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,N2,schema: nets/8/connections/1/ref: 'GND' does not match '^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$',stop,107740,7955,8035,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:00:35
+3,C5,6,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,98229,7955,6265,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:02:14
+3,C5,7,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,71400,7955,4282,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:03:25
+3,C5,8,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,70266,7955,4448,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:04:35
+3,C5,9,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,96208,7955,6212,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:06:12
+3,C5,10,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）,stop,67495,7955,4560,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:07:19
+3,C6,1,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）,stop,61673,7927,3788,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:08:21
+3,C6,2,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U2.USBDP 的 pin_number=4，符号库反查应为 ['5']（以引脚名为准）; U2.USBDM 的 pin_num,stop,54454,7927,3783,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:09:15
+3,C6,3,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U2.USBDP 的 pin_number=10，符号库反查应为 ['5']（以引脚名为准）; U2.USBDM 的 pin_nu,stop,66394,7927,4574,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:10:22
+3,C6,4,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U2.USBDP 的 pin_number=4，符号库反查应为 ['5']（以引脚名为准）; U2.USBDM 的 pin_num,stop,64220,7927,4114,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:11:26
+3,C6,5,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,120843,7927,8264,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:13:27
+3,C6,6,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,68343,7927,4574,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:14:35
+3,C6,7,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U2.GND 的 pin_number=7，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U2.USBDP 的 pin_numbe,stop,67625,7927,4808,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:15:43
+3,C6,8,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U2.USBDM 的 pin_number=4，符号库反查应为 ['6']（以引脚名为准）; LED1.A 的 pin_numbe,stop,101914,7927,7455,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:17:25
+3,C6,9,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,56015,7927,4082,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:18:21
+3,C6,10,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中,stop,107004,7927,7572,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:20:08
+3,C1,1,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,71617,9025,5288,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:21:23
+3,C1,2,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,74395,9025,4947,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:22:38
+3,C1,3,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,85466,9025,6308,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:24:03
+3,C1,4,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,58969,9025,4558,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:25:02
+3,C1,5,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,80520,9025,6006,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:26:23
+3,C1,6,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,64098,9025,4367,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:27:27
+3,C1,7,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,78128,9025,6004,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:28:45
+3,C1,8,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,74519,9025,5586,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:29:59
+3,C1,9,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,80206,9025,5544,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:31:20
+3,C1,10,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,86645,9025,6038,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:32:46

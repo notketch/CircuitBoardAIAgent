@@ -1,0 +1,237 @@
+
+=== v31 | T=0.2 | reps=10 | cases=['C1', 'C6'] ===
+  OK v31 C1#1   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  OK v31 C1#2   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  OK v31 C1#3   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  OK v31 C1#4   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  OK v31 C1#5   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  OK v31 C1#6   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  OK v31 C1#7   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  OK v31 C1#8   raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  OK v31 C1#9   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  OK v31 C1#10  raw=1 strip=1 schema=1 L4=0 L5=1 OK
+  -- v31 C6#1   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v31 C6#2   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v31 C6#3   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  -- v31 C6#4   raw=1 strip=1 schema=1 L4=0 L5=0 N7
+  -- v31 C6#5   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v31 C6#6   raw=1 strip=1 schema=1 L4=0 L5=0 N3
+  -- v31 C6#7   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v31 C6#8   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v31 C6#9   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v31 C6#10  raw=1 strip=1 schema=1 L4=0 L5=0 N5
+
+===== v31 汇总 (T=0.2) =====
+  调用总数        : 20   API 失败率: 0.0%
+  L1 严格 JSON 率 : 100.0%
+  L2 宽松解析率   : 100.0%
+  L3 Schema 合格率: 100.0%
+  L4 结构一致率   : 0.0%
+  L5 电气合理率   : 50.0%   <-- 主指标
+
+  失败模式分布:
+    N5: 7
+    N9: 2
+    N7: 2
+    N3: 1
+
+  C-Lint 规则通过率（规则级归因）:
+    E1: 100% (n=20)
+    E2: 100% (n=20)
+    E3: 100% (n=20)
+    E4: 100% (n=20)
+    E5: 50% (n=20)
+    E6: 95% (n=20)
+    E7: 95% (n=20)
+    E8: 95% (n=20)
+    E9: 60% (n=20)
+    E10: 100% (n=20)
+
+  逐样例 L5:
+    C1: 100%  (n=10)
+    C6: 0%  (n=10)
+
+  明细已写入: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_validity_report.csv
+  原始输出已存: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_runs
+
+
+=== v3 | T=0.2 | reps=10 | cases=['C1', 'C2', 'C3', 'C4', 'C5', 'C6'] ===
+  OK v3 C1#1   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#2   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#3   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#4   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#5   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#6   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#7   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#8   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#9   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#10  raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C2#1   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  -- v3 C2#2   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  OK v3 C2#3   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C2#4   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  -- v3 C2#5   raw=1 strip=1 schema=1 L4=1 L5=0 N7
+  -- v3 C2#6   raw=1 strip=1 schema=1 L4=1 L5=0 N7
+  OK v3 C2#7   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  -- v3 C2#8   raw=1 strip=1 schema=1 L4=1 L5=0 N7
+  -- v3 C2#9   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v3 C2#10  raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  OK v3 C3#1   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#2   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#3   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#4   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#5   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#6   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#7   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#8   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#9   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C3#10  raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C4#1   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v3 C4#2   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v3 C4#3   raw=1 strip=1 schema=1 L4=0 L5=0 N9
+  -- v3 C4#4   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v3 C4#5   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v3 C4#6   raw=1 strip=1 schema=1 L4=0 L5=0 N3
+  OK v3 C4#7   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  OK v3 C4#8   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v3 C4#9   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  OK v3 C4#10  raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v3 C5#1   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v3 C5#2   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v3 C5#3   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v3 C5#4   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v3 C5#5   raw=1 strip=1 schema=0 L4=0 L5=0 N2
+  OK v3 C5#6   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v3 C5#7   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  OK v3 C5#8   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v3 C5#9   raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  -- v3 C5#10  raw=1 strip=1 schema=1 L4=0 L5=0 N4
+  OK v3 C6#1   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  OK v3 C6#2   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  OK v3 C6#3   raw=1 strip=1 schema=1 L4=1 L5=1 N9
+  OK v3 C6#4   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v3 C6#5   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v3 C6#6   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  OK v3 C6#7   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  OK v3 C6#8   raw=1 strip=1 schema=1 L4=0 L5=1 N9
+  -- v3 C6#9   raw=1 strip=1 schema=1 L4=0 L5=0 N5
+  -- v3 C6#10  raw=1 strip=1 schema=1 L4=0 L5=0 N5
+
+===== v3 汇总 (T=0.2) =====
+  调用总数        : 60   API 失败率: 0.0%
+  L1 严格 JSON 率 : 100.0%
+  L2 宽松解析率   : 100.0%
+  L3 Schema 合格率: 98.3%
+  L4 结构一致率   : 46.7%
+  L5 电气合理率   : 60.0%   <-- 主指标
+
+  失败模式分布:
+    N9: 27
+    N5: 10
+    N4: 8
+    N7: 3
+    N3: 1
+    N2: 1
+
+  C-Lint 规则通过率（规则级归因）:
+    E1: 98% (n=60)
+    E2: 98% (n=60)
+    E3: 93% (n=60)
+    E4: 98% (n=60)
+    E5: 98% (n=60)
+    E6: 98% (n=60)
+    E7: 98% (n=60)
+    E8: 98% (n=60)
+    E9: 78% (n=60)
+    E10: 77% (n=60)
+
+  逐样例 L5:
+    C1: 100%  (n=10)
+    C2: 40%  (n=10)
+    C3: 100%  (n=10)
+    C4: 40%  (n=10)
+    C5: 20%  (n=10)
+    C6: 60%  (n=10)
+
+  明细已写入: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_validity_report.csv
+  原始输出已存: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_runs
+
+
+=== v3 | T=0.7 | reps=10 | cases=['C1'] ===
+  OK v3 C1#1   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#2   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#3   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#4   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#5   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#6   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#7   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#8   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#9   raw=1 strip=1 schema=1 L4=1 L5=1 OK
+  OK v3 C1#10  raw=1 strip=1 schema=1 L4=1 L5=1 OK
+
+===== v3 汇总 (T=0.7) =====
+  调用总数        : 10   API 失败率: 0.0%
+  L1 严格 JSON 率 : 100.0%
+  L2 宽松解析率   : 100.0%
+  L3 Schema 合格率: 100.0%
+  L4 结构一致率   : 100.0%
+  L5 电气合理率   : 100.0%   <-- 主指标
+
+  失败模式分布:
+
+  C-Lint 规则通过率（规则级归因）:
+    E1: 100% (n=10)
+    E2: 100% (n=10)
+    E3: 100% (n=10)
+    E4: 100% (n=10)
+    E5: 100% (n=10)
+    E6: 100% (n=10)
+    E7: 100% (n=10)
+    E8: 100% (n=10)
+    E9: 100% (n=10)
+    E10: 100% (n=10)
+
+  逐样例 L5:
+    C1: 100%  (n=10)
+
+  明细已写入: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_validity_report.csv
+  原始输出已存: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\netlist_runs
+
+
+## 表 1 · 版本对比（主指标 = L5 电气合理率）
+| 版本 | n | L1 | L2 | L3 | L4 | L5 | token均值 | ΔL5 |
+|---|---|---|---|---|---|---|---|---|
+| v1 | 61 | 100.0% | 100.0% | 0.0% | 0.0% | **0.0%** | 5856 |  |
+| v2 | 60 | 100.0% | 100.0% | 100.0% | 0.0% | **8.3%** | 4941 | +8 pp |
+| v3 | 70 | 100.0% | 100.0% | 98.6% | 54.3% | **65.7%** | 5474 | +57 pp |
+| v31 | 20 | 100.0% | 100.0% | 100.0% | 0.0% | **50.0%** | 5034 | -16 pp |
+
+## 表 2 · 失败模式分布（版本 × N1-N9）
+| 版本 | N1 | N2 | N3 | N4 | N5 | N6 | N7 | N8 | N9 | OK/总数 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v1 | - | 61 | - | - | - | - | - | - | - | 0/61 |
+| v2 | - | - | 4 | 18 | 18 | 8 | 7 | - | 2 | 3/60 |
+| v3 | - | 1 | 1 | 8 | 10 | - | 3 | - | 27 | 20/70 |
+| v31 | - | - | 1 | - | 7 | - | 2 | - | 2 | 8/20 |
+
+## 表 3 · C-Lint 规则通过率（版本 × E1-E10）
+| 版本 | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 | E10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v1 | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| v2 | 58% | 100% | 73% | 58% | 37% | 82% | 90% | 97% | 50% | 65% |
+| v3 | 99% | 99% | 94% | 99% | 99% | 99% | 99% | 99% | 81% | 80% |
+| v31 | 100% | 100% | 100% | 100% | 50% | 95% | 95% | 95% | 60% | 100% |
+
+## 表 4 · 逐样例 L5（版本 × 样例）
+| 版本 | C1 | C2 | C3 | C4 | C5 | C6 |
+|---|---|---|---|---|---|---|
+| v1 | 0% | 0% | 0% | 0% | 0% | 0% |
+| v2 | 40% | 0% | 10% | 0% | 0% | 0% |
+| v3 | 100% | 40% | 100% | 40% | 20% | 60% |
+| v31 | 100% | - | - | - | - | 0% |
+
+## 附 · API 失败与截断
+  v1: 调用 61 次, API 失败 0, 截断 0
+  v2: 调用 60 次, API 失败 0, 截断 0
+  v3: 调用 70 次, API 失败 0, 截断 0
+  v31: 调用 20 次, API 失败 0, 截断 0
