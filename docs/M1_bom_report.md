@@ -287,3 +287,42 @@ v1 基线失败分布：F4 枚举越界 40 次 + F3 位号/字段非法 19 次�
 - [ ] 已知 LLM 出错但 M1 未解决的：F6/F7（参数不合理/幻觉型号）在 v2 之后未再出现（0 次），但小样本下不能排除；M3 人工核对时仍需抽查型号真实性
 - [ ] 已发布 schema 给支线 A/B 的时间：`schema/bom_schema.md`（v1 定稿时已含公共接口声明），M1 完成后正式通知
 - [ ] 网关稳定性：xplt 网关在实验期间出现 3 次整体故障（404/401），共 77 次调用失败后补跑完成（`experiments/api_incident_*.csv` 留痕）；正式演示时需预留重试
+
+---
+
+## 12. 补丁记录：M3 反馈回 M1（2026-11-25）
+
+> 本节为 2026-11-25 追加，**不改写上文任何历史实验数据**。v1–v4 的全部指标仍按原样有效。
+
+### 12.1 发现：手写黄金 BOM 自身有 datasheet 级错误
+
+M3 人工核对（对照 FT232RL / ATmega328P datasheet 与 Arduino Uno R3 参考设计）发现，
+`examples/bom_arduino_minimal.json`（M2 实验的 C1 输入、网表 v3 few-shot 的来源）含 **5 处错误/遗漏**：
+
+| # | 问题 | datasheet 依据 | 后果 |
+|---|---|---|---|
+| 1 | `Y2` 给 FT232RL 配 **16MHz** 晶振 | FT232RL 内部集成 12MHz 振荡器，外接晶振仅支持 12MHz | USB 时钟错误，无法正常枚举 |
+| 2 | `AVCC` 无电源来源 | ATmega328P：AVCC 必须供电（Uno R3 用磁珠从 VCC 引入） | ADC 与端口 C 不工作 |
+| 3 | `U1.AREF` 未引出、无基准去耦 | ATmega328P：AREF 建议对地 100nF | ADC 读数漂移 |
+| 4 | `U2.3V3OUT` 未接 100nF 去耦 | FT232RL datasheet 强制 | 内部 USB 收发器供电缺失 |
+| 5 | `U2.TEST` 未接 GND | FT232RL datasheet 强制（否则芯片表现异常） | 芯片不工作 |
+
+**根因分析**：v1–v4 的失败模式编码 F1–F7 里没有一类覆盖"器件规格与 datasheet 冲突"（记为 **F8**）。
+样例 BOM 自己带着错，LLM 只是忠实复现——**few-shot 会把示例里的错误一并示范，
+样例的电气正确性比结构正确性重要一个数量级**（M3 交叉分析：v3 漏检输出 50% 同时命中 H4+H5，
+正好对应上述两处错误；T=0.7 稳定性批次 10/10 带 H4 错误）。
+
+### 12.2 修正动作（均为向后兼容）
+
+| # | 动作 | 文件 |
+|---|---|---|
+| 1 | 黄金 BOM 修正：Y2→12MHz、补 FB1（AVCC 磁珠）/C11（AREF 去耦）/C12（3V3OUT 去耦）、U1 补 AREF 引脚、U2 补 3V3OUT/TEST 引脚 | `examples/bom_arduino_minimal.json`（已通过 bom_schema 校验） |
+| 2 | BOM schema 位号正则新增 `FB` 前缀（与 netlist schema v1.1 同源放宽） | `schema/bom_schema.json` + `bom_schema.md`，登记于 `schema/CHANGELOG.md` v1.0.1 |
+| 3 | 新增 `prompts/bom_prompt_v5.md`：v4 + 「器件规格约束」一节（12MHz 晶振/AVCC 磁珠/AREF/3V3OUT/TEST），few-shot 换修正版黄金 BOM | 合订本 `prompts/bom_prompt.md` 同步追加 |
+| 4 | M2 实验输入 `experiments/netlist_boms.json` 的 C1 同步替换为修正版 BOM（v4 网表批次起生效，历史批次 raw 输出保留原样） | 见 commit 说明 |
+
+### 12.3 方法论增量（写进报告的第三段之后）
+
+> v1–v4 证明：**约束的颗粒度 = 输出格式的严格程度；领域知识的颗粒度 = 设计检查清单的条目数。**
+> v5 补充下半句：**示例的权威性 = 数据源的正确性。** 提示词迭代到后期，
+> 最大的错误源不再是模型，而是我们喂给模型的"标准答案"。

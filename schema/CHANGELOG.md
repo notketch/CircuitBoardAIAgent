@@ -11,6 +11,23 @@
 
 ---
 
+## [1.0.1] - 2026-11-25（BOM schema 补丁 · 向后兼容）
+
+> 触发方：M3 电路正确性人工把关（步骤 2/6）。**与 netlist schema v1.1 同源的放宽，两者保持一致的位号口径。**
+
+### 修正（Fixed）
+
+- **BOM schema 位号正则新增 `FB` 前缀**：`^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$` → `^(U|C|R|L|D|Q|Y|J|FB|F|K|SW|BT|TP|LED)[0-9]+$`。
+  - **为什么**：M3 修正黄金 BOM 时按 Arduino Uno R3 做法为 AVCC 增加磁珠 `FB1`，而 KiCad `Device:FerriteBead` 符号的默认位号就是 `FB`，原正则无法表达。与 netlist schema v1.1 的放宽项完全一致（两处正则本就同源）。
+  - **兼容**：仅新增一个前缀分支，旧 BOM/网表不受影响；`components` 段字段结构零变化，未解冻。
+
+### 同步更新
+
+- `schema/bom_schema.md` 位号说明同步补充 `FB=磁珠`。
+- 黄金 BOM `examples/bom_arduino_minimal.json` 同步修正（Y2 12MHz、FB1/C11/C12、AREF/3V3OUT/TEST 引脚），详见 M3 报告。
+
+---
+
 ## [1.1] - 2026-11-25
 
 > 触发方：M3 电路正确性人工把关（任务 M3 步骤 2）。

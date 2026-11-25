@@ -26,7 +26,7 @@
 
 | 字段 | 类型 | 必填 | 约束 / 说明 |
 |---|---|---|---|
-| `id` | string | ✅ | KiCad 风格位号，正则 `^(U\|C\|R\|L\|D\|Q\|Y\|J\|F\|K\|SW\|BT\|TP\|LED)[0-9]+$`。U=IC/MCU, C=电容, R=电阻, L=电感, D=二极管, Q=三极管, Y=晶振, J=连接器, F=保险丝, SW=开关, BT=电池, TP=测试点, LED=发光二极管 |
+| `id` | string | ✅ | KiCad 风格位号，正则 `^(U\|C\|R\|L\|D\|Q\|Y\|J\|FB\|F\|K\|SW\|BT\|TP\|LED)[0-9]+$`。U=IC/MCU, C=电容, R=电阻, L=电感, D=二极管, Q=三极管, Y=晶振, J=连接器, F=保险丝, FB=磁珠, SW=开关, BT=电池, TP=测试点, LED=发光二极管 |
 | `type` | string | ✅ | **受控枚举，只能取下表 18 个值之一**（见 §3） |
 | `value` | string | ✅ | 型号或参数值。IC/稳压器写具体型号（`ATmega328P`）；电容写容值（`100nF`）；电阻写阻值（`10k`）；晶振写频率（`16MHz`） |
 | `footprint` | string | ✅ | KiCad 官方命名风格封装，如 `DIP-28_W7.62mm` / `0805_2012Metric` / `SMD-3224` / `SOT-223` / `USB_B_Mini-B` |

@@ -38,8 +38,8 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^(U|C|R|L|D|Q|Y|J|F|K|SW|BT|TP|LED)[0-9]+$",
-          "description": "KiCad 风格位号。U=IC/MCU, C=电容, R=电阻, L=电感, D=二极管, Q=三极管/MOSFET, Y=晶振, J=连接器, F=保险丝, SW=开关, BT=电池, TP=测试点, LED=发光二极管",
+          "pattern": "^(U|C|R|L|D|Q|Y|J|FB|F|K|SW|BT|TP|LED)[0-9]+$",
+          "description": "KiCad 风格位号。U=IC/MCU, C=电容, R=电阻, L=电感, D=二极管, Q=三极管/MOSFET, Y=晶振, J=连接器, F=保险丝, FB=磁珠, SW=开关, BT=电池, TP=测试点, LED=发光二极管",
           "examples": ["U1", "C1", "R1", "Y1", "J1"]
         },
         "type": {
