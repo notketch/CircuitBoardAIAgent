@@ -5,8 +5,9 @@
     "assumptions": [
       "通过 USB 5V 供电，未做外部电源自动切换（省略 LM358 比较器与 PMOS 选电电路）",
       "使用外部 16MHz 无源晶振作为 MCU 时钟",
-      "USB 转串口使用 FT232RL，需外接 16MHz 晶振",
-      "复位按键直接接 RESET 网络，省略 DTR 自动复位电容之外的复杂复位逻辑"
+      "USB 转串口使用 FT232RL，需外接 12MHz 晶振（该芯片仅支持 12MHz，16MHz 不受支持）",
+      "复位按键直接接 RESET 网络，省略 DTR 自动复位电容之外的复杂复位逻辑",
+      "AVCC 经磁珠 FB1 从 VCC 隔离供电（对应 Arduino Uno R3 做法，避免数字噪声进入模拟电源）"
     ],
     "components": [
       {
@@ -48,9 +49,13 @@
             "number": null,
             "name": "XTAL2",
             "role": "clock_out"
+          },
+          {
+            "number": null,
+            "name": "AREF"
           }
         ],
-        "notes": "选 DIP 封装便于课程演示与插拔"
+        "notes": "选 DIP 封装便于课程演示与插拔；AREF 为 ADC 基准脚，建议 100nF 对地去耦（配 C11）"
       },
       {
         "id": "U2",
@@ -96,9 +101,19 @@
             "number": null,
             "name": "RXD",
             "role": "io"
+          },
+          {
+            "number": null,
+            "name": "3V3OUT",
+            "role": "power"
+          },
+          {
+            "number": null,
+            "name": "TEST",
+            "role": "ground"
           }
         ],
-        "notes": "Arduino Uno R3 原装 USB 串口方案"
+        "notes": "Arduino Uno R3 原装 USB 串口方案；3V3OUT 为内部 LDO 输出，须 100nF 对地去耦（配 C12）；TEST 脚 datasheet 强制接 GND"
       },
       {
         "id": "U3",
@@ -152,7 +167,7 @@
       {
         "id": "Y2",
         "type": "CRYSTAL",
-        "value": "16MHz",
+        "value": "12MHz",
         "footprint": "SMD-3224",
         "quantity": 1,
         "description": "FT232RL 时钟晶振",
@@ -168,7 +183,7 @@
             "role": "clock_out"
           }
         ],
-        "notes": "FT232RL 需外部 16MHz 晶振"
+        "notes": "FT232RL 内部集成 12MHz 振荡器，外接晶振仅支持 12MHz（16MHz 不受支持，M3 人工核对修正）"
       },
       {
         "id": "C1",
@@ -326,6 +341,35 @@
         "quantity": 1,
         "description": "手动复位按键",
         "notes": "按下时将 RESET 拉低"
+      },
+      {
+        "id": "FB1",
+        "type": "INDUCTOR",
+        "value": "600R@100MHz",
+        "manufacturer": "Murata",
+        "mpn": "BLM21PG600SN1D",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "VCC 到 AVCC 的磁珠，隔离数字噪声",
+        "notes": "模拟供电隔离：VCC 经磁珠到 AVCC（对应 Uno R3 做法）。KiCad 符号 Device:FerriteBead，默认位号前缀 FB"
+      },
+      {
+        "id": "C11",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "AREF 基准电压去耦电容",
+        "notes": "接 U1.AREF 与 GND 之间（ATmega328P datasheet 建议 100nF）"
+      },
+      {
+        "id": "C12",
+        "type": "CAP",
+        "value": "100nF",
+        "footprint": "0805_2012Metric",
+        "quantity": 1,
+        "description": "FT232RL 3V3OUT 去耦电容",
+        "notes": "接 U2.3V3OUT 与 GND 之间（FT232RL datasheet 强制 100nF，为内部 USB 收发器供电）"
       }
     ]
   },

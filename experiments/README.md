@@ -151,3 +151,8 @@ python scripts/rejudge_netlist.py --version 3 --cases C1 # 只重判 C1
 - **并发 ≤ 2**：M2 输出大（单次 completion 2000-4000 tokens），3 并发会把网关打满（M1 实测 21/21 全失败）。
 - **截断**：CSV 的 `truncated` 列；若 v1 截断率高，考虑两阶段生成（先生成骨架再逐网展开）。
 - **N9 静默错误**：JSON 合法、pin 名也对、只有编号错——只有对着 `references/pin_aliases.json` 查才能发现，这正是 M2 相对 M1 新增的失败维度。
+
+> **2026-11-25 更新（M3 反馈）**：C1 的 BOM 输入已替换为**修正后的黄金 BOM**（Y2 16MHz→12MHz，
+> 补 FB1/C11/C12 与 AREF/3V3OUT/TEST 引脚）。v1/v2/v31/v3 历史批次的 raw 输出保留原样（输入为旧版），
+> **v4 批次起使用修正版输入**；复现历史数据时如需旧版 BOM，见
+> `git log --all -- experiments/netlist_boms.json` 或 M1 报告 §12 的修正清单。
