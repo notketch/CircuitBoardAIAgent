@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent 电路板设计 · 项目门户</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-elev2: #1c2129;
+    --border: #2d333b;
+    --border-strong: #3d444d;
+    --text: #e6edf3;
+    --text-dim: #9aa4b2;
+    --text-faint: #6e7681;
+    --accent: #7f77dd;
+    --accent-2: #5dcaa5;
+    --teal: #1d9e75;
+    --amber: #ef9f27;
+    --red: #e24b4a;
+    --blue: #378add;
+    --green: #639922;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* Header */
+  header {
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .kicker {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+  .subtitle { font-size: 16px; color: var(--text-dim); margin-top: 10px; }
+  .tags { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-dim);
+  }
+  .tag.hl { color: var(--accent-2); border-color: var(--accent-2); }
+
+  /* Section */
+  section { margin-bottom: 48px; }
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 4px; height: 18px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .sec-desc { color: var(--text-dim); font-size: 14px; margin-bottom: 20px; }
+
+  /* Stat cards */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+  .stat {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .stat .num { font-size: 28px; font-weight: 700; }
+  .stat .label { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+  .stat .num.c-accent { color: var(--accent); }
+  .stat .num.c-teal { color: var(--accent-2); }
+  .stat .num.c-amber { color: var(--amber); }
+
+  /* Progress */
+  .progress-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .progress-label { width: 130px; font-size: 13px; color: var(--text-dim); flex-shrink: 0; }
+  .progress-bar {
+    flex: 1; height: 10px;
+    background: var(--bg-elev2);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .progress-fill { height: 100%; border-radius: 5px; transition: width .6s ease; }
+  .progress-val { width: 48px; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Pipeline */
+  .pipeline { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+  .step {
+    flex: 1 1 180px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+  }
+  .step .idx {
+    font-size: 12px; font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .step .name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .step .desc { font-size: 13px; color: var(--text-dim); }
+  .step .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .badge.done { background: rgba(93,202,165,.15); color: var(--accent-2); }
+  .badge.doing { background: rgba(239,159,39,.15); color: var(--amber); }
+  .badge.todo { background: rgba(154,164,178,.15); color: var(--text-dim); }
+  .badge.blocked { background: rgba(226,75,74,.15); color: var(--red); }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-dim); font-weight: 500; font-size: 12px; }
+  tr:last-child td { border-bottom: none; }
+  .mono { font-family: "SF Mono", "JetBrains Mono", Consolas, monospace; font-size: 12px; }
+
+  /* Card list */
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .card .meta { font-size: 12px; color: var(--text-faint); margin-bottom: 10px; }
+  .card p { font-size: 13px; color: var(--text-dim); }
+
+  /* Callout */
+  .callout {
+    background: rgba(127,119,221,.08);
+    border: 1px solid rgba(127,119,221,.3);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+  .callout.warn { background: rgba(239,159,39,.08); border-color: rgba(239,159,39,.3); }
+  .callout b { color: var(--text); }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 12px;
+    text-align: center;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">课程大作业 · 4 周压缩版</div>
+    <h1>AI Agent 电路板设计</h1>
+    <div class="subtitle">当人工智能遇上硬件设计 —— 输入一句自然语言，换来一块电路板的设计图</div>
+    <div class="tags">
+      <span class="tag hl">KiCad + LLM Agent</span>
+      <span class="tag">Python 3.10+</span>
+      <span class="tag">自然语言 → 原理图</span>
+    </div>
+  </header>
+
+  <!-- 概览 -->
+  <section>
+    <h2>项目概览</h2>
+    <div class="sec-desc">做一个「会画板子的 AI」，而不是亲自画板子。</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="num c-accent">100</div><div class="label">总分</div></div>
+      <div class="stat"><div class="num">40</div><div class="label">基础功能（五步走）</div></div>
+      <div class="stat"><div class="num">20</div><div class="label">进阶挑战（选做）</div></div>
+      <div class="stat"><div class="num">20</div><div class="label">设计报告</div></div>
+      <div class="stat"><div class="num">10</div><div class="label">答辩演示</div></div>
+      <div class="stat"><div class="num">10</div><div class="label">过程表现</div></div>
+    </div>
+  </section>
+
+  <!-- 进度 -->
+  <section>
+    <h2>当前进度</h2>
+    <div class="sec-desc">数据来源：<span class="mono">docs/M1_bom_report.md</span> · 更新于 2026-11-20</div>
+    <div class="progress-row">
+      <span class="progress-label">W1 环境 + 骨架</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--accent-2)"></div></div>
+      <span class="progress-val">100%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">M1 BOM 提示词</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:45%;background:var(--amber)"></div></div>
+      <span class="progress-val">45%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">M2 网表 schema</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:10%;background:var(--text-faint)"></div></div>
+      <span class="progress-val">10%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">M3 电路把关</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      <span class="progress-val">0%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">M4 整合</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      <span class="progress-val">0%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">M5 视频 + 答辩</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      <span class="progress-val">0%</span>
+    </div>
+  </section>
+
+  <!-- 五步走 -->
+  <section>
+    <h2>基础任务 · 五步走流水线</h2>
+    <div class="sec-desc">环环相扣，每一步都有明确产出，做完就是一条完整的「自然语言 → 原理图」流水线。</div>
+    <div class="pipeline">
+      <div class="step">
+        <div class="idx">01</div>
+        <div class="name">环境搭建</div>
+        <div class="desc">Python 3.10+ 与 KiCad 8，跑通课程模板工程。</div>
+        <span class="badge done">已完成</span>
+      </div>
+      <div class="step">
+        <div class="idx">02</div>
+        <div class="name">自然语言 → BOM</div>
+        <div class="desc">设计提示词，让 LLM 从一句话需求生成元器件清单。</div>
+        <span class="badge doing">进行中</span>
+      </div>
+      <div class="step">
+        <div class="idx">03</div>
+        <div class="name">连接关系生成</div>
+        <div class="desc">让 LLM 给出引脚级连接，先输出结构化 JSON 网表。</div>
+        <span class="badge todo">待开始</span>
+      </div>
+      <div class="step">
+        <div class="idx">04</div>
+        <div class="name">导入 KiCad</div>
+        <div class="desc">用 KiCad Python 接口把 JSON 变成真实原理图。</div>
+        <span class="badge todo">待开始</span>
+      </div>
+      <div class="step">
+        <div class="idx">05</div>
+        <div class="name">交互修正</div>
+        <div class="desc">支持追问改需求并重新生成，形成闭环。</div>
+        <span class="badge todo">待开始</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 团队分工 -->
+  <section>
+    <h2>团队分工</h2>
+    <div class="sec-desc">主线由本人负责（灵魂部分），三条支线分给其他模型并行推进。</div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>主线 · 你本人</h3>
+        <div class="meta">M1–M5 · 不可外包</div>
+        <p>Prompt 设计 + 电路正确性把关 + 最终整合。这是答辩要能「口头解释」的部分，决定质量上限。</p>
+      </div>
+      <div class="card">
+        <h3>支线 A · KiCad 集成</h3>
+        <div class="meta">A1–A3 · 其他模型</div>
+        <p>JSON → 原理图脚本、驱动 eeschema、支持改需求重生成。产出可打开的 .kicad_sch。</p>
+      </div>
+      <div class="card">
+        <h3>支线 B · DRC 闭环</h3>
+        <div class="meta">B1–B3 · 其他模型</div>
+        <p>自动跑设计规则检查、读报错、改设计、再检查直到通过。产出迭代日志（实验数据）。</p>
+      </div>
+      <div class="card">
+        <h3>支线 C · 文档物料</h3>
+        <div class="meta">C1–C3 · 其他模型</div>
+        <p>README、设计报告初稿、答辩 PPT 骨架。核心设计决策段留白由主线填。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术路线 -->
+  <section>
+    <h2>技术路线</h2>
+    <div class="sec-desc">六段管线，课程提供模板代码，要做的是把它们「接起来、调教好」。</div>
+    <table>
+      <thead><tr><th>阶段</th><th>说明</th><th>产物</th></tr></thead>
+      <tbody>
+        <tr><td>起点</td><td>用「说人话」描述需求</td><td class="mono">自然语言输入</td></tr>
+        <tr><td>核心</td><td>LLM · Prompt 设计，给大脑写好任务说明书</td><td class="mono">BOM 清单</td></tr>
+        <tr><td>桥梁</td><td>结构化输出</td><td class="mono">网表 JSON</td></tr>
+        <tr><td>落地</td><td>KiCad 脚本接口</td><td class="mono">Python 驱动 eeschema</td></tr>
+        <tr><td>成果</td><td>原理图 · PCB</td><td class="mono">KiCad 可打开</td></tr>
+        <tr><td>闭环</td><td>检查反馈：DRC 与人工审阅</td><td class="mono">迭代修正</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 实验数据 -->
+  <section>
+    <h2>实验数据</h2>
+    <div class="sec-desc">M1 提示词评测 · 四层有效率口径（L1–L4）· 每版 6 样例 × 10 次调用</div>
+    <table>
+      <thead><tr><th>层级</th><th>口径</th><th>判定</th><th>v1</th><th>v2</th><th>v3</th></tr></thead>
+      <tbody>
+        <tr><td>L1</td><td>严格 JSON 率</td><td>原始输出直接解析</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+        <tr><td>L2</td><td>宽松解析率</td><td>剥围栏后可解析</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+        <tr><td>L3</td><td>Schema 合格率</td><td>通过 bom_schema.json</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+        <tr><td>L4</td><td>内容合格率</td><td>覆盖必需元件类别</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn" style="margin-top:16px">
+      <b>待启动</b>：批次实验需 LLM API 凭证（base_url / model / key）到位后按 W1/W2 日程执行。评测脚本 <span class="mono">eval_bom.py</span> 已就绪、逻辑自检全通过，凭证到位即可直接跑批次。
+    </div>
+  </section>
+
+  <!-- 交付物 -->
+  <section>
+    <h2>交付物清单</h2>
+    <div class="sec-desc">W4 结束前提交，四样齐才算交付，少任何一样按未完成处理。</div>
+    <table>
+      <thead><tr><th>#</th><th>交付物</th><th>要求</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>代码仓库（含 README）</td><td>助教按 README 能 5 分钟跑起来</td></tr>
+        <tr><td>02</td><td>设计报告</td><td>需求分析、架构、Prompt 思路、实验、失败案例</td></tr>
+        <tr><td>03</td><td>演示视频（3–5 分钟）</td><td>一句话到原理图全程真实录屏</td></tr>
+        <tr><td>04</td><td>答辩 PPT</td><td>5 分钟讲清「你教会 AI 做了什么」</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    AI Agent 电路板设计 · 课程大作业 · 项目门户 v1<br>
+    本页随任务推进持续更新
+  </footer>
+</div>
+</body>
+</html>
