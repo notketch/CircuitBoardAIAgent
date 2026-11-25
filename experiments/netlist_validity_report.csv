@@ -210,3 +210,24 @@
 3,C1,8,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,74519,9025,5586,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:29:59
 3,C1,9,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,80206,9025,5544,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:31:20
 3,C1,10,0.7,stability,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,86645,9025,6038,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-24 22:32:46
+4,C1,1,0.2,smoke,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,87266,11444,6619,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:43:47
+4,C1,1,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,76326,11444,6007,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:45:35
+4,C1,2,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,84198,11444,6263,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:46:59
+4,C1,3,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,91182,11444,6932,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:48:31
+4,C1,4,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,80266,11444,6168,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:49:51
+4,C1,5,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,87641,11444,6434,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:51:19
+4,C1,6,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,98304,11444,6998,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:52:57
+4,C1,7,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,76689,11444,5834,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:54:14
+4,C1,8,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,89409,11444,6757,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:55:43
+4,C1,9,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,86330,11444,6261,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:57:09
+4,C1,10,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,OK,,stop,90620,11444,6348,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 16:58:40
+4,C2,1,0.2,,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,0,0,N7,E3: R3（RES）两个引脚接在同一网 NET_D13_LED（短接）,stop,259623,10040,6938,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:03:00
+4,C2,2,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U2.GND 的 pin_number=15，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED2.K 的 pin_number,stop,80055,10040,5643,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:04:20
+4,C2,3,0.2,,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,0,N5,U1.GND 出现在 2 个网中; J3.GND 出现在 2 个网中,stop,68406,10040,4496,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:05:28
+4,C2,4,0.2,,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,0,0,N7,E3: R3（RES）两个引脚接在同一网 NET_D13_LED（短接）,stop,127911,10040,9201,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:07:36
+4,C2,5,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED2.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED1.A 的 pin_number=,stop,78718,10040,5580,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:08:55
+4,C2,6,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U2.GND 的 pin_number=15，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED2.K 的 pin_number,stop,78580,10040,5566,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:10:13
+4,C2,7,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED2.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; U2.USBDP 的 pin_numbe,stop,76848,10040,5832,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:11:30
+4,C2,8,0.2,,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,N3,J2.5V 不在该元件 pins 列表中; J2.D13 不在该元件 pins 列表中,stop,239388,10040,5980,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:15:30
+4,C2,9,0.2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,N9,U2.GND 的 pin_number=15，符号库反查应为 ['1']（以引脚名为准）; LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）; LED2.K 的 pin_number,stop,122480,10040,9347,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:17:32
+4,C2,10,0.2,,1,1,1,0,0,1,1,0,1,1,1,1,1,1,0,0,0,N4,元件 J2 孤立（未出现在任何网中）; 元件 J3 孤立（未出现在任何网中）,stop,227813,10040,5056,ByteDance-volcengine/Doubao-Seed-2.0-pro,2026-11-25 17:21:20
