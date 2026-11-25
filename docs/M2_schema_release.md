@@ -1,5 +1,16 @@
 # M2 发布说明 · 网表 schema v1.0（发给支线 A / 支线 B）
 
+> ## ⚠️ 2026-11-25 更新：schema 已升 v1.1，黄金样例已换修正版
+>
+> - **schema v1.1（纯放宽、向后兼容）**：位号正则新增 `FB` 前缀；电源网保留集新增 `3V3OUT`；
+>   `schema_version` 改为 `enum: ["1.0","1.1"]`——**你们已基于 v1.0 写的解析器无需任何改动**。
+>   详见 `schema/CHANGELOG.md` v1.1 条目。
+> - **`examples/netlist_arduino_minimal.json` 已替换为 v1.1 修正版**：M3 人工核对发现旧版含 5 处
+>   datasheet 级电气错误（FT232RL 配 16MHz 晶振、AVCC 无来源、AREF/3V3OUT/TEST 未处理）。
+>   **请以修正版为准重跑契约测试**（旧版备份在 `experiments/m3_artifacts/netlist_golden_v1.0_before_fix.json`）。
+>   新元件 FB1（`type=INDUCTOR` + `symbol=Device:FerriteBead`）、C11、C12；新引脚 AREF/3V3OUT/TEST。
+> - **BOM schema 同步升 v1.0.1**（位号正则新增 `FB`，同为放宽）。
+
 > 发布日期：2026-11-23 ｜ 发布人：主线 ｜ 状态：**v1.0 已定稿，请按本文档开发**
 
 ## 1. 发布包
