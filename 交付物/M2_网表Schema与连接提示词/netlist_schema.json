@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiagent-course.local/schema/netlist_schema.json",
+  "title": "Netlist Schema v1.0",
+  "description": "AI Agent 电路板设计 · M2 阶段的网表 JSON Schema（draft 2020-12）。components 段沿用 bom_schema.json v1.0 并新增必填字段 symbol；nets 段为引脚级连接关系。本文件既是提示词的输出契约，也是评测脚本的校验器。人类可读文档见 netlist_schema.md。字段变更需由主线统一通知（见 CHANGELOG.md）。",
+  "type": "object",
+  "required": ["schema_version", "project", "requirement", "components", "nets"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0", "1.1"],
+      "description": "schema 版本号。1.0 = 初始冻结版；1.1 = 向后兼容扩展（新增 FB 位号前缀与 3V3OUT 电源网名，均为放宽约束，旧网表继续有效）。变更机制见 schema/CHANGELOG.md"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "description": "项目标识，短横线或下划线命名，例如 arduino_minimal"
+    },
+    "requirement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "用户原始需求句，原样回显"
+    },
+    "assumptions": {
+      "type": "array",
+      "description": "LLM 做出的设计假设，供人工核对时对照使用",
+      "items": { "type": "string" },
+      "maxItems": 20
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "description": "元器件清单（BOM 段的权威超集：只增不改，见不变量 I1-I3）",
+      "items": { "$ref": "#/$defs/component" }
+    },
+    "nets": {
+      "type": "array",
+      "minItems": 1,
+      "description": "网络列表（引脚级连接关系）",
+      "items": { "$ref": "#/$defs/net" }
+    },
+    "design_notes": {
+      "type": "array",
+      "description": "设计说明。新增 BOM 之外的元件等例外必须在此显式声明理由（配不变量 I3）",
+      "items": { "type": "string" },
+      "maxItems": 20
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "required": ["id", "type", "value", "footprint", "symbol", "quantity"],
+      "additionalProperties": false,
+      "description": "元器件。字段与 bom_schema.json v1.0 相同，另新增必填字段 symbol",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(U|C|R|L|D|Q|Y|J|FB|F|K|SW|BT|TP|LED)[0-9]+$",
+          "description": "KiCad 风格位号。U=IC/MCU, C=电容, R=电阻, L=电感, D=二极管, Q=三极管/MOSFET, Y=晶振, J=连接器, F=保险丝, FB=磁珠, SW=开关, BT=电池, TP=测试点, LED=发光二极管",
+          "examples": ["U1", "C1", "R1", "Y1", "J1"]
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "MCU",
+            "IC",
+            "REGULATOR",
+            "CAP",
+            "RES",
+            "INDUCTOR",
+            "CRYSTAL",
+            "DIODE",
+            "LED",
+            "USB_CONNECTOR",
+            "HEADER",
+            "SWITCH",
+            "FUSE",
+            "TRANSISTOR",
+            "MOSFET",
+            "OSCILLATOR",
+            "BATTERY",
+            "OTHER"
+          ],
+          "description": "元件类型受控枚举，与 bom_schema.json v1.0 一致，只能从列表中取值"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "description": "型号或参数值。IC/稳压器写具体型号；电容写容值如 100nF；电阻写阻值如 10k；晶振写频率如 16MHz",
+          "examples": ["ATmega328P", "100nF", "10k", "16MHz", "AMS1117-3.3"]
+        },
+        "manufacturer": {
+          "type": "string",
+          "description": "厂商，可选",
+          "examples": ["Microchip", "Yageo", "Texas Instruments"]
+        },
+        "mpn": {
+          "type": ["string", "null"],
+          "description": "厂商料号。不确定时填 null，不要编造",
+          "examples": ["ATmega328P-PU", "CL10B104KB8NNNC"]
+        },
+        "footprint": {
+          "type": "string",
+          "minLength": 1,
+          "description": "封装，使用 KiCad 官方命名风格，如 DIP-28_W7.62mm / 0805_2012Metric / SMD-3224 / SOT-223 / USB_B_Vertical",
+          "examples": ["DIP-28_W7.62mm", "0805_2012Metric", "SMD-3224", "SOT-223"]
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "^[^:]+:[^:]+$",
+          "description": "KiCad 原理图符号，格式 库名:符号名。必填。支线 A 画原理图用；对照表见 references/kicad_symbols.md",
+          "examples": [
+            "MCU_Microchip_ATmega:ATmega328P-P",
+            "Interface_USB:FT232RL",
+            "Device:C",
+            "Regulator_Linear:AMS1117-3.3"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "用量"
+        },
+        "description": {
+          "type": "string",
+          "description": "该元件在电路中的作用，30 字以内"
+        },
+        "pins": {
+          "type": "array",
+          "description": "引脚列表。网表阶段可相对 BOM 新增引脚（可带引脚号），但不可删除或改名 BOM 已有的引脚（不变量 I2）。引脚命名约定见 netlist_schema.md 第 3 节",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "number": {
+                "type": ["string", "null"],
+                "description": "引脚号。不确定时必须填 null，禁止猜测；引脚号权威来源是 KiCad 符号库（references/pin_aliases.json）"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "引脚名（功能名）。无源件写 1/2，二极管/LED 写 A/K，MCU/IC 写功能名如 VCC/GND/XTAL1/TXD"
+              },
+              "role": {
+                "type": "string",
+                "description": "引脚功能，可选。C-Lint 电气规则按 role 判定，建议有源器件必填",
+                "examples": ["power", "ground", "clock_in", "clock_out", "reset", "io", "usb_dp", "usb_dm"]
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "description": "选型理由，说明为什么选这个型号/封装"
+        }
+      }
+    },
+    "net": {
+      "type": "object",
+      "required": ["name", "class", "connections"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_+\\-]+$",
+          "description": "网络名。电源网名必须取自保留集 {VCC, +5V, +3V3, VBUS, VBUSB, AVCC, 3V3OUT}，地网名必须为 GND 或 AGND（不变量 I7）；信号网建议 NET_<REF>_<PINNAME> 命名"
+        },
+        "class": {
+          "type": "string",
+          "enum": ["power", "ground", "signal", "clock", "reset", "usb", "bus"],
+          "description": "网络类别。支线 A 据此决定电源/地用 power symbol 还是普通导线；支线 B 据此给 DRC 报错分类"
+        },
+        "connections": {
+          "type": "array",
+          "minItems": 2,
+          "description": "连接点列表（单点网没有意义，至少 2 个）。每个连接点 = 一个元件的某个引脚",
+          "items": { "$ref": "#/$defs/connection" }
+        },
+        "notes": {
+          "type": "string",
+          "description": "该网络的说明，如 主电源轨 / 自动复位信号"
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "required": ["ref", "pin"],
+      "additionalProperties": false,
+      "description": "连接点：引脚名是主键（决策 A）。pin 为功能名，pin_number 仅作交叉校验，不确定填 null，不要编造",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^(U|C|R|L|D|Q|Y|J|FB|F|K|SW|BT|TP|LED)[0-9]+$",
+          "description": "元件位号，必须存在于 components[] 中（不变量 I4）",
+          "examples": ["U1", "C1"]
+        },
+        "pin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "引脚名（功能名），必须存在于该元件的 components[].pins 中（不变量 I4）。同名多引脚按名连接即全部连上"
+        },
+        "pin_number": {
+          "type": ["string", "null"],
+          "description": "引脚号，可选，仅作交叉校验。与 references/pin_aliases.json 冲突时记 N9 错误并以引脚名为准"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,320 @@
+ERC 报告 (2026-11-25T16:11:16+0800, UTF8 编码)
+
+***** 图纸 /
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 105.4100 mm): Symbol C4 引脚 2 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 80.0100 mm): Symbol C3 引脚 2 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 156.2100 mm): Symbol C6 引脚 2 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 130.8100 mm): Symbol C5 引脚 2 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 181.6100 mm): Symbol C7 引脚 2 [无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 152.4000 mm): 符号 C6 [C]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 127.0000 mm): 符号 C5 [C]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 177.8000 mm): 符号 C7 [C]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 22.8600 mm): Symbol U2 引脚 10 [DCD, 输入, 输入低]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 15.2400 mm): Symbol U2 引脚 11 [CTS, 输入, 输入低]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 43.1800 mm): Symbol U2 引脚 12 [CBUS4, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 38.1000 mm): Symbol U2 引脚 13 [CBUS2, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 40.6400 mm): Symbol U2 引脚 14 [CBUS3, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 17.7800 mm): Symbol U2 引脚 2 [DTR, 输出, 输出低]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 35.5600 mm): Symbol U2 引脚 22 [CBUS1, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 33.0200 mm): Symbol U2 引脚 23 [CBUS0, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 97.7900 mm): Symbol C4 引脚 1 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 72.3900 mm): Symbol C3 引脚 1 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 54.6100 mm): Symbol C2 引脚 2 [无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 101.6000 mm): 符号 C4 [C]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 76.2000 mm): 符号 C3 [C]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 224.7900 mm): Symbol C9 引脚 1 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 207.0100 mm): Symbol C8 引脚 2 [无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 203.2000 mm): 符号 C8 [C]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 232.4100 mm): Symbol C9 引脚 2 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 250.1900 mm): Symbol C10 引脚 1 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 257.8100 mm): Symbol C10 引脚 2 [无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 228.6000 mm): 符号 C9 [C]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 254.0000 mm): 符号 C10 [C]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(152.4000 mm, 54.6100 mm): Symbol R2 引脚 2 [无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(101.6000 mm, 25.4000 mm): 符号 Y1 [Crystal]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(53.3400 mm, 50.8000 mm): Symbol U2 引脚 18 [GND, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(55.8800 mm, 50.8000 mm): Symbol U2 引脚 21 [GND, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(45.7200 mm, 50.8000 mm): Symbol U2 引脚 25 [AGND, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(50.8000 mm, 50.8000 mm): Symbol U2 引脚 7 [GND, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 50.8000 mm): Symbol U1 引脚 11 [PD5, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 25.4000 mm): Symbol U1 引脚 26 [PC3, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 27.9400 mm): Symbol U1 引脚 27 [PC4, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 30.4800 mm): Symbol U1 引脚 28 [PC5, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 43.1800 mm): Symbol U1 引脚 4 [PD2, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 46.9900 mm): Symbol C2 引脚 1 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 29.2100 mm): Symbol C1 引脚 2 [无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(101.6000 mm, 50.8000 mm): 符号 Y2 [Crystal]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 50.8000 mm): 符号 C2 [C]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(173.9900 mm, 25.4000 mm): Symbol LED1 引脚 1 [K, 无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(210.8200 mm, 20.3200 mm): Symbol J1 引脚 1 [VBUS, 电源输出, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(203.2000 mm, 35.5600 mm): Symbol J1 引脚 4 [GND, 电源输出, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(200.6600 mm, 35.5600 mm): Symbol J1 引脚 5 [Shield, 无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(177.8000 mm, 25.4000 mm): 符号 LED1 [LED]
+[lib_symbol_issues]: 当前配置不包含库 'Connector'
+    ; warning
+    @(203.2000 mm, 25.4000 mm): 符号 J1 [USB_B]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(152.4000 mm, 29.2100 mm): Symbol R1 引脚 2 [无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(127.0000 mm, 21.5900 mm): Symbol C1 引脚 1 [无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(152.4000 mm, 25.4000 mm): 符号 R1 [R]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(152.4000 mm, 50.8000 mm): 符号 R2 [R]
+[lib_symbol_issues]: 当前配置不包含库 'Device'
+    ; warning
+    @(127.0000 mm, 25.4000 mm): 符号 C1 [C]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(233.6800 mm, 25.4000 mm): Symbol SW1 引脚 2 [2, 无源, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Switch'
+    ; warning
+    @(228.6000 mm, 25.4000 mm): 符号 SW1 [SW_Push]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 25.4000 mm): Symbol U2 引脚 6 [RI, 输入, 输入低]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(83.8200 mm, 25.4000 mm): Symbol U3 引脚 2 [VO, 电源输出, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Regulator_Linear'
+    ; warning
+    @(76.2000 mm, 25.4000 mm): 符号 U3 [AMS1117-3.3]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 7.6200 mm): Symbol U1 引脚 19 [PB5, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 17.7800 mm): Symbol U1 引脚 23 [PC0, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 20.3200 mm): Symbol U1 引脚 24 [PC1, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 22.8600 mm): Symbol U1 引脚 25 [PC2, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 45.7200 mm): Symbol U1 引脚 5 [PD3, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 48.2600 mm): Symbol U1 引脚 6 [PD4, 双向, 图线]
+[pin_not_driven]: 输入引脚不受任何输出引脚驱动
+    ; error
+    @(30.4800 mm, 25.4000 mm): Symbol U2 引脚 19 [~{RESET}, 输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 12.7000 mm): Symbol U2 引脚 3 [RTS, 输出, 输出低]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(68.5800 mm, 25.4000 mm): Symbol U3 引脚 3 [VI, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(68.5800 mm, 25.4000 mm): Symbol U3 引脚 3 [VI, 电源输入, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'Interface_USB'
+    ; warning
+    @(50.8000 mm, 25.4000 mm): 符号 U2 [FT232RL]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(76.2000 mm, 33.0200 mm): Symbol U3 引脚 1 [GND, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(45.7200 mm, 50.8000 mm): Symbol U2 引脚 25 [AGND, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(55.8800 mm, 50.8000 mm): Symbol U2 引脚 21 [GND, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(53.3400 mm, 50.8000 mm): Symbol U2 引脚 18 [GND, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(76.2000 mm, 33.0200 mm): Symbol U3 引脚 1 [GND, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(50.8000 mm, 50.8000 mm): Symbol U2 引脚 7 [GND, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(71.1200 mm, 20.3200 mm): Symbol U2 引脚 9 [DCR, 输入, 输入低]
+[pin_not_driven]: 输入引脚不受任何输出引脚驱动
+    ; error
+    @(71.1200 mm, 20.3200 mm): Symbol U2 引脚 9 [DCR, 输入, 输入低]
+[pin_not_driven]: 输入引脚不受任何输出引脚驱动
+    ; error
+    @(71.1200 mm, 22.8600 mm): Symbol U2 引脚 10 [DCD, 输入, 输入低]
+[pin_not_driven]: 输入引脚不受任何输出引脚驱动
+    ; error
+    @(71.1200 mm, 15.2400 mm): Symbol U2 引脚 11 [CTS, 输入, 输入低]
+[pin_not_driven]: 输入引脚不受任何输出引脚驱动
+    ; error
+    @(71.1200 mm, 25.4000 mm): Symbol U2 引脚 6 [RI, 输入, 输入低]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(30.4800 mm, 25.4000 mm): Symbol U2 引脚 19 [~{RESET}, 输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(10.1600 mm, -5.0800 mm): Symbol U1 引脚 21 [AREF, 无源, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(25.4000 mm, -12.7000 mm): Symbol U1 引脚 7 [VCC, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(25.4000 mm, -12.7000 mm): Symbol U1 引脚 7 [VCC, 电源输入, 图线]
+[lib_symbol_issues]: 当前配置不包含库 'MCU_Microchip_ATmega'
+    ; warning
+    @(25.4000 mm, 25.4000 mm): 符号 U1 [ATmega328P-P]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(53.3400 mm, 0.0000 mm): Symbol U2 引脚 20 [VCC, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(48.2600 mm, 0.0000 mm): Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 0.0000 mm): Symbol U1 引脚 16 [PB2, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 2.5400 mm): Symbol U1 引脚 17 [PB3, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 5.0800 mm): Symbol U1 引脚 18 [PB4, 双向, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(53.3400 mm, 0.0000 mm): Symbol U2 引脚 20 [VCC, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(48.2600 mm, 0.0000 mm): Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(30.4800 mm, 7.6200 mm): Symbol U2 引脚 17 [3V3OUT, 电源输出, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, -5.0800 mm): Symbol U1 引脚 14 [PB0, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, -2.5400 mm): Symbol U1 引脚 15 [PB1, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(27.9400 mm, -12.7000 mm): Symbol U1 引脚 20 [AVCC, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(27.9400 mm, -12.7000 mm): Symbol U1 引脚 20 [AVCC, 电源输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(30.4800 mm, 43.1800 mm): Symbol U2 引脚 26 [TEST, 输入, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 53.3400 mm): Symbol U1 引脚 12 [PD6, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(40.6400 mm, 55.8800 mm): Symbol U1 引脚 13 [PD7, 双向, 图线]
+[pin_not_connected]: 引脚未连接
+    ; error
+    @(25.4000 mm, 63.5000 mm): Symbol U1 引脚 8 [GND, 电源输入, 图线]
+[power_pin_not_driven]: 输入电源引脚不受任何输出电源引脚驱动
+    ; error
+    @(25.4000 mm, 63.5000 mm): Symbol U1 引脚 8 [GND, 电源输入, 图线]
+[pin_not_driven]: 输入引脚不受任何输出引脚驱动
+    ; error
+    @(30.4800 mm, 43.1800 mm): Symbol U2 引脚 26 [TEST, 输入, 图线]
+
+ ** ERC 信息: 105 个错误 85 个警告 20

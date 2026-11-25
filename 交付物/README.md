@@ -1,0 +1,144 @@
+# M1 · M2 · M3 工作产物总索引
+
+> **快照日期**：2026-11-25 ｜ **状态**：M1/M2 原计划验收项全部达成，M3 主体完成（C5 待本人自测）
+> **性质**：本目录是交付快照。各文件的规范源在仓库原位目录（`prompts/`、`examples/`、`schema/`、`docs/`、`scripts/`、`experiments/`），
+> 后续如有更新以原位为准；未纳入本快照的大宗数据（571 份 LLM 原始输出等）见文末「未纳入快照的内容」。
+
+---
+
+## 一、验收总览
+
+| 里程碑 | 任务 | 状态 | 核心结果 | 报告 |
+|---|---|---|---|---|
+| **M1** | BOM 生成提示词 | ✅ 完成（含 v5 补丁） | 五层漏斗迭代 v1→v4：L3/L4 = **100%**（n=60，6 样例）；M3 反馈后补 v5（datasheet 器件规格约束） | `M1_BOM生成提示词/M1_bom_report.md` |
+| **M2** | 网表 schema + 连接提示词 | ✅ 完成（schema v1.1 + 提示词 v4） | schema v1.0 冻结 → v1.1（纯放宽，向后兼容）；四批 **151 次**真实调用；L5 = 60%（机器口径） | `M2_网表Schema与连接提示词/M2_netlist_report.md` |
+| **M3** | 电路正确性人工把关 | ✅ 主体完成（C5 待本人） | 交叉分析 n=211，漏检率 **23.7%**（C-Lint 全绿但人工判错 50 份）；黄金样例 **5 处** datasheet 级错误已修正；v4 提示词重跑：C1 漏检率 **100% → 0%** | `M3_电路正确性人工把关/M3_report.md` + `circuit_review.md` |
+| **M4** | 整合流水线 | ⬜ 待开始（等支线 A/B 交付） | 交接材料已就绪（双闸门架构） | 仓库 `docs/M4_handoff.md` |
+| **M5** | 交付整合 | ⬜ 待开始 | 素材已由 M1–M3 备齐 | — |
+
+**回归测试**：`scripts/test_hlint.py` 14/14 通过（2026-11-25）。
+**学术诚信**：提示词/schema/脚本为 AI 辅助生成；黄金样例电气正确性对照 datasheet 与 KiCad 8.0.9 核对；实验数据全部来自真实 API 调用，未修改。
+
+---
+
+## 二、目录导航
+
+### 📁 M1_BOM生成提示词/ — BOM 生成提示词与黄金 BOM
+
+| 文件 | 说明 |
+|---|---|
+| `M1_BOM生成提示词/bom_prompt.md` | 合订本：v1–v5 全文 + 版本路线与选型理由 |
+| `M1_BOM生成提示词/bom_prompt_v4.md` | 格式定稿：L3/L4 = 100%（n=60） |
+| `M1_BOM生成提示词/bom_prompt_v5.md` | **投产版**：v4 + 器件规格约束（FT232RL/CH340G 晶振必须 12MHz、AVCC 磁珠、AREF/3V3OUT 去耦、TEST 接地） |
+| `M1_BOM生成提示词/bom_arduino_minimal.json` | 黄金 BOM（23 元件，M3 修正后：Y2=12MHz、补 FB1/C11/C12） |
+| `M1_BOM生成提示词/bom_schema.json` / `.md` | BOM schema v1.0.1（位号正则新增 FB） |
+| `M1_BOM生成提示词/eval_bom.py` | BOM 评测脚本（L1–L4 漏斗） |
+| `M1_BOM生成提示词/M1_bom_report.md` | M1 报告（§12 为 M3 补丁记录：新增 F8 失败维度） |
+
+### 📁 M2_网表Schema与连接提示词/ — schema、连接提示词、C-Lint
+
+| 文件 | 说明 |
+|---|---|
+| `M2_网表Schema与连接提示词/netlist_prompt.md` | 合订本：v1/v2/v31/v3/v4 全文 + 选型理由 |
+| `M2_网表Schema与连接提示词/netlist_prompt_v4.md` | 定稿：v3 + H-Lint 反向「器件规格约束」11 条 + 修正版 few-shot |
+| `M2_网表Schema与连接提示词/netlist_arduino_minimal.json` | 黄金网表 **v1.1 修正版**（23 元件 / 16 网；C-Lint + H-Lint 双全绿；KiCad 8.0.9 实测可开） |
+| `M2_网表Schema与连接提示词/netlist_schema.json` / `.md` | 网表 schema v1.1（纯放宽：FB 位号 + 3V3OUT 保留集） |
+| `M2_网表Schema与连接提示词/schema_CHANGELOG.md` | schema 变更日志（v1.0 / v1.0.1 / v1.1） |
+| `M2_网表Schema与连接提示词/check_netlist.py` | **C-Lint**：结构 + 电气校验（I1–I7 / E1–E10 / N9） |
+| `M2_网表Schema与连接提示词/eval_netlist.py` | 网表评测脚本（L1–L5 漏斗） |
+| `M2_网表Schema与连接提示词/M2_netlist_report.md` | M2 报告（§9 为 M3 人工复核注记，机器/人口径并列） |
+| `M2_网表Schema与连接提示词/M2_schema_release.md` | **发给支线 A/B 的发布说明**（含 v1.1 更新头） |
+
+### 📁 M3_电路正确性人工把关/ — H-Lint、人工核对结论、v4 验证
+
+| 文件 | 说明 |
+|---|---|
+| `M3_电路正确性人工把关/circuit_review.md` | **核心交付物**：方法论、黄金样例 5 处修正、五类错误剖析、三分类统计、KiCad ERC 对照、12 条关键连接的「为什么」 |
+| `M3_电路正确性人工把关/M3_report.md` | M3 执行报告（验收对照、三个关键决策、交叉分析、v4 重跑、**答辩自测 5 题单**） |
+| `M3_电路正确性人工把关/hlint.py` | **H-Lint**：人工知识固化的 H1–H10 规则（datasheet 依据） |
+| `M3_电路正确性人工把关/test_hlint.py` | H-Lint 回归测试（14/14 通过） |
+| `M3_电路正确性人工把关/m3_cross_analysis.py` | C-Lint × H-Lint 交叉分析脚本 |
+| `M3_电路正确性人工把关/m3_cross_analysis.csv` / `.md` | 四象限数据（n=211）与解读 |
+| `M3_电路正确性人工把关/m3_hlint_report.csv` | H-Lint 逐份判定明细 |
+| `M3_电路正确性人工把关/netlist_validity_report.csv` | 全部批次（v1–v4）L1–L5 判定总表 |
+| `M3_电路正确性人工把关/v4_batch.log` | v4 批次日志（C1/C2 ×10，T=0.2） |
+| | `m3_negative_cases/` | | 6 个负例（验证 H-Lint 能抓住的典型错误） |
+| | `m3_artifacts/` | | 黄金样例修正前后对照（JSON + KiCad ERC 报告 + 导出 SVG） |
+
+---
+
+## 三、三个最值得在答辩/报告里讲的数字
+
+1. **23.7%**：211 份真实输出中，C-Lint 全绿但人工判错 50 份——**机器校验全过 ≠ 电路正确**，这是 M3 存在的理由。
+2. **100% → 0%**：v4 提示词（H-Lint 反向约束 + 修正版 few-shot）把 C1 样例的漏检率降到零，双口径全绿；残余漏检全部可溯源到上游 BOM 质量。
+3. **5 处**：人工核对自己写的黄金样例，发现 5 处 datasheet 级错误（FT232RL 配 16MHz 晶振等）——**few-shot 会把示例里的错误一并示范**，这是 v1–v4 从未覆盖的失败维度（F8）。
+
+---
+
+## 四、复现方式
+
+```bash
+# 环境：Python 3.12+，依赖见 .venv；API key 配置见 .env.example
+pip install -r .venv  # 或: python -m venv .venv && .venv/Scripts/pip install openai jsonschema pyyaml
+
+# 1. 校验黄金样例（双闸门全绿）
+python scripts/check_netlist.py --json examples/netlist_arduino_minimal.json --bom examples/bom_arduino_minimal.json
+python scripts/hlint.py examples/netlist_arduino_minimal.json
+
+# 2. H-Lint 回归测试（14/14）
+python scripts/test_hlint.py
+
+# 3. 重跑 v4 批次（20 次真实调用，约 30 分钟）
+python scripts/eval_netlist.py --version 4 --reps 10 --cases C1,C2 --temperature 0.2
+
+# 4. 交叉分析（n=211 四象限）
+python scripts/m3_cross_analysis.py
+```
+
+---
+
+## 五、接下来需要做什么
+
+> 按优先级排序。**第 1 项不可外包**，其余可并行推进。
+
+### 1. 【本人必须做】C5 答辩自测（M3 验收的最后一项）
+
+- 按 `M3_report.md` §8 的 5 道题，每题 3 分钟录音自测，回放检查；
+- 逐条复核 `circuit_review.md` §6 的 12 条关键连接解释（datasheet 依据），**能脱稿讲清才算真正验收**；
+- 讲不清的题 = 知识缺口，回去补对应 datasheet 章节。
+- 提示：第 4 题「few-shot 的黄金样例你自己核对过吗」是加分题——诚实回答「核对过，而且发现它自己错了 5 处」比「完美无缺」有说服力。
+
+### 2. 【短期】提示词迭代收尾（v5 改进项，已识别未排期）
+
+- **netlist_prompt v4 约束 10 补「冲突申报」机制**：约束 1（晶振频率）规定了「与 BOM 冲突时在 design_notes 申报」，约束 10（稳压压差）没有——v4 批次 C2 的 6/6 漏检中，模型对上游 BOM 的 AMS1117-5.0 压差错误选择沉默，与此缺口直接相关；
+- **bom_prompt v5 可补稳压器压差约束**（输入 ≥ 输出 + 压差，AMS1117 约 1.1V），治 C2 类 H8 的根因；
+- （可选验证）C2 的 BOM 经人工核对修正后重跑 v4，预期漏检率归零——可作「迭代有效性」的补充证据。
+
+### 3. 【中期】M4 整合流水线（等支线 A/B 交付）
+
+- 架构已定稿：**双闸门** `check_netlist.py`（C-Lint）→ `hlint.py`（H-Lint）→ 才进 KiCad ERC（见仓库 `docs/M4_handoff.md`）；
+- **支线 A**：以修正版 `examples/netlist_arduino_minimal.json` 重跑 `json_to_sch.py`（schema v1.1 纯放宽，解析逻辑零改动；注意 FB1 的 `type=INDUCTOR` + `symbol=Device:FerriteBead`）；
+- **支线 B**：H-Lint 失败项可作语义化修正提示喂给 LLM（比 DRC 原始报错有用）；
+- **支线 C**：`circuit_review.md` §0/§3/§4.3 可直接进最终报告；§6 十二问须本人复核后使用。
+
+### 4. 【交付前】M5 整合
+
+- 宣讲 PPT 更新：换上 M3 新数据（23.7% 漏检率四象限、C1 100%→0%、黄金样例自我修正 5 处）；
+- 汇总各支线产出，按大作业要求整合交付。
+
+---
+
+## 六、未纳入快照的内容（均在仓库原位）
+
+| 内容 | 位置 | 说明 |
+|---|---|---|
+| 571 份 LLM 原始输出 | `experiments/netlist_runs/`（232 份）、`experiments/runs/`（339 份） | 体量大，按批次用 `version_case_rep` 命名留痕 |
+| A1 环境核查报告 | `docs/A1_环境核查报告.md` | 前置任务 |
+| 项目门户页 | `website/index.html` | 课程展示用 |
+| M1/M2/M3 执行计划 | 仓库根目录下三份执行计划 .md | 过程文档 |
+| KiCad 8 集成笔记 | `docs/kicad_integration_notes.md` | 支线 A 参考 |
+| 其余支撑脚本 | `scripts/`（analyze_*、build_pin_map、kicad8_compat 等） | 过程工具 |
+
+---
+
+*本索引由 2026-11-25 整理生成；与仓库 git 历史（9 个 commit，每个带关键数字）一一对应。*
