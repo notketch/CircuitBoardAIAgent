@@ -49,7 +49,7 @@ ALIASES_FILE = ROOT / "references" / "pin_aliases.json"
 # 常量
 # --------------------------------------------------------------------------- #
 
-POWER_RESERVED = {"VCC", "+5V", "+3V3", "VBUS", "VBUSB", "AVCC"}
+POWER_RESERVED = {"VCC", "+5V", "+3V3", "VBUS", "VBUSB", "AVCC", "3V3OUT"}
 GROUND_RESERVED = {"GND", "AGND"}
 DECOUPLING_VALUES = {"100nf", "104", "0.1uf", "1uf", "10uf"}
 E_RULE_IDS = [f"E{i}" for i in range(1, 11)]

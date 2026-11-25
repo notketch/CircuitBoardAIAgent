@@ -72,6 +72,12 @@
 
 > 网表阶段可以相对 BOM **新增**引脚（如给 MCU 补 `PD0`/`PD1`），但**不可删除或改名** BOM 已有的引脚（不变量 I2）。
 
+
+> **补充说明（schema v1.1）**：元件 `type` 枚举里没有独立的 `FERRITE` 类型，
+> 因此**磁珠用 `type: "INDUCTOR"` + `symbol: "Device:FerriteBead"` 表达**。
+> 位号用 `FB` 前缀（KiCad `Device:FerriteBead` 符号的默认位号）。
+> 判定一个元件是不是磁珠，看 `symbol` 而不是 `type`。
+
 ### 2.3 `nets[]`
 
 | 字段 | 类型 | 必填 | 约束 | 为什么这样设计 |
@@ -135,13 +141,13 @@ KiCad 原始引脚名与功能名的对应（如 `USBDP`→`USBD+`）见 `refere
 | I4 | `nets.connections` 中每个 `(ref, pin)` 必须能在 `components[].pins` 中找到 | 引用完整性 |
 | I5 | 每个 `(ref, pin)` 最多出现在一个网中 | 引脚唯一性 |
 | I6 | 每个元件至少出现在一个网中（无孤立元件） | 覆盖性 |
-| I7 | 电源网名必须取自保留集 `{VCC, +5V, +3V3, VBUS, VBUSB, AVCC}`；地网名必须为 `GND`/`AGND` | 命名规范 |
+| I7 | 电源网名必须取自保留集 `{VCC, +5V, +3V3, VBUS, VBUSB, AVCC, 3V3OUT}`；地网名必须为 `GND`/`AGND` | 命名规范 |
 
 ---
 
 ## 6. 网络命名规范
 
-- **电源网**（`class=power`）：名字必须取自保留集 `{VCC, +5V, +3V3, VBUS, VBUSB, AVCC}`。
+- **电源网**（`class=power`）：名字必须取自保留集 `{VCC, +5V, +3V3, VBUS, VBUSB, AVCC, 3V3OUT}`。
 - **地网**（`class=ground`）：名字必须为 `GND` 或 `AGND`。全板默认单点接地（一个 `GND`）；确需 `GND`+`AGND` 双地时，必须在 `design_notes` 说明。
 - **信号网**（其余 class）：建议 `NET_<REF>_<PINNAME>`，如 `NET_U1_PD0`；有功能含义的也可用 `RESET`、`USBDP`、`USBDM` 等全局约定名。
 
