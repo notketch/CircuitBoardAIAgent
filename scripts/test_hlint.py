@@ -30,8 +30,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from hlint import NetlistIndex, check_h  # noqa: E402
 
-GOLDEN = ROOT / "examples" / "netlist_arduino_minimal.json"
+# 注意：examples/netlist_arduino_minimal.json 已于 2026-11-25 替换为 v1.1 修正版（M3），
+# 修正前的旧版备份在 experiments/m3_artifacts/netlist_golden_v1.0_before_fix.json
+GOLDEN = ROOT / "examples" / "netlist_arduino_minimal.json"          # 交付版（= v1.1 修正版）
 FIXED = ROOT / "experiments" / "m3_artifacts" / "netlist_golden_v11.json"
+GOLDEN_BEFORE_FIX = ROOT / "experiments" / "m3_artifacts" / "netlist_golden_v1.0_before_fix.json"
 
 
 def load(p: Path) -> dict:
@@ -47,8 +50,9 @@ def hits(nl: dict) -> set:
 
 def build_cases() -> list[tuple[str, dict, set, str]]:
     """构造 (用例名, 网表, 期望命中的规则, 说明) 列表。"""
-    base = load(GOLDEN)
+    base = load(GOLDEN_BEFORE_FIX)   # 修正前（含 4 处 error 级错误）
     fixed = load(FIXED)
+    delivered = load(GOLDEN)         # 交付版 examples/（应与 FIXED 等价）
     cases: list[tuple[str, dict, set, str]] = []
 
     # ---------- 基准 ----------
@@ -66,6 +70,11 @@ def build_cases() -> list[tuple[str, dict, set, str]]:
     cases.append((
         "基准·修正后黄金样例", copy.deepcopy(fixed), set(),
         "全部电气错误已修掉，应零 error 命中",
+    ))
+    # 交付版黄金样例（examples/，2026-11-25 起为 v1.1 修正版）：同样应零 error 级命中
+    cases.append((
+        "基准·交付版黄金样例（examples/）", copy.deepcopy(delivered), set(),
+        "examples/netlist_arduino_minimal.json 已替换为 v1.1 修正版，应零 error 命中",
     ))
 
     # ---------- H1 USB 差分对极性接反 ----------
