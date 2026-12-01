@@ -1,0 +1,15 @@
+# KiCad 原理图生成域依赖 —— 按需安装，不在 README 的 5 分钟离线路径上
+#
+# 安装：.venv/Scripts/python -m pip install -r requirements-kicad.txt
+#
+# 用途：scripts/build_pin_map.py、scripts/test_kicad8_pipeline.py
+#      （支线 A 的 json_to_sch.py 交付后也会需要它）
+#
+# ⚠️ 必须锁 0.5.6：该版本输出 KiCad 9 格式（version 20250114），
+#    需经 scripts/kicad8_compat.py 转成 KiCad 8 的 version 20231120
+#    并删除 embedded_fonts 节点，才能被 KiCad 8 载入。
+#    换版本会变更输出结构（风险 R9，见 docs/A1_环境核查报告.md §5.2）。
+#
+# ⚠️ 必须用 KiCad 8 的符号库：D:\KiCad8\share\kicad\symbols
+#    用 KiCad 10 的符号库，即使做了版本转换，KiCad 8 仍会加载失败。
+kicad-sch-api==0.5.6

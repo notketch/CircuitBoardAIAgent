@@ -17,6 +17,11 @@ env/
 # experiments/runs/*.raw.txt
 experiments/*.tmp
 
+# ---- 流水线运行产物 ----
+# runs/<run_id>/ 是每次运行的不可覆盖产物（README §5 约定），不入库。
+# README §2.2 的 ERC-clean 固定件请复制到 runs/ 后再跑，避免污染只读资产目录。
+runs/
+
 # ---- KiCad 备份 ----
 *.kicad_prl
 *-backups/

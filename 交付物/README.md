@@ -1,8 +1,12 @@
-# M1 · M2 · M3 工作产物总索引
+# M1 · M2 · M3 · B1 工作产物总索引
 
-> **快照日期**：2026-11-25 ｜ **状态**：M1/M2 原计划验收项全部达成，M3 主体完成（C5 待本人自测）
+> **快照日期**：2026-11-25（M1/M2/M3）｜ **2026-12-01 新增 B1** ｜ **状态**：M1/M2 原计划验收项全部达成，M3 主体完成（C5 待本人自测），**B1 已完成**
 > **性质**：本目录是交付快照。各文件的规范源在仓库原位目录（`prompts/`、`examples/`、`schema/`、`docs/`、`scripts/`、`experiments/`），
 > 后续如有更新以原位为准；未纳入本快照的大宗数据（571 份 LLM 原始输出等）见文末「未纳入快照的内容」。
+>
+> ⚠️ **数字口径更新（2026-11-27）**：本快照内的 M3 报告与 `circuit_review.md` 仍是 **n=211 / 漏检 23.7%（50/211）** 的旧值；
+> 原位文件（`docs/M3_report.md`、`docs/circuit_review.md`）已重跑交叉分析至 **n=232 / 漏检 24.1%（56/232）**
+> （含 v4 重跑批次）。**写报告、答辩一律以原位文件为准**，勿引用本快照里的 211/23.7%。
 
 ---
 
@@ -11,10 +15,11 @@
 | 里程碑 | 任务 | 状态 | 核心结果 | 报告 |
 |---|---|---|---|---|
 | **M1** | BOM 生成提示词 | ✅ 完成（含 v5 补丁） | 五层漏斗迭代 v1→v4：L3/L4 = **100%**（n=60，6 样例）；M3 反馈后补 v5（datasheet 器件规格约束） | `M1_BOM生成提示词/M1_bom_report.md` |
-| **M2** | 网表 schema + 连接提示词 | ✅ 完成（schema v1.1 + 提示词 v4） | schema v1.0 冻结 → v1.1（纯放宽，向后兼容）；四批 **151 次**真实调用；L5 = 60%（机器口径） | `M2_网表Schema与连接提示词/M2_netlist_report.md` |
+| **M2** | 网表 schema + 连接提示词 | ✅ 完成（schema v1.1 + 提示词 v4） | schema v1.0 冻结 → v1.1（纯放宽，向后兼容）；四批 **211 次**真实调用；L5 = 60%（机器口径） | `M2_网表Schema与连接提示词/M2_netlist_report.md` |
 | **M3** | 电路正确性人工把关 | ✅ 主体完成（C5 待本人） | 交叉分析 n=211，漏检率 **23.7%**（C-Lint 全绿但人工判错 50 份）；黄金样例 **5 处** datasheet 级错误已修正；v4 提示词重跑：C1 漏检率 **100% → 0%** | `M3_电路正确性人工把关/M3_report.md` + `circuit_review.md` |
 | **M4** | 整合流水线 | ⬜ 待开始（等支线 A/B 交付） | 交接材料已就绪（双闸门架构） | 仓库 `docs/M4_handoff.md` |
 | **M5** | 交付整合 | ⬜ 待开始 | 素材已由 M1–M3 备齐 | — |
+| **B1** | DRC/ERC 自动化调研 | ✅ **完成**（2026-12-01） | **ERC≠DRC 已定性**（闭环走 `sch erc`，非 `pcb drc`）；ERC JSON 可机读 + 四个坑 + 退出码三态（0/3/5）；**parity 第二闸门已论证并有可复现原型**（黄金图基线：matched 11 / lost 5 / 误连 0 / 覆盖率 42.6%）；35 类违规三层归属表 | `B1_DRC-ERC自动化调研/drc_notes.md` |
 
 **回归测试**：`scripts/test_hlint.py` 14/14 通过（2026-11-25）。
 **学术诚信**：提示词/schema/脚本为 AI 辅助生成；黄金样例电气正确性对照 datasheet 与 KiCad 8.0.9 核对；实验数据全部来自真实 API 调用，未修改。
@@ -65,25 +70,42 @@
 | | `m3_negative_cases/` | | 6 个负例（验证 H-Lint 能抓住的典型错误） |
 | | `m3_artifacts/` | | 黄金样例修正前后对照（JSON + KiCad ERC 报告 + 导出 SVG） |
 
+### 📁 B1_DRC-ERC自动化调研/ — ERC/DRC 自动化调研（支线 B）
+
+| 文件 | 说明 |
+|---|---|
+| `B1_DRC-ERC自动化调研/drc_notes.md` | **核心交付物**：调研小结八章 —— 结论先行（ERC≠DRC + 双闸门 + 两处自我修正）／CLI 能力清单与边界／CLI 选项矩阵／ERC JSON 结构 + 解析契约 + **四个坑** + `rule_severities` 键名／退出码三态 + 闸门控制流 + **ERC 条数统一口径（112/90/89）**／**35 类违规分类表**（默认级别 + 可否自动修 + 三层归属）／**parity 方案**（五类产出 + 黄金图基线 + 双覆盖率口径 + 负控 + 修正后验收标准）／风险 R1–R8 + 未解决项 U1–U5／给 B2 的接口建议 |
+| `B1_DRC-ERC自动化调研/probe_erc.py` | ERC 行为探针（可复现）：CLI 能力 / JSON 结构 / 退出码 / 四个坑 / 降噪 / 网表导出 |
+| `B1_DRC-ERC自动化调研/parity_probe.py` | **parity 原型**（可复现）：matched / lost / extra-misconnect / extra-geometry / dangling + 双覆盖率口径 |
+| `B1_DRC-ERC自动化调研/probe_report.json` | ERC 探针实测原始数据 |
+| `B1_DRC-ERC自动化调研/parity_report.json` | 黄金原理图 parity 基线实测数据 |
+| `B1_DRC-ERC自动化调研/parity_selftest.json` | **负控自测**：探针不误报失败（100% 覆盖、0 误报） |
+
+> **复现**：`python scripts/probe_erc.py` / `python scripts/parity_probe.py`（只读原理图，不污染仓库）。
+
 ---
 
-## 三、三个最值得在答辩/报告里讲的数字
+## 三、四个最值得在答辩/报告里讲的数字
 
-1. **23.7%**：211 份真实输出中，C-Lint 全绿但人工判错 50 份——**机器校验全过 ≠ 电路正确**，这是 M3 存在的理由。
+1. **24.1%**（原位口径 n=232；本快照内仍是旧的 23.7%/n=211）：真实输出中，C-Lint 全绿但人工判错 56 份——**机器校验全过 ≠ 电路正确**，这是 M3 存在的理由。
 2. **100% → 0%**：v4 提示词（H-Lint 反向约束 + 修正版 few-shot）把 C1 样例的漏检率降到零，双口径全绿；残余漏检全部可溯源到上游 BOM 质量。
 3. **5 处**：人工核对自己写的黄金样例，发现 5 处 datasheet 级错误（FT232RL 配 16MHz 晶振等）——**few-shot 会把示例里的错误一并示范**，这是 v1–v4 从未覆盖的失败维度（F8）。
+4. **89 / 0**：黄金原理图的 **89 条 ERC 违规，0 条是网表语义错**（100% 归生成器布线/缺符号/缺 no_connect）——**只跑 ERC 抓不住真正的电路错误**，这是 B1 论证「必须加 parity 第二闸门」的实证。
 
 ---
 
 ## 四、复现方式
 
 ```bash
-# 环境：Python 3.12+，依赖见 .venv；API key 配置见 .env.example
-pip install -r .venv  # 或: python -m venv .venv && .venv/Scripts/pip install openai jsonschema pyyaml
+# 环境：Python 3.10+（实测 3.11.9 / 3.13.14 均可），依赖见仓库根 requirements.txt
+python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
+# 脚本读的是环境变量，不会自动解析 .env；Git Bash 下用：set -a; . ./.env; set +a
 
-# 1. 校验黄金样例（双闸门全绿）
+# 1. 校验黄金样例（C-Lint 双闸门全绿）
 python scripts/check_netlist.py --json examples/netlist_arduino_minimal.json --bom examples/bom_arduino_minimal.json
-python scripts/hlint.py examples/netlist_arduino_minimal.json
+# H-Lint 单文件：hlint.py 只扫目录里的 *.raw.txt，没有单文件入口 → 复制成 .raw.txt 再扫
+mkdir -p /tmp/hlint_demo && cp examples/netlist_arduino_minimal.json /tmp/hlint_demo/golden.raw.txt
+python scripts/hlint.py --dir /tmp/hlint_demo --out /tmp/hlint_demo/report.csv
 
 # 2. H-Lint 回归测试（14/14）
 python scripts/test_hlint.py
@@ -91,9 +113,11 @@ python scripts/test_hlint.py
 # 3. 重跑 v4 批次（20 次真实调用，约 30 分钟）
 python scripts/eval_netlist.py --version 4 --reps 10 --cases C1,C2 --temperature 0.2
 
-# 4. 交叉分析（n=211 四象限）
+# 4. 交叉分析（样本数随已入库批次增长，引用时须注明快照日期）
 python scripts/m3_cross_analysis.py
 ```
+
+> 完整的 5 分钟离线验收路径见**仓库根 `README.md`** §2（含统一入口 `scripts/main.py` 的 ERC/parity 正负对照）。
 
 ---
 
@@ -116,9 +140,13 @@ python scripts/m3_cross_analysis.py
 
 ### 3. 【中期】M4 整合流水线（等支线 A/B 交付）
 
-- 架构已定稿：**双闸门** `check_netlist.py`（C-Lint）→ `hlint.py`（H-Lint）→ 才进 KiCad ERC（见仓库 `docs/M4_handoff.md`）；
-- **支线 A**：以修正版 `examples/netlist_arduino_minimal.json` 重跑 `json_to_sch.py`（schema v1.1 纯放宽，解析逻辑零改动；注意 FB1 的 `type=INDUCTOR` + `symbol=Device:FerriteBead`）；
-- **支线 B**：H-Lint 失败项可作语义化修正提示喂给 LLM（比 DRC 原始报错有用）；
+- 架构已定稿：**四道闸门** `check_netlist.py`（C-Lint）→ `hlint.py`（H-Lint）→ 生成 `.kicad_sch` → **ERC + parity**（B1 已定，见 `docs/drc_notes.md`）；
+- **支线 A**：以修正版 `examples/netlist_arduino_minimal.json` 重跑 `json_to_sch.py`（schema v1.1 纯放宽，解析逻辑零改动；注意 FB1 的 `type=INDUCTOR` + `symbol=Device:FerriteBead`）。
+  ⚠️ **B1 已定位根因**：生成器对 `net.class ∈ {power, ground}` 的网络**空实现**（5 条网络整网没画 = 41 个连接点）+ **闲置引脚缺 `no_connect`**（31 个位置）= 72 条 `pin_not_connected`。
+  修法：**电源/地改用 `power:` 电源符号 + 局部 label**（`global_label` 已实测失效），并给未声明的闲置脚补 NC 标记；
+- **支线 B**：H-Lint 失败项可作语义化修正提示喂给 LLM（比 ERC 原始报错有用）；
+  **B1 已完成**：`docs/drc_notes.md` 八章成文 + `scripts/probe_erc.py` / `scripts/parity_probe.py` 可复现原型，B2 可直接继承；
+  ⚠️ **B2 开工约束**：黄金样例上闭环会 0 轮结束 → 必须走三段式（ERC-clean 固定件验 PASS / 人工构造错例验修复 / A2 交付后终验）；
 - **支线 C**：`circuit_review.md` §0/§3/§4.3 可直接进最终报告；§6 十二问须本人复核后使用。
 
 ### 4. 【交付前】M5 整合
