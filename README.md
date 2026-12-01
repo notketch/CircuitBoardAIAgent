@@ -56,7 +56,7 @@ PyYAML>=6.0        # 样例定义读取（eval_*.py / analyze_runs.py / topup_ru
 ```
 
 > **为什么只有三个包**：整条离线链路（Tier 0 → 统一入口 → ERC → parity → SVG 导出）实测**只依赖这三个**。
-> 另有两个包仅供 KiCad 域的辅助脚本使用，**不在 README 的 5 分钟路径上**，按需另装：
+> 另有 1 个包（`kicad-sch-api`）仅供 KiCad 域的辅助脚本使用，**不在 README 的 5 分钟路径上**，按需另装：
 >
 > ```bash
 > .venv/Scripts/python -m pip install -r requirements-kicad.txt
