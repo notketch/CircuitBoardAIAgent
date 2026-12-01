@@ -346,7 +346,7 @@ ERC 计数统一口径：裸跑 `112 = 89 error + 23 warning`；补 `.kicad_pro`
 | [`docs/M2_schema_release.md`](docs/M2_schema_release.md) | 发给支线 A/B 的 schema 发布说明 |
 | [`docs/M3_report.md`](docs/M3_report.md) | M3 人工把关报告（交叉分析、v4 重跑、答辩自测题单） |
 | [`docs/circuit_review.md`](docs/circuit_review.md) | **电路正确性核对结论**：黄金样例 5 处修正、五类错误剖析、12 条关键连接「为什么」 |
-| [`docs/drc_notes.md`](docs/drc_notes.md) | 支线 B 调研：ERC≠DRC、CLI 能力、35 类违规、parity 方案 ⚠️ *随支线 B 交付入库，当前仓库内暂无此文件* |
+| `docs/drc_notes.md` | 支线 B 调研：ERC≠DRC、CLI 能力、35 类违规、parity 方案 ⚠️ *随支线 B 交付入库，当前仓库内暂无此文件* |
 | [`docs/A1_环境核查报告.md`](docs/A1_环境核查报告.md) | KiCad 8 安装核查、格式兼容坑、坐标三陷阱 |
 | [`docs/kicad_integration_notes.md`](docs/kicad_integration_notes.md) | 支线 A 技术调研：JSON → 原理图的实现路径 |
 | [`experiments/README.md`](experiments/README.md) | 评测脚本用法、样例定义、故障排除 |
