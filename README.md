@@ -4,19 +4,31 @@
 
 统一入口：`scripts/main.py`（M4 交付的单一 CLI）。
 
-> **当前交付状态（2026-12-01）**
+> **当前交付状态（2026-12-03）**
 >
-> M1–M3 的提示词、schema、双闸门校验器与黄金样例已就绪；M4 的统一入口与 ERC/parity 后段检查已打通并实测通过。
-> **支线 A 的 `scripts/json_to_sch.py` 与支线 B 的 `scripts/drc_loop.py` 尚未交付**，
-> 因此「一句话 → 新原理图」的**自动生成**与 **DRC 自动修复闭环**还未验收。
+> M1–M3 的提示词、schema、双闸门校验器与黄金样例已就绪；M4 的统一入口与 ERC/parity 后段检查已打通并实测通过；
+> **支线 A 的 `scripts/json_to_sch.py` 已交付（A2）** —— 原理图现在**真生成**，不再依赖兜底图。
 >
-> 本仓库当前提供 **两条诚实可跑的路径**：
+> 实测数据（本机跑，非推断）：
 >
-> 1. **离线正对照**：ERC-clean 固定件 + 手写 RC 网表 → 验证统一入口、ERC、parity、SVG 导出全部 PASS；
-> 2. **黄金图负对照**：复现 ERC 89 条与 parity DIFF，证明后段检查能抓住生成器问题。
+> | 验收项 | 结果 |
+> |---|---|
+> | 生成的原理图 ERC | **0 条违规**（退出码 0，且**未抑制任何 ERC 规则**） |
+> | 网表 parity | **PASS：16 nets / 71 引脚级连接点 / 0 差异** |
+> | 幂等性 | 同一输入 → **字节级完全一致** |
+> | 自动化测试 | `test_json_to_sch.py` **12/12**、`test_m4_pipeline.py` **7/7**、`test_hlint.py` **14/14** |
 >
-> 当前用 `--fallback-sch` 只是兜底验证，**不是端到端生成证据**——`summary.json` 会如实标记
-> `schematic_mode=golden-fallback`、`true_end_to_end=false`。
+> **仍未交付**：支线 B 的 `scripts/drc_loop.py`（**DRC 自动修复闭环**尚未验收）——
+> 当前只有**单轮** ERC + parity 检查，没有「发现问题 → 反馈 LLM → 重生成」的自动循环。
+>
+> 本仓库当前提供 **三条诚实可跑的路径**：
+>
+> 1. **真端到端**（推荐）：网表 JSON → 生成原理图 → ERC 0 → parity PASS（`--from-netlist`，无需 API Key）；
+> 2. **离线正对照**：ERC-clean 固定件 + 手写 RC 网表 → 验证统一入口、ERC、parity、SVG 导出全部 PASS；
+> 3. **黄金图负对照**：复现 ERC 89 条与 parity DIFF，证明后段检查能抓住生成器问题。
+>
+> `--fallback-sch` 仍可用于「只验证后段检查」，但它**不是端到端生成证据**——
+> `summary.json` 会如实标记 `schematic_mode=golden-fallback`、`true_end_to_end=false`。
 
 ---
 
@@ -162,17 +174,18 @@ ERC: 89 条；parity: DIFF
 > **没有一条是网表语义错误**——这正是 B1 论证「必须加 parity 第二闸门、不能只靠 ERC」的实证。
 > 详见 `docs/M4_report.md` §3；ERC≠DRC 的术语澄清见 `docs/drc_notes.md`（随支线 B 交付入库）。
 
-### 2.4 Tier 3 · M4 回归测试（< 10 秒）
+### 2.4 Tier 3 · 回归测试（< 15 秒）
 
 ```bash
 .venv/Scripts/python scripts/test_m4_pipeline.py
+.venv/Scripts/python scripts/test_json_to_sch.py
 ```
 
-预期：`Ran 6 tests ... OK`。
+预期：`Ran 7 tests ... OK` 与 `Ran 12 tests ... OK`。
 
 ---
 
-## 3. 自然语言端到端路径（待支线 A 交付后可用）
+## 3. 自然语言端到端路径
 
 ```bash
 set -a; . ./.env; set +a
@@ -184,8 +197,25 @@ set -a; . ./.env; set +a
 流程：BOM v5 → 网表 v4 → C-Lint → H-Lint → `json_to_sch.py` → `drc_loop.py` → KiCad 8 原理图。
 任一网表闸门失败时，失败项会反馈给 LLM，最多重试 3 轮；超限保留全部中间产物并非零退出。
 
-**当前阻塞**：`scripts/json_to_sch.py` 不存在，命令会在原理图阶段以退出码 `3` 明确停下。
-可用 `--fallback-sch` 验证后段，但 `summary.json` 会标记 `schematic_mode=golden-fallback`、`true_end_to_end=false`。
+**✅ 2026-12-03 更新**：`scripts/json_to_sch.py` 已交付（A2），原理图阶段现在**真生成**，
+不再需要 `--fallback-sch`。离线验证（不需要 API Key）：
+
+```bash
+# 从现成网表生成原理图 → ERC 0 条 → parity PASS
+.venv/Scripts/python scripts/main.py \
+  --from-netlist examples/netlist_arduino_minimal.json \
+  --bom examples/bom_arduino_minimal.json \
+  --out runs/offline_e2e
+# 预期：[PASS] 全流程 / ERC: 0 条；parity: PASS
+```
+
+也可以直接调生成器：
+
+```bash
+.venv/Scripts/python scripts/json_to_sch.py \
+  --json examples/netlist_arduino_minimal.json \
+  --out experiments/a2/out/arduino_minimal.kicad_sch --format all
+```
 
 > **API 预算提示**：v4 单次调用 prompt ≈ 87k tokens（few-shot 较大）。
 > 批量前先冒烟 2 次估算；网关并发**不要超过 2**（3 并发实测 21/21 全失败）。
@@ -327,13 +357,14 @@ ERC 计数统一口径：裸跑 `112 = 89 error + 23 warning`；补 `.kicad_pro`
 
 | # | 限制 | 影响 | 状态 |
 |---|---|---|---|
-| L1 | 端到端自动生成未通（`json_to_sch.py` 缺失） | §3 命令停在退出码 3 | 等支线 A（A2） |
+| L1 | ~~端到端自动生成未通~~ | ✅ 已解决：`json_to_sch.py` 已交付，ERC 0 + parity PASS | — |
 | L2 | DRC 自动修复闭环未通（`drc_loop.py` 缺失） | 当前只有单轮 ERC+parity | 等支线 B（B2） |
 | L3 | 任务书写「DRC」，实际 KiCad 的 `drc` 只管 PCB；本项目只产原理图 → 应走 `sch erc` | 术语已澄清 | 见 `docs/drc_notes.md`（随支线 B 入库） |
-| L4 | 黄金原理图 ERC 89 条违规，72+ 条为布线层产物 | 不能宣称「ERC 全绿」 | 需违规分层 |
+| L4 | 黄金原理图 ERC 89 条违规，72+ 条为布线层产物 | 不能宣称「ERC 全绿」 | ✅ 已分层；A2 生成的新图 ERC 0 |
 | L5 | 交叉分析样本数随批次增长（211 → 232） | 引用统计数字须注明快照日期 | 主线待同步 |
-| L6 | 仓库无 git remote | 助教获取代码的方式待定 | 需 M5 配远端或发 zip |
+| L6 | 仓库无 git remote | 助教获取代码的方式待定 | ⚠️ 已建本地 bare 备份 `aiagent-backup.git`；**仍需配线上 remote** |
 | L7 | 课程模板工程代码未到手 | 未能对照模板做能力标注 | 见 `docs/A1_环境核查报告.md` §6.2 |
+| L8 | A2 布局是规则网格（5 列 × 45 mm），未做按网络分组的智能布局 | 元件数上百时连线会变长 | 23 个元件够用；后续可优化 |
 
 ---
 
