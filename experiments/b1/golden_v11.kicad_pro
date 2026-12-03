@@ -1,0 +1,18 @@
+{
+  "board": {},
+  "meta": {
+    "filename": "golden_v11.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {},
+  "pcbnew": {},
+  "schematic": {},
+  "sheets": [],
+  "text_variables": {},
+  "erc": {
+    "rule_severities": {
+      "lib_symbol_issues": "ignore",
+      "pin_not_connected": "error"
+    }
+  }
+}

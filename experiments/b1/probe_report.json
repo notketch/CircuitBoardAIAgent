@@ -1,0 +1,6633 @@
+{
+  "schematic": "C:\\Users\\15224\\Desktop\\人工智能基础\\AIagent作业\\experiments\\m3_artifacts\\golden_v11.kicad_sch",
+  "kicad_cli": "D:\\KiCad8\\bin\\kicad-cli.exe",
+  "bare_no_project": {
+    "exit_code": 0,
+    "report_written": true,
+    "parsed": {
+      "kicad_version": "8.0.9",
+      "coordinate_units": "mm",
+      "total": 112,
+      "by_type": {
+        "pin_not_connected": 72,
+        "lib_symbol_issues": 23,
+        "power_pin_not_driven": 11,
+        "pin_not_driven": 6
+      },
+      "by_severity": {
+        "error": 89,
+        "warning": 23
+      },
+      "violations": [
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol SW1 引脚 2 [2, 无源, 图线]",
+              "uuid": "df01af5d-3c50-48ea-a9a7-39ecb377717f",
+              "pos": {
+                "x": 2.3368,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 1 [VBUS, 电源输出, 图线]",
+              "uuid": "2f064f13-5c39-4b02-9225-114cfc33fe48",
+              "pos": {
+                "x": 2.1082,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 4 [GND, 电源输出, 图线]",
+              "uuid": "c39b724d-ead4-468b-918e-34c68827b316",
+              "pos": {
+                "x": 2.032,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 5 [Shield, 无源, 图线]",
+              "uuid": "118dea68-8bc9-4afb-af61-f053a5559fb4",
+              "pos": {
+                "x": 2.0066,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Switch'",
+          "items": [
+            {
+              "description": "符号 SW1 [SW_Push]",
+              "uuid": "61c525e0-b873-4f13-8588-f90a1cf22b04",
+              "pos": {
+                "x": 2.286,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 27 [PC4, 双向, 图线]",
+              "uuid": "85a7432b-b896-4680-a9a5-06a7016452d5",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2794
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 28 [PC5, 双向, 图线]",
+              "uuid": "891610b2-c05c-41d0-8424-04f60e8ea4ba",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.3048
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C1 引脚 2 [无源, 图线]",
+              "uuid": "3c7efc08-945e-45a5-8787-90cae9eff829",
+              "pos": {
+                "x": 1.27,
+                "y": 0.2921
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol R1 引脚 2 [无源, 图线]",
+              "uuid": "c0b2395f-197b-4ce1-afc4-11edf6e27bd8",
+              "pos": {
+                "x": 1.524,
+                "y": 0.2921
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol R2 引脚 2 [无源, 图线]",
+              "uuid": "07e0b1ad-1304-43a1-9653-8893c9b239e2",
+              "pos": {
+                "x": 1.524,
+                "y": 0.5461
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol LED1 引脚 1 [K, 无源, 图线]",
+              "uuid": "293c2e21-f07a-4cc2-8348-5f492a6628c5",
+              "pos": {
+                "x": 1.7399,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol FB1 引脚 1 [无源, 图线]",
+              "uuid": "b4fb1706-f53a-4de0-bc7e-b4b4fb7a9f72",
+              "pos": {
+                "x": 1.016,
+                "y": 0.7239
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol FB1 引脚 2 [无源, 图线]",
+              "uuid": "dfff3443-669b-4ea4-8092-7ad1bd803c08",
+              "pos": {
+                "x": 1.016,
+                "y": 0.8001
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C3 引脚 1 [无源, 图线]",
+              "uuid": "eccb0ceb-e7aa-4af7-b0c7-03c50947b32c",
+              "pos": {
+                "x": 1.27,
+                "y": 0.7239
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C3 引脚 2 [无源, 图线]",
+              "uuid": "f5406736-44c4-4a79-a101-e1238a5b217e",
+              "pos": {
+                "x": 1.27,
+                "y": 0.8001
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 FB1 [FerriteBead]",
+              "uuid": "b67d8899-fbfb-4c2a-9517-f31667d3e5fe",
+              "pos": {
+                "x": 1.016,
+                "y": 0.762
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C3 [C]",
+              "uuid": "17c2d6a1-17d9-421d-a65d-ef24753304e0",
+              "pos": {
+                "x": 1.27,
+                "y": 0.762
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C6 [C]",
+              "uuid": "2779a290-10fe-433d-803d-8c58653ddf62",
+              "pos": {
+                "x": 1.27,
+                "y": 1.524
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C4 引脚 1 [无源, 图线]",
+              "uuid": "fd133d4a-18c2-4792-bc4a-899dcdb59cd0",
+              "pos": {
+                "x": 1.27,
+                "y": 0.9779
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C4 引脚 2 [无源, 图线]",
+              "uuid": "a793a760-9d99-4769-9d90-729ad1649df2",
+              "pos": {
+                "x": 1.27,
+                "y": 1.0541
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C5 引脚 2 [无源, 图线]",
+              "uuid": "d6f3d9be-b3e1-4e15-817b-9752823f75e4",
+              "pos": {
+                "x": 1.27,
+                "y": 1.3081
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C4 [C]",
+              "uuid": "388f044a-352e-469e-a565-a76924576f9b",
+              "pos": {
+                "x": 1.27,
+                "y": 1.016
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C5 [C]",
+              "uuid": "1a0ea4dd-12d7-41aa-91af-21e2bc846fbb",
+              "pos": {
+                "x": 1.27,
+                "y": 1.27
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C11 引脚 2 [无源, 图线]",
+              "uuid": "28e677fd-d953-49aa-a15a-b60471665f4f",
+              "pos": {
+                "x": 1.27,
+                "y": 2.8321
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C10 引脚 2 [无源, 图线]",
+              "uuid": "6c6e231c-de78-478c-a7bc-02dc950bb37d",
+              "pos": {
+                "x": 1.27,
+                "y": 2.5781
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C12 引脚 1 [无源, 图线]",
+              "uuid": "99cfafc1-35c3-465c-a95a-9e59d94b2d52",
+              "pos": {
+                "x": 1.27,
+                "y": 3.0099
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C12 引脚 2 [无源, 图线]",
+              "uuid": "4d0feb46-7359-4423-b818-a08d761489e2",
+              "pos": {
+                "x": 1.27,
+                "y": 3.0861
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C11 [C]",
+              "uuid": "568873ed-1658-4f9d-bd97-0d3771003a56",
+              "pos": {
+                "x": 1.27,
+                "y": 2.794
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C12 [C]",
+              "uuid": "52c90f17-8852-4a95-91fb-0caa79bb7f30",
+              "pos": {
+                "x": 1.27,
+                "y": 3.048
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C10 引脚 1 [无源, 图线]",
+              "uuid": "9d836f82-3f4f-49cb-8a34-5229a23bf808",
+              "pos": {
+                "x": 1.27,
+                "y": 2.5019
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C9 引脚 1 [无源, 图线]",
+              "uuid": "b058ff13-0a8f-43b9-88de-c708891e3059",
+              "pos": {
+                "x": 1.27,
+                "y": 2.2479
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C9 引脚 2 [无源, 图线]",
+              "uuid": "4420f6be-fa54-4572-a1e2-f591f3ecd040",
+              "pos": {
+                "x": 1.27,
+                "y": 2.3241
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C10 [C]",
+              "uuid": "a184f55f-78b4-41c7-8603-bdf6db46420c",
+              "pos": {
+                "x": 1.27,
+                "y": 2.54
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C9 [C]",
+              "uuid": "1e524470-0111-494b-97cf-eedc25a6b28d",
+              "pos": {
+                "x": 1.27,
+                "y": 2.286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C6 引脚 2 [无源, 图线]",
+              "uuid": "bfe7e142-119c-400d-a02e-3b820f36aeea",
+              "pos": {
+                "x": 1.27,
+                "y": 1.5621
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C7 引脚 2 [无源, 图线]",
+              "uuid": "bb3625f1-d0d0-4b64-a474-1cfb1eb5c702",
+              "pos": {
+                "x": 1.27,
+                "y": 1.8161
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C8 引脚 2 [无源, 图线]",
+              "uuid": "2d5b2523-5bc8-48c9-a26e-269615392045",
+              "pos": {
+                "x": 1.27,
+                "y": 2.0701
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C7 [C]",
+              "uuid": "d8b7b1d2-0005-4435-a8e1-d71a129ff5ff",
+              "pos": {
+                "x": 1.27,
+                "y": 1.778
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C8 [C]",
+              "uuid": "59b5b8d7-6aa1-486d-84fa-a4fbe420bf41",
+              "pos": {
+                "x": 1.27,
+                "y": 2.032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 10 [DCD, 输入, 输入低]",
+              "uuid": "7242f70a-f40d-4d90-bea0-53d33d365bd8",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 12 [CBUS4, 双向, 图线]",
+              "uuid": "62bc2cf6-2329-44fe-ae9b-042fa00bfc63",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 13 [CBUS2, 双向, 图线]",
+              "uuid": "42512b8b-3d80-46c0-a4da-e9f84bd33c84",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.381
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 14 [CBUS3, 双向, 图线]",
+              "uuid": "de4595b9-1342-484b-8509-860329e81b6d",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.4064
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 8 [GND, 电源输入, 图线]",
+              "uuid": "a1bf4883-995b-405a-a31c-a3f4304bd86d",
+              "pos": {
+                "x": 0.254,
+                "y": 0.635
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 8 [GND, 电源输入, 图线]",
+              "uuid": "a1bf4883-995b-405a-a31c-a3f4304bd86d",
+              "pos": {
+                "x": 0.254,
+                "y": 0.635
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 18 [GND, 电源输入, 图线]",
+              "uuid": "53c62fc0-56d0-4f4d-9960-f6310dedd593",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 21 [GND, 电源输入, 图线]",
+              "uuid": "537b4f19-595e-4658-92ec-c26fa5b16da4",
+              "pos": {
+                "x": 0.5588,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 11 [CTS, 输入, 输入低]",
+              "uuid": "aa403494-5051-4357-bc52-56b03b151d3a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1524
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 2 [DTR, 输出, 输出低]",
+              "uuid": "cda03165-0b89-4df4-a9fa-b375d74ae703",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1778
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 22 [CBUS1, 双向, 图线]",
+              "uuid": "4e5e2bab-b771-49b6-a091-ac2587247c5f",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 3 [RTS, 输出, 输出低]",
+              "uuid": "d9735a77-a0a9-4dbb-b7a9-81f207269f26",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 19 [PB5, 双向, 图线]",
+              "uuid": "f88709aa-b013-407b-b42b-1d4784327aae",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0762
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 19 [~{RESET}, 输入, 图线]",
+              "uuid": "330c7462-b5fa-4d9b-9cbe-75cef42446fb",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 20 [AVCC, 电源输入, 图线]",
+              "uuid": "91777f45-dd96-4f6c-a662-0ebc54f72675",
+              "pos": {
+                "x": 0.2794,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 7 [VCC, 电源输入, 图线]",
+              "uuid": "9fe1ccc0-a773-422b-aa02-d9b2f95b4e61",
+              "pos": {
+                "x": 0.254,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 20 [AVCC, 电源输入, 图线]",
+              "uuid": "91777f45-dd96-4f6c-a662-0ebc54f72675",
+              "pos": {
+                "x": 0.2794,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 7 [VCC, 电源输入, 图线]",
+              "uuid": "9fe1ccc0-a773-422b-aa02-d9b2f95b4e61",
+              "pos": {
+                "x": 0.254,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'MCU_Microchip_ATmega'",
+          "items": [
+            {
+              "description": "符号 U1 [ATmega328P-P]",
+              "uuid": "4d97235b-e792-4780-990f-f36561d3a223",
+              "pos": {
+                "x": 0.254,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 20 [VCC, 电源输入, 图线]",
+              "uuid": "b0400527-2576-4d65-af29-66587ae559c1",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 16 [PB2, 双向, 图线]",
+              "uuid": "f38698ad-28a9-4a5e-8966-8166bb48462a",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 17 [PB3, 双向, 图线]",
+              "uuid": "4b5294bc-b52a-403b-aa98-b9ae595e5797",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 18 [PB4, 双向, 图线]",
+              "uuid": "f3680597-acc1-4d22-b33d-4f6061072c4d",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]",
+              "uuid": "b31c6c9a-08b6-4c37-a2e9-d22a0c21fa64",
+              "pos": {
+                "x": 0.4826,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 20 [VCC, 电源输入, 图线]",
+              "uuid": "b0400527-2576-4d65-af29-66587ae559c1",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 17 [3V3OUT, 电源输出, 图线]",
+              "uuid": "8999a6f5-1ac8-485c-84a2-5c419e57d76b",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.0762
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]",
+              "uuid": "b31c6c9a-08b6-4c37-a2e9-d22a0c21fa64",
+              "pos": {
+                "x": 0.4826,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 14 [PB0, 双向, 图线]",
+              "uuid": "c398d3aa-f053-4997-a2ee-b9a05da479a5",
+              "pos": {
+                "x": 0.4064,
+                "y": -0.0508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 15 [PB1, 双向, 图线]",
+              "uuid": "065c2c57-f4e6-4536-b4a6-d3e572b77b13",
+              "pos": {
+                "x": 0.4064,
+                "y": -0.0254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 1 [GND, 电源输入, 图线]",
+              "uuid": "f3da2962-c8df-404c-bfb1-5580bae42a2d",
+              "pos": {
+                "x": 0.762,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C2 引脚 1 [无源, 图线]",
+              "uuid": "d8612eb6-a32d-46bd-8e54-c1d391a44e82",
+              "pos": {
+                "x": 1.27,
+                "y": 0.4699
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C2 引脚 2 [无源, 图线]",
+              "uuid": "507d1519-f254-4638-8afa-cc06ceb0e4a2",
+              "pos": {
+                "x": 1.27,
+                "y": 0.5461
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 1 [GND, 电源输入, 图线]",
+              "uuid": "f3da2962-c8df-404c-bfb1-5580bae42a2d",
+              "pos": {
+                "x": 0.762,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 Y2 [Crystal]",
+              "uuid": "218ed258-d388-4899-8d8e-3ba45f820561",
+              "pos": {
+                "x": 1.016,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C2 [C]",
+              "uuid": "d6a17a69-2174-4975-a835-324849c9e891",
+              "pos": {
+                "x": 1.27,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 23 [PC0, 双向, 图线]",
+              "uuid": "0ca4d2ba-1693-4b6c-9744-6b5e5d21449b",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.1778
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 24 [PC1, 双向, 图线]",
+              "uuid": "3e43d181-1cc2-4ddb-8a3b-55c19231302e",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 25 [PC2, 双向, 图线]",
+              "uuid": "9429f5ec-8a1e-4348-8edd-10b721698463",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 26 [PC3, 双向, 图线]",
+              "uuid": "57db4f77-2459-450a-9a08-971201a5706e",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 26 [TEST, 输入, 图线]",
+              "uuid": "289e3284-b81e-46ac-85c1-893b685a5e76",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 11 [PD5, 双向, 图线]",
+              "uuid": "4b591501-6cca-469d-837d-9e700e6773e4",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 12 [PD6, 双向, 图线]",
+              "uuid": "3870a3ca-bd04-411d-836a-b84ddc404e98",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.5334
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 13 [PD7, 双向, 图线]",
+              "uuid": "b4ffc8fd-4bca-4b21-affa-7f16c856218f",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.5588
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 4 [PD2, 双向, 图线]",
+              "uuid": "c98f5589-aa9e-4627-bdee-86a14413339c",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 5 [PD3, 双向, 图线]",
+              "uuid": "7a54a6b8-1792-43b4-8c9d-cea6b9e6d243",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4572
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 6 [PD4, 双向, 图线]",
+              "uuid": "9b7f624f-2c9b-4c66-9bf1-dc1381b22048",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4826
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 26 [TEST, 输入, 图线]",
+              "uuid": "289e3284-b81e-46ac-85c1-893b685a5e76",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 6 [RI, 输入, 输入低]",
+              "uuid": "c8bf6dd0-1bed-49a6-bdc5-dc474002077a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 9 [DCR, 输入, 输入低]",
+              "uuid": "618cd310-8390-4e81-9796-fdc86ee07dc7",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 3 [VI, 电源输入, 图线]",
+              "uuid": "ba66f4cc-6e6c-4d0a-ace4-c6983c50ba6e",
+              "pos": {
+                "x": 0.6858,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 10 [DCD, 输入, 输入低]",
+              "uuid": "7242f70a-f40d-4d90-bea0-53d33d365bd8",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 11 [CTS, 输入, 输入低]",
+              "uuid": "aa403494-5051-4357-bc52-56b03b151d3a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1524
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 6 [RI, 输入, 输入低]",
+              "uuid": "c8bf6dd0-1bed-49a6-bdc5-dc474002077a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 3 [VI, 电源输入, 图线]",
+              "uuid": "ba66f4cc-6e6c-4d0a-ace4-c6983c50ba6e",
+              "pos": {
+                "x": 0.6858,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 23 [CBUS0, 双向, 图线]",
+              "uuid": "2eb71f0e-341f-420d-b601-f04af736ac2d",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 25 [AGND, 电源输入, 图线]",
+              "uuid": "9f84fb74-7653-421d-a324-fcc585944ebb",
+              "pos": {
+                "x": 0.4572,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 7 [GND, 电源输入, 图线]",
+              "uuid": "cc11ffaa-10ac-4b13-afe6-02632db4c4ae",
+              "pos": {
+                "x": 0.508,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 25 [AGND, 电源输入, 图线]",
+              "uuid": "9f84fb74-7653-421d-a324-fcc585944ebb",
+              "pos": {
+                "x": 0.4572,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 21 [GND, 电源输入, 图线]",
+              "uuid": "537b4f19-595e-4658-92ec-c26fa5b16da4",
+              "pos": {
+                "x": 0.5588,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 18 [GND, 电源输入, 图线]",
+              "uuid": "53c62fc0-56d0-4f4d-9960-f6310dedd593",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 7 [GND, 电源输入, 图线]",
+              "uuid": "cc11ffaa-10ac-4b13-afe6-02632db4c4ae",
+              "pos": {
+                "x": 0.508,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 2 [VO, 电源输出, 图线]",
+              "uuid": "e1978fa7-ec8e-4250-8310-7acb2b516b42",
+              "pos": {
+                "x": 0.8382,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 9 [DCR, 输入, 输入低]",
+              "uuid": "618cd310-8390-4e81-9796-fdc86ee07dc7",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 19 [~{RESET}, 输入, 图线]",
+              "uuid": "330c7462-b5fa-4d9b-9cbe-75cef42446fb",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 Y1 [Crystal]",
+              "uuid": "ce791eae-d301-444c-8dd7-64eff96ccd3e",
+              "pos": {
+                "x": 1.016,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Regulator_Linear'",
+          "items": [
+            {
+              "description": "符号 U3 [AMS1117-3.3]",
+              "uuid": "f1b78d7f-e59e-4b9b-b96a-b6ed56ef6588",
+              "pos": {
+                "x": 0.762,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Interface_USB'",
+          "items": [
+            {
+              "description": "符号 U2 [FT232RL]",
+              "uuid": "95c0e82a-794a-4856-9ab6-46bb30ef9a95",
+              "pos": {
+                "x": 0.508,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C1 引脚 1 [无源, 图线]",
+              "uuid": "69b08e3b-36b3-4730-89fe-c48eac7ce61f",
+              "pos": {
+                "x": 1.27,
+                "y": 0.2159
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Connector'",
+          "items": [
+            {
+              "description": "符号 J1 [USB_B]",
+              "uuid": "d909b154-13c4-40b4-8444-4cd53852bae1",
+              "pos": {
+                "x": 2.032,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 LED1 [LED]",
+              "uuid": "e56f4471-6153-4b47-8802-f2e0a76981a4",
+              "pos": {
+                "x": 1.778,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 C1 [C]",
+              "uuid": "2209f41b-2e68-4f9e-91b2-44728e9f49ba",
+              "pos": {
+                "x": 1.27,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 R1 [R]",
+              "uuid": "829dfffe-a9ef-4243-9694-55f7c0851466",
+              "pos": {
+                "x": 1.524,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "当前配置不包含库 'Device'",
+          "items": [
+            {
+              "description": "符号 R2 [R]",
+              "uuid": "3e7bd422-5186-4c1f-8831-b932faeff6ff",
+              "pos": {
+                "x": 1.524,
+                "y": 0.508
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "with_project": {
+    "exit_code": 0,
+    "report_written": true,
+    "parsed": {
+      "kicad_version": "8.0.9",
+      "coordinate_units": "mm",
+      "total": 90,
+      "by_type": {
+        "pin_not_connected": 72,
+        "power_pin_not_driven": 11,
+        "lib_symbol_issues": 1,
+        "pin_not_driven": 6
+      },
+      "by_severity": {
+        "error": 89,
+        "warning": 1
+      },
+      "violations": [
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol SW1 引脚 2 [2, 无源, 图线]",
+              "uuid": "df01af5d-3c50-48ea-a9a7-39ecb377717f",
+              "pos": {
+                "x": 2.3368,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 1 [VBUS, 电源输出, 图线]",
+              "uuid": "2f064f13-5c39-4b02-9225-114cfc33fe48",
+              "pos": {
+                "x": 2.1082,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 4 [GND, 电源输出, 图线]",
+              "uuid": "c39b724d-ead4-468b-918e-34c68827b316",
+              "pos": {
+                "x": 2.032,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 5 [Shield, 无源, 图线]",
+              "uuid": "118dea68-8bc9-4afb-af61-f053a5559fb4",
+              "pos": {
+                "x": 2.0066,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 27 [PC4, 双向, 图线]",
+              "uuid": "85a7432b-b896-4680-a9a5-06a7016452d5",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2794
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 28 [PC5, 双向, 图线]",
+              "uuid": "891610b2-c05c-41d0-8424-04f60e8ea4ba",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.3048
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C1 引脚 2 [无源, 图线]",
+              "uuid": "3c7efc08-945e-45a5-8787-90cae9eff829",
+              "pos": {
+                "x": 1.27,
+                "y": 0.2921
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol R1 引脚 2 [无源, 图线]",
+              "uuid": "c0b2395f-197b-4ce1-afc4-11edf6e27bd8",
+              "pos": {
+                "x": 1.524,
+                "y": 0.2921
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol R2 引脚 2 [无源, 图线]",
+              "uuid": "07e0b1ad-1304-43a1-9653-8893c9b239e2",
+              "pos": {
+                "x": 1.524,
+                "y": 0.5461
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol LED1 引脚 1 [K, 无源, 图线]",
+              "uuid": "293c2e21-f07a-4cc2-8348-5f492a6628c5",
+              "pos": {
+                "x": 1.7399,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol FB1 引脚 1 [无源, 图线]",
+              "uuid": "b4fb1706-f53a-4de0-bc7e-b4b4fb7a9f72",
+              "pos": {
+                "x": 1.016,
+                "y": 0.7239
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol FB1 引脚 2 [无源, 图线]",
+              "uuid": "dfff3443-669b-4ea4-8092-7ad1bd803c08",
+              "pos": {
+                "x": 1.016,
+                "y": 0.8001
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C3 引脚 1 [无源, 图线]",
+              "uuid": "eccb0ceb-e7aa-4af7-b0c7-03c50947b32c",
+              "pos": {
+                "x": 1.27,
+                "y": 0.7239
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C3 引脚 2 [无源, 图线]",
+              "uuid": "f5406736-44c4-4a79-a101-e1238a5b217e",
+              "pos": {
+                "x": 1.27,
+                "y": 0.8001
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C4 引脚 1 [无源, 图线]",
+              "uuid": "fd133d4a-18c2-4792-bc4a-899dcdb59cd0",
+              "pos": {
+                "x": 1.27,
+                "y": 0.9779
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C4 引脚 2 [无源, 图线]",
+              "uuid": "a793a760-9d99-4769-9d90-729ad1649df2",
+              "pos": {
+                "x": 1.27,
+                "y": 1.0541
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C5 引脚 2 [无源, 图线]",
+              "uuid": "d6f3d9be-b3e1-4e15-817b-9752823f75e4",
+              "pos": {
+                "x": 1.27,
+                "y": 1.3081
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C6 引脚 2 [无源, 图线]",
+              "uuid": "bfe7e142-119c-400d-a02e-3b820f36aeea",
+              "pos": {
+                "x": 1.27,
+                "y": 1.5621
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C7 引脚 2 [无源, 图线]",
+              "uuid": "bb3625f1-d0d0-4b64-a474-1cfb1eb5c702",
+              "pos": {
+                "x": 1.27,
+                "y": 1.8161
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C8 引脚 2 [无源, 图线]",
+              "uuid": "2d5b2523-5bc8-48c9-a26e-269615392045",
+              "pos": {
+                "x": 1.27,
+                "y": 2.0701
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C11 引脚 2 [无源, 图线]",
+              "uuid": "28e677fd-d953-49aa-a15a-b60471665f4f",
+              "pos": {
+                "x": 1.27,
+                "y": 2.8321
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C10 引脚 2 [无源, 图线]",
+              "uuid": "6c6e231c-de78-478c-a7bc-02dc950bb37d",
+              "pos": {
+                "x": 1.27,
+                "y": 2.5781
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C12 引脚 1 [无源, 图线]",
+              "uuid": "99cfafc1-35c3-465c-a95a-9e59d94b2d52",
+              "pos": {
+                "x": 1.27,
+                "y": 3.0099
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C12 引脚 2 [无源, 图线]",
+              "uuid": "4d0feb46-7359-4423-b818-a08d761489e2",
+              "pos": {
+                "x": 1.27,
+                "y": 3.0861
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C10 引脚 1 [无源, 图线]",
+              "uuid": "9d836f82-3f4f-49cb-8a34-5229a23bf808",
+              "pos": {
+                "x": 1.27,
+                "y": 2.5019
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C9 引脚 1 [无源, 图线]",
+              "uuid": "b058ff13-0a8f-43b9-88de-c708891e3059",
+              "pos": {
+                "x": 1.27,
+                "y": 2.2479
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C9 引脚 2 [无源, 图线]",
+              "uuid": "4420f6be-fa54-4572-a1e2-f591f3ecd040",
+              "pos": {
+                "x": 1.27,
+                "y": 2.3241
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 10 [DCD, 输入, 输入低]",
+              "uuid": "7242f70a-f40d-4d90-bea0-53d33d365bd8",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 12 [CBUS4, 双向, 图线]",
+              "uuid": "62bc2cf6-2329-44fe-ae9b-042fa00bfc63",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 13 [CBUS2, 双向, 图线]",
+              "uuid": "42512b8b-3d80-46c0-a4da-e9f84bd33c84",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.381
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 14 [CBUS3, 双向, 图线]",
+              "uuid": "de4595b9-1342-484b-8509-860329e81b6d",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.4064
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 8 [GND, 电源输入, 图线]",
+              "uuid": "a1bf4883-995b-405a-a31c-a3f4304bd86d",
+              "pos": {
+                "x": 0.254,
+                "y": 0.635
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 8 [GND, 电源输入, 图线]",
+              "uuid": "a1bf4883-995b-405a-a31c-a3f4304bd86d",
+              "pos": {
+                "x": 0.254,
+                "y": 0.635
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 18 [GND, 电源输入, 图线]",
+              "uuid": "53c62fc0-56d0-4f4d-9960-f6310dedd593",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 21 [GND, 电源输入, 图线]",
+              "uuid": "537b4f19-595e-4658-92ec-c26fa5b16da4",
+              "pos": {
+                "x": 0.5588,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 11 [CTS, 输入, 输入低]",
+              "uuid": "aa403494-5051-4357-bc52-56b03b151d3a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1524
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 2 [DTR, 输出, 输出低]",
+              "uuid": "cda03165-0b89-4df4-a9fa-b375d74ae703",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1778
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 22 [CBUS1, 双向, 图线]",
+              "uuid": "4e5e2bab-b771-49b6-a091-ac2587247c5f",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 3 [RTS, 输出, 输出低]",
+              "uuid": "d9735a77-a0a9-4dbb-b7a9-81f207269f26",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 19 [PB5, 双向, 图线]",
+              "uuid": "f88709aa-b013-407b-b42b-1d4784327aae",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0762
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 19 [~{RESET}, 输入, 图线]",
+              "uuid": "330c7462-b5fa-4d9b-9cbe-75cef42446fb",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 20 [AVCC, 电源输入, 图线]",
+              "uuid": "91777f45-dd96-4f6c-a662-0ebc54f72675",
+              "pos": {
+                "x": 0.2794,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 7 [VCC, 电源输入, 图线]",
+              "uuid": "9fe1ccc0-a773-422b-aa02-d9b2f95b4e61",
+              "pos": {
+                "x": 0.254,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 20 [AVCC, 电源输入, 图线]",
+              "uuid": "91777f45-dd96-4f6c-a662-0ebc54f72675",
+              "pos": {
+                "x": 0.2794,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 7 [VCC, 电源输入, 图线]",
+              "uuid": "9fe1ccc0-a773-422b-aa02-d9b2f95b4e61",
+              "pos": {
+                "x": 0.254,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "符号 'ATmega328P-P' 在库 'MCU_Microchip_ATmega' 中已被更改",
+          "items": [
+            {
+              "description": "符号 U1 [ATmega328P-P]",
+              "uuid": "4d97235b-e792-4780-990f-f36561d3a223",
+              "pos": {
+                "x": 0.254,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 20 [VCC, 电源输入, 图线]",
+              "uuid": "b0400527-2576-4d65-af29-66587ae559c1",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 16 [PB2, 双向, 图线]",
+              "uuid": "f38698ad-28a9-4a5e-8966-8166bb48462a",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 17 [PB3, 双向, 图线]",
+              "uuid": "4b5294bc-b52a-403b-aa98-b9ae595e5797",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 18 [PB4, 双向, 图线]",
+              "uuid": "f3680597-acc1-4d22-b33d-4f6061072c4d",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]",
+              "uuid": "b31c6c9a-08b6-4c37-a2e9-d22a0c21fa64",
+              "pos": {
+                "x": 0.4826,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 20 [VCC, 电源输入, 图线]",
+              "uuid": "b0400527-2576-4d65-af29-66587ae559c1",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 17 [3V3OUT, 电源输出, 图线]",
+              "uuid": "8999a6f5-1ac8-485c-84a2-5c419e57d76b",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.0762
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]",
+              "uuid": "b31c6c9a-08b6-4c37-a2e9-d22a0c21fa64",
+              "pos": {
+                "x": 0.4826,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 14 [PB0, 双向, 图线]",
+              "uuid": "c398d3aa-f053-4997-a2ee-b9a05da479a5",
+              "pos": {
+                "x": 0.4064,
+                "y": -0.0508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 15 [PB1, 双向, 图线]",
+              "uuid": "065c2c57-f4e6-4536-b4a6-d3e572b77b13",
+              "pos": {
+                "x": 0.4064,
+                "y": -0.0254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 1 [GND, 电源输入, 图线]",
+              "uuid": "f3da2962-c8df-404c-bfb1-5580bae42a2d",
+              "pos": {
+                "x": 0.762,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C2 引脚 1 [无源, 图线]",
+              "uuid": "d8612eb6-a32d-46bd-8e54-c1d391a44e82",
+              "pos": {
+                "x": 1.27,
+                "y": 0.4699
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C2 引脚 2 [无源, 图线]",
+              "uuid": "507d1519-f254-4638-8afa-cc06ceb0e4a2",
+              "pos": {
+                "x": 1.27,
+                "y": 0.5461
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 1 [GND, 电源输入, 图线]",
+              "uuid": "f3da2962-c8df-404c-bfb1-5580bae42a2d",
+              "pos": {
+                "x": 0.762,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 23 [PC0, 双向, 图线]",
+              "uuid": "0ca4d2ba-1693-4b6c-9744-6b5e5d21449b",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.1778
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 24 [PC1, 双向, 图线]",
+              "uuid": "3e43d181-1cc2-4ddb-8a3b-55c19231302e",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 25 [PC2, 双向, 图线]",
+              "uuid": "9429f5ec-8a1e-4348-8edd-10b721698463",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 26 [PC3, 双向, 图线]",
+              "uuid": "57db4f77-2459-450a-9a08-971201a5706e",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 26 [TEST, 输入, 图线]",
+              "uuid": "289e3284-b81e-46ac-85c1-893b685a5e76",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 11 [PD5, 双向, 图线]",
+              "uuid": "4b591501-6cca-469d-837d-9e700e6773e4",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 12 [PD6, 双向, 图线]",
+              "uuid": "3870a3ca-bd04-411d-836a-b84ddc404e98",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.5334
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 13 [PD7, 双向, 图线]",
+              "uuid": "b4ffc8fd-4bca-4b21-affa-7f16c856218f",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.5588
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 4 [PD2, 双向, 图线]",
+              "uuid": "c98f5589-aa9e-4627-bdee-86a14413339c",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 5 [PD3, 双向, 图线]",
+              "uuid": "7a54a6b8-1792-43b4-8c9d-cea6b9e6d243",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4572
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 6 [PD4, 双向, 图线]",
+              "uuid": "9b7f624f-2c9b-4c66-9bf1-dc1381b22048",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4826
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 26 [TEST, 输入, 图线]",
+              "uuid": "289e3284-b81e-46ac-85c1-893b685a5e76",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 6 [RI, 输入, 输入低]",
+              "uuid": "c8bf6dd0-1bed-49a6-bdc5-dc474002077a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 9 [DCR, 输入, 输入低]",
+              "uuid": "618cd310-8390-4e81-9796-fdc86ee07dc7",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 3 [VI, 电源输入, 图线]",
+              "uuid": "ba66f4cc-6e6c-4d0a-ace4-c6983c50ba6e",
+              "pos": {
+                "x": 0.6858,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 10 [DCD, 输入, 输入低]",
+              "uuid": "7242f70a-f40d-4d90-bea0-53d33d365bd8",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 11 [CTS, 输入, 输入低]",
+              "uuid": "aa403494-5051-4357-bc52-56b03b151d3a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1524
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 6 [RI, 输入, 输入低]",
+              "uuid": "c8bf6dd0-1bed-49a6-bdc5-dc474002077a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 3 [VI, 电源输入, 图线]",
+              "uuid": "ba66f4cc-6e6c-4d0a-ace4-c6983c50ba6e",
+              "pos": {
+                "x": 0.6858,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 23 [CBUS0, 双向, 图线]",
+              "uuid": "2eb71f0e-341f-420d-b601-f04af736ac2d",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 25 [AGND, 电源输入, 图线]",
+              "uuid": "9f84fb74-7653-421d-a324-fcc585944ebb",
+              "pos": {
+                "x": 0.4572,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 7 [GND, 电源输入, 图线]",
+              "uuid": "cc11ffaa-10ac-4b13-afe6-02632db4c4ae",
+              "pos": {
+                "x": 0.508,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 25 [AGND, 电源输入, 图线]",
+              "uuid": "9f84fb74-7653-421d-a324-fcc585944ebb",
+              "pos": {
+                "x": 0.4572,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 21 [GND, 电源输入, 图线]",
+              "uuid": "537b4f19-595e-4658-92ec-c26fa5b16da4",
+              "pos": {
+                "x": 0.5588,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 18 [GND, 电源输入, 图线]",
+              "uuid": "53c62fc0-56d0-4f4d-9960-f6310dedd593",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 7 [GND, 电源输入, 图线]",
+              "uuid": "cc11ffaa-10ac-4b13-afe6-02632db4c4ae",
+              "pos": {
+                "x": 0.508,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 2 [VO, 电源输出, 图线]",
+              "uuid": "e1978fa7-ec8e-4250-8310-7acb2b516b42",
+              "pos": {
+                "x": 0.8382,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C1 引脚 1 [无源, 图线]",
+              "uuid": "69b08e3b-36b3-4730-89fe-c48eac7ce61f",
+              "pos": {
+                "x": 1.27,
+                "y": 0.2159
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 9 [DCR, 输入, 输入低]",
+              "uuid": "618cd310-8390-4e81-9796-fdc86ee07dc7",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 19 [~{RESET}, 输入, 图线]",
+              "uuid": "330c7462-b5fa-4d9b-9cbe-75cef42446fb",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.254
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "rpt_first_lines": [
+      "ERC 报告 (2026-12-01T16:37:55+0800, UTF8 编码)",
+      "",
+      "***** 图纸 /",
+      "[pin_not_connected]: 引脚未连接",
+      "    ; error",
+      "    @(233.6800 mm, 25.4000 mm): Symbol SW1 引脚 2 [2, 无源, 图线]",
+      "[pin_not_connected]: 引脚未连接",
+      "    ; error"
+    ]
+  },
+  "exit_codes": {
+    "with_exit_code_flag": 5,
+    "without_exit_code_flag": 0,
+    "missing_file": 3
+  },
+  "severity_filter": {
+    "exit_code": 0,
+    "console_summary": "发现 89 条违规项",
+    "parsed": {
+      "kicad_version": "8.0.9",
+      "coordinate_units": "mm",
+      "total": 90,
+      "by_type": {
+        "pin_not_connected": 72,
+        "power_pin_not_driven": 11,
+        "lib_symbol_issues": 1,
+        "pin_not_driven": 6
+      },
+      "by_severity": {
+        "error": 89,
+        "warning": 1
+      },
+      "violations": [
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol SW1 引脚 2 [2, 无源, 图线]",
+              "uuid": "df01af5d-3c50-48ea-a9a7-39ecb377717f",
+              "pos": {
+                "x": 2.3368,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 1 [VBUS, 电源输出, 图线]",
+              "uuid": "2f064f13-5c39-4b02-9225-114cfc33fe48",
+              "pos": {
+                "x": 2.1082,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 4 [GND, 电源输出, 图线]",
+              "uuid": "c39b724d-ead4-468b-918e-34c68827b316",
+              "pos": {
+                "x": 2.032,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol J1 引脚 5 [Shield, 无源, 图线]",
+              "uuid": "118dea68-8bc9-4afb-af61-f053a5559fb4",
+              "pos": {
+                "x": 2.0066,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 27 [PC4, 双向, 图线]",
+              "uuid": "85a7432b-b896-4680-a9a5-06a7016452d5",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2794
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 28 [PC5, 双向, 图线]",
+              "uuid": "891610b2-c05c-41d0-8424-04f60e8ea4ba",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.3048
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C1 引脚 2 [无源, 图线]",
+              "uuid": "3c7efc08-945e-45a5-8787-90cae9eff829",
+              "pos": {
+                "x": 1.27,
+                "y": 0.2921
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol R1 引脚 2 [无源, 图线]",
+              "uuid": "c0b2395f-197b-4ce1-afc4-11edf6e27bd8",
+              "pos": {
+                "x": 1.524,
+                "y": 0.2921
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol R2 引脚 2 [无源, 图线]",
+              "uuid": "07e0b1ad-1304-43a1-9653-8893c9b239e2",
+              "pos": {
+                "x": 1.524,
+                "y": 0.5461
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol LED1 引脚 1 [K, 无源, 图线]",
+              "uuid": "293c2e21-f07a-4cc2-8348-5f492a6628c5",
+              "pos": {
+                "x": 1.7399,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol FB1 引脚 1 [无源, 图线]",
+              "uuid": "b4fb1706-f53a-4de0-bc7e-b4b4fb7a9f72",
+              "pos": {
+                "x": 1.016,
+                "y": 0.7239
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol FB1 引脚 2 [无源, 图线]",
+              "uuid": "dfff3443-669b-4ea4-8092-7ad1bd803c08",
+              "pos": {
+                "x": 1.016,
+                "y": 0.8001
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C3 引脚 1 [无源, 图线]",
+              "uuid": "eccb0ceb-e7aa-4af7-b0c7-03c50947b32c",
+              "pos": {
+                "x": 1.27,
+                "y": 0.7239
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C3 引脚 2 [无源, 图线]",
+              "uuid": "f5406736-44c4-4a79-a101-e1238a5b217e",
+              "pos": {
+                "x": 1.27,
+                "y": 0.8001
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C4 引脚 1 [无源, 图线]",
+              "uuid": "fd133d4a-18c2-4792-bc4a-899dcdb59cd0",
+              "pos": {
+                "x": 1.27,
+                "y": 0.9779
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C4 引脚 2 [无源, 图线]",
+              "uuid": "a793a760-9d99-4769-9d90-729ad1649df2",
+              "pos": {
+                "x": 1.27,
+                "y": 1.0541
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C5 引脚 2 [无源, 图线]",
+              "uuid": "d6f3d9be-b3e1-4e15-817b-9752823f75e4",
+              "pos": {
+                "x": 1.27,
+                "y": 1.3081
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C6 引脚 2 [无源, 图线]",
+              "uuid": "bfe7e142-119c-400d-a02e-3b820f36aeea",
+              "pos": {
+                "x": 1.27,
+                "y": 1.5621
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C7 引脚 2 [无源, 图线]",
+              "uuid": "bb3625f1-d0d0-4b64-a474-1cfb1eb5c702",
+              "pos": {
+                "x": 1.27,
+                "y": 1.8161
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C8 引脚 2 [无源, 图线]",
+              "uuid": "2d5b2523-5bc8-48c9-a26e-269615392045",
+              "pos": {
+                "x": 1.27,
+                "y": 2.0701
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C11 引脚 2 [无源, 图线]",
+              "uuid": "28e677fd-d953-49aa-a15a-b60471665f4f",
+              "pos": {
+                "x": 1.27,
+                "y": 2.8321
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C10 引脚 2 [无源, 图线]",
+              "uuid": "6c6e231c-de78-478c-a7bc-02dc950bb37d",
+              "pos": {
+                "x": 1.27,
+                "y": 2.5781
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C12 引脚 1 [无源, 图线]",
+              "uuid": "99cfafc1-35c3-465c-a95a-9e59d94b2d52",
+              "pos": {
+                "x": 1.27,
+                "y": 3.0099
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C12 引脚 2 [无源, 图线]",
+              "uuid": "4d0feb46-7359-4423-b818-a08d761489e2",
+              "pos": {
+                "x": 1.27,
+                "y": 3.0861
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C10 引脚 1 [无源, 图线]",
+              "uuid": "9d836f82-3f4f-49cb-8a34-5229a23bf808",
+              "pos": {
+                "x": 1.27,
+                "y": 2.5019
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C9 引脚 1 [无源, 图线]",
+              "uuid": "b058ff13-0a8f-43b9-88de-c708891e3059",
+              "pos": {
+                "x": 1.27,
+                "y": 2.2479
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C9 引脚 2 [无源, 图线]",
+              "uuid": "4420f6be-fa54-4572-a1e2-f591f3ecd040",
+              "pos": {
+                "x": 1.27,
+                "y": 2.3241
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 10 [DCD, 输入, 输入低]",
+              "uuid": "7242f70a-f40d-4d90-bea0-53d33d365bd8",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 12 [CBUS4, 双向, 图线]",
+              "uuid": "62bc2cf6-2329-44fe-ae9b-042fa00bfc63",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 13 [CBUS2, 双向, 图线]",
+              "uuid": "42512b8b-3d80-46c0-a4da-e9f84bd33c84",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.381
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 14 [CBUS3, 双向, 图线]",
+              "uuid": "de4595b9-1342-484b-8509-860329e81b6d",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.4064
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 8 [GND, 电源输入, 图线]",
+              "uuid": "a1bf4883-995b-405a-a31c-a3f4304bd86d",
+              "pos": {
+                "x": 0.254,
+                "y": 0.635
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 8 [GND, 电源输入, 图线]",
+              "uuid": "a1bf4883-995b-405a-a31c-a3f4304bd86d",
+              "pos": {
+                "x": 0.254,
+                "y": 0.635
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 18 [GND, 电源输入, 图线]",
+              "uuid": "53c62fc0-56d0-4f4d-9960-f6310dedd593",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 21 [GND, 电源输入, 图线]",
+              "uuid": "537b4f19-595e-4658-92ec-c26fa5b16da4",
+              "pos": {
+                "x": 0.5588,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 11 [CTS, 输入, 输入低]",
+              "uuid": "aa403494-5051-4357-bc52-56b03b151d3a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1524
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 2 [DTR, 输出, 输出低]",
+              "uuid": "cda03165-0b89-4df4-a9fa-b375d74ae703",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1778
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 22 [CBUS1, 双向, 图线]",
+              "uuid": "4e5e2bab-b771-49b6-a091-ac2587247c5f",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.3556
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 3 [RTS, 输出, 输出低]",
+              "uuid": "d9735a77-a0a9-4dbb-b7a9-81f207269f26",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 19 [PB5, 双向, 图线]",
+              "uuid": "f88709aa-b013-407b-b42b-1d4784327aae",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0762
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 19 [~{RESET}, 输入, 图线]",
+              "uuid": "330c7462-b5fa-4d9b-9cbe-75cef42446fb",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 20 [AVCC, 电源输入, 图线]",
+              "uuid": "91777f45-dd96-4f6c-a662-0ebc54f72675",
+              "pos": {
+                "x": 0.2794,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 7 [VCC, 电源输入, 图线]",
+              "uuid": "9fe1ccc0-a773-422b-aa02-d9b2f95b4e61",
+              "pos": {
+                "x": 0.254,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 20 [AVCC, 电源输入, 图线]",
+              "uuid": "91777f45-dd96-4f6c-a662-0ebc54f72675",
+              "pos": {
+                "x": 0.2794,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 7 [VCC, 电源输入, 图线]",
+              "uuid": "9fe1ccc0-a773-422b-aa02-d9b2f95b4e61",
+              "pos": {
+                "x": 0.254,
+                "y": -0.127
+              }
+            }
+          ]
+        },
+        {
+          "type": "lib_symbol_issues",
+          "severity": "warning",
+          "description": "符号 'ATmega328P-P' 在库 'MCU_Microchip_ATmega' 中已被更改",
+          "items": [
+            {
+              "description": "符号 U1 [ATmega328P-P]",
+              "uuid": "4d97235b-e792-4780-990f-f36561d3a223",
+              "pos": {
+                "x": 0.254,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 20 [VCC, 电源输入, 图线]",
+              "uuid": "b0400527-2576-4d65-af29-66587ae559c1",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 16 [PB2, 双向, 图线]",
+              "uuid": "f38698ad-28a9-4a5e-8966-8166bb48462a",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 17 [PB3, 双向, 图线]",
+              "uuid": "4b5294bc-b52a-403b-aa98-b9ae595e5797",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 18 [PB4, 双向, 图线]",
+              "uuid": "f3680597-acc1-4d22-b33d-4f6061072c4d",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.0508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]",
+              "uuid": "b31c6c9a-08b6-4c37-a2e9-d22a0c21fa64",
+              "pos": {
+                "x": 0.4826,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 20 [VCC, 电源输入, 图线]",
+              "uuid": "b0400527-2576-4d65-af29-66587ae559c1",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 17 [3V3OUT, 电源输出, 图线]",
+              "uuid": "8999a6f5-1ac8-485c-84a2-5c419e57d76b",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.0762
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]",
+              "uuid": "b31c6c9a-08b6-4c37-a2e9-d22a0c21fa64",
+              "pos": {
+                "x": 0.4826,
+                "y": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 14 [PB0, 双向, 图线]",
+              "uuid": "c398d3aa-f053-4997-a2ee-b9a05da479a5",
+              "pos": {
+                "x": 0.4064,
+                "y": -0.0508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 15 [PB1, 双向, 图线]",
+              "uuid": "065c2c57-f4e6-4536-b4a6-d3e572b77b13",
+              "pos": {
+                "x": 0.4064,
+                "y": -0.0254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 1 [GND, 电源输入, 图线]",
+              "uuid": "f3da2962-c8df-404c-bfb1-5580bae42a2d",
+              "pos": {
+                "x": 0.762,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C2 引脚 1 [无源, 图线]",
+              "uuid": "d8612eb6-a32d-46bd-8e54-c1d391a44e82",
+              "pos": {
+                "x": 1.27,
+                "y": 0.4699
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C2 引脚 2 [无源, 图线]",
+              "uuid": "507d1519-f254-4638-8afa-cc06ceb0e4a2",
+              "pos": {
+                "x": 1.27,
+                "y": 0.5461
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 1 [GND, 电源输入, 图线]",
+              "uuid": "f3da2962-c8df-404c-bfb1-5580bae42a2d",
+              "pos": {
+                "x": 0.762,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 23 [PC0, 双向, 图线]",
+              "uuid": "0ca4d2ba-1693-4b6c-9744-6b5e5d21449b",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.1778
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 24 [PC1, 双向, 图线]",
+              "uuid": "3e43d181-1cc2-4ddb-8a3b-55c19231302e",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 25 [PC2, 双向, 图线]",
+              "uuid": "9429f5ec-8a1e-4348-8edd-10b721698463",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 26 [PC3, 双向, 图线]",
+              "uuid": "57db4f77-2459-450a-9a08-971201a5706e",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 26 [TEST, 输入, 图线]",
+              "uuid": "289e3284-b81e-46ac-85c1-893b685a5e76",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 11 [PD5, 双向, 图线]",
+              "uuid": "4b591501-6cca-469d-837d-9e700e6773e4",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 12 [PD6, 双向, 图线]",
+              "uuid": "3870a3ca-bd04-411d-836a-b84ddc404e98",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.5334
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 13 [PD7, 双向, 图线]",
+              "uuid": "b4ffc8fd-4bca-4b21-affa-7f16c856218f",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.5588
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 4 [PD2, 双向, 图线]",
+              "uuid": "c98f5589-aa9e-4627-bdee-86a14413339c",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 5 [PD3, 双向, 图线]",
+              "uuid": "7a54a6b8-1792-43b4-8c9d-cea6b9e6d243",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4572
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U1 引脚 6 [PD4, 双向, 图线]",
+              "uuid": "9b7f624f-2c9b-4c66-9bf1-dc1381b22048",
+              "pos": {
+                "x": 0.4064,
+                "y": 0.4826
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 26 [TEST, 输入, 图线]",
+              "uuid": "289e3284-b81e-46ac-85c1-893b685a5e76",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.4318
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 6 [RI, 输入, 输入低]",
+              "uuid": "c8bf6dd0-1bed-49a6-bdc5-dc474002077a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 9 [DCR, 输入, 输入低]",
+              "uuid": "618cd310-8390-4e81-9796-fdc86ee07dc7",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 3 [VI, 电源输入, 图线]",
+              "uuid": "ba66f4cc-6e6c-4d0a-ace4-c6983c50ba6e",
+              "pos": {
+                "x": 0.6858,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 10 [DCD, 输入, 输入低]",
+              "uuid": "7242f70a-f40d-4d90-bea0-53d33d365bd8",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2286
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 11 [CTS, 输入, 输入低]",
+              "uuid": "aa403494-5051-4357-bc52-56b03b151d3a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.1524
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 6 [RI, 输入, 输入低]",
+              "uuid": "c8bf6dd0-1bed-49a6-bdc5-dc474002077a",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 3 [VI, 电源输入, 图线]",
+              "uuid": "ba66f4cc-6e6c-4d0a-ace4-c6983c50ba6e",
+              "pos": {
+                "x": 0.6858,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 23 [CBUS0, 双向, 图线]",
+              "uuid": "2eb71f0e-341f-420d-b601-f04af736ac2d",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.3302
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 25 [AGND, 电源输入, 图线]",
+              "uuid": "9f84fb74-7653-421d-a324-fcc585944ebb",
+              "pos": {
+                "x": 0.4572,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 7 [GND, 电源输入, 图线]",
+              "uuid": "cc11ffaa-10ac-4b13-afe6-02632db4c4ae",
+              "pos": {
+                "x": 0.508,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 25 [AGND, 电源输入, 图线]",
+              "uuid": "9f84fb74-7653-421d-a324-fcc585944ebb",
+              "pos": {
+                "x": 0.4572,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 21 [GND, 电源输入, 图线]",
+              "uuid": "537b4f19-595e-4658-92ec-c26fa5b16da4",
+              "pos": {
+                "x": 0.5588,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 18 [GND, 电源输入, 图线]",
+              "uuid": "53c62fc0-56d0-4f4d-9960-f6310dedd593",
+              "pos": {
+                "x": 0.5334,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "power_pin_not_driven",
+          "severity": "error",
+          "description": "输入电源引脚不受任何输出电源引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 7 [GND, 电源输入, 图线]",
+              "uuid": "cc11ffaa-10ac-4b13-afe6-02632db4c4ae",
+              "pos": {
+                "x": 0.508,
+                "y": 0.508
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol U3 引脚 2 [VO, 电源输出, 图线]",
+              "uuid": "e1978fa7-ec8e-4250-8310-7acb2b516b42",
+              "pos": {
+                "x": 0.8382,
+                "y": 0.254
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_connected",
+          "severity": "error",
+          "description": "引脚未连接",
+          "items": [
+            {
+              "description": "Symbol C1 引脚 1 [无源, 图线]",
+              "uuid": "69b08e3b-36b3-4730-89fe-c48eac7ce61f",
+              "pos": {
+                "x": 1.27,
+                "y": 0.2159
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 9 [DCR, 输入, 输入低]",
+              "uuid": "618cd310-8390-4e81-9796-fdc86ee07dc7",
+              "pos": {
+                "x": 0.7112,
+                "y": 0.2032
+              }
+            }
+          ]
+        },
+        {
+          "type": "pin_not_driven",
+          "severity": "error",
+          "description": "输入引脚不受任何输出引脚驱动",
+          "items": [
+            {
+              "description": "Symbol U2 引脚 19 [~{RESET}, 输入, 图线]",
+              "uuid": "330c7462-b5fa-4d9b-9cbe-75cef42446fb",
+              "pos": {
+                "x": 0.3048,
+                "y": 0.254
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rule_severities": {
+    "kicad_version": "8.0.9",
+    "coordinate_units": "mm",
+    "total": 89,
+    "by_type": {
+      "pin_not_connected": 72,
+      "power_pin_not_driven": 11,
+      "pin_not_driven": 6
+    },
+    "by_severity": {
+      "error": 89
+    },
+    "violations": [
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol SW1 引脚 2 [2, 无源, 图线]",
+            "uuid": "df01af5d-3c50-48ea-a9a7-39ecb377717f",
+            "pos": {
+              "x": 2.3368,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol J1 引脚 1 [VBUS, 电源输出, 图线]",
+            "uuid": "2f064f13-5c39-4b02-9225-114cfc33fe48",
+            "pos": {
+              "x": 2.1082,
+              "y": 0.2032
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol J1 引脚 4 [GND, 电源输出, 图线]",
+            "uuid": "c39b724d-ead4-468b-918e-34c68827b316",
+            "pos": {
+              "x": 2.032,
+              "y": 0.3556
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol J1 引脚 5 [Shield, 无源, 图线]",
+            "uuid": "118dea68-8bc9-4afb-af61-f053a5559fb4",
+            "pos": {
+              "x": 2.0066,
+              "y": 0.3556
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 27 [PC4, 双向, 图线]",
+            "uuid": "85a7432b-b896-4680-a9a5-06a7016452d5",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.2794
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 28 [PC5, 双向, 图线]",
+            "uuid": "891610b2-c05c-41d0-8424-04f60e8ea4ba",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.3048
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C1 引脚 2 [无源, 图线]",
+            "uuid": "3c7efc08-945e-45a5-8787-90cae9eff829",
+            "pos": {
+              "x": 1.27,
+              "y": 0.2921
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol R1 引脚 2 [无源, 图线]",
+            "uuid": "c0b2395f-197b-4ce1-afc4-11edf6e27bd8",
+            "pos": {
+              "x": 1.524,
+              "y": 0.2921
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol R2 引脚 2 [无源, 图线]",
+            "uuid": "07e0b1ad-1304-43a1-9653-8893c9b239e2",
+            "pos": {
+              "x": 1.524,
+              "y": 0.5461
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol LED1 引脚 1 [K, 无源, 图线]",
+            "uuid": "293c2e21-f07a-4cc2-8348-5f492a6628c5",
+            "pos": {
+              "x": 1.7399,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol FB1 引脚 1 [无源, 图线]",
+            "uuid": "b4fb1706-f53a-4de0-bc7e-b4b4fb7a9f72",
+            "pos": {
+              "x": 1.016,
+              "y": 0.7239
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol FB1 引脚 2 [无源, 图线]",
+            "uuid": "dfff3443-669b-4ea4-8092-7ad1bd803c08",
+            "pos": {
+              "x": 1.016,
+              "y": 0.8001
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C3 引脚 1 [无源, 图线]",
+            "uuid": "eccb0ceb-e7aa-4af7-b0c7-03c50947b32c",
+            "pos": {
+              "x": 1.27,
+              "y": 0.7239
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C3 引脚 2 [无源, 图线]",
+            "uuid": "f5406736-44c4-4a79-a101-e1238a5b217e",
+            "pos": {
+              "x": 1.27,
+              "y": 0.8001
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C4 引脚 1 [无源, 图线]",
+            "uuid": "fd133d4a-18c2-4792-bc4a-899dcdb59cd0",
+            "pos": {
+              "x": 1.27,
+              "y": 0.9779
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C4 引脚 2 [无源, 图线]",
+            "uuid": "a793a760-9d99-4769-9d90-729ad1649df2",
+            "pos": {
+              "x": 1.27,
+              "y": 1.0541
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C5 引脚 2 [无源, 图线]",
+            "uuid": "d6f3d9be-b3e1-4e15-817b-9752823f75e4",
+            "pos": {
+              "x": 1.27,
+              "y": 1.3081
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C6 引脚 2 [无源, 图线]",
+            "uuid": "bfe7e142-119c-400d-a02e-3b820f36aeea",
+            "pos": {
+              "x": 1.27,
+              "y": 1.5621
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C7 引脚 2 [无源, 图线]",
+            "uuid": "bb3625f1-d0d0-4b64-a474-1cfb1eb5c702",
+            "pos": {
+              "x": 1.27,
+              "y": 1.8161
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C8 引脚 2 [无源, 图线]",
+            "uuid": "2d5b2523-5bc8-48c9-a26e-269615392045",
+            "pos": {
+              "x": 1.27,
+              "y": 2.0701
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C11 引脚 2 [无源, 图线]",
+            "uuid": "28e677fd-d953-49aa-a15a-b60471665f4f",
+            "pos": {
+              "x": 1.27,
+              "y": 2.8321
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C10 引脚 2 [无源, 图线]",
+            "uuid": "6c6e231c-de78-478c-a7bc-02dc950bb37d",
+            "pos": {
+              "x": 1.27,
+              "y": 2.5781
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C12 引脚 1 [无源, 图线]",
+            "uuid": "99cfafc1-35c3-465c-a95a-9e59d94b2d52",
+            "pos": {
+              "x": 1.27,
+              "y": 3.0099
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C12 引脚 2 [无源, 图线]",
+            "uuid": "4d0feb46-7359-4423-b818-a08d761489e2",
+            "pos": {
+              "x": 1.27,
+              "y": 3.0861
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C10 引脚 1 [无源, 图线]",
+            "uuid": "9d836f82-3f4f-49cb-8a34-5229a23bf808",
+            "pos": {
+              "x": 1.27,
+              "y": 2.5019
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C9 引脚 1 [无源, 图线]",
+            "uuid": "b058ff13-0a8f-43b9-88de-c708891e3059",
+            "pos": {
+              "x": 1.27,
+              "y": 2.2479
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C9 引脚 2 [无源, 图线]",
+            "uuid": "4420f6be-fa54-4572-a1e2-f591f3ecd040",
+            "pos": {
+              "x": 1.27,
+              "y": 2.3241
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 10 [DCD, 输入, 输入低]",
+            "uuid": "7242f70a-f40d-4d90-bea0-53d33d365bd8",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.2286
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 12 [CBUS4, 双向, 图线]",
+            "uuid": "62bc2cf6-2329-44fe-ae9b-042fa00bfc63",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.4318
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 13 [CBUS2, 双向, 图线]",
+            "uuid": "42512b8b-3d80-46c0-a4da-e9f84bd33c84",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.381
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 14 [CBUS3, 双向, 图线]",
+            "uuid": "de4595b9-1342-484b-8509-860329e81b6d",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.4064
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 8 [GND, 电源输入, 图线]",
+            "uuid": "a1bf4883-995b-405a-a31c-a3f4304bd86d",
+            "pos": {
+              "x": 0.254,
+              "y": 0.635
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 8 [GND, 电源输入, 图线]",
+            "uuid": "a1bf4883-995b-405a-a31c-a3f4304bd86d",
+            "pos": {
+              "x": 0.254,
+              "y": 0.635
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 18 [GND, 电源输入, 图线]",
+            "uuid": "53c62fc0-56d0-4f4d-9960-f6310dedd593",
+            "pos": {
+              "x": 0.5334,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 21 [GND, 电源输入, 图线]",
+            "uuid": "537b4f19-595e-4658-92ec-c26fa5b16da4",
+            "pos": {
+              "x": 0.5588,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 11 [CTS, 输入, 输入低]",
+            "uuid": "aa403494-5051-4357-bc52-56b03b151d3a",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.1524
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 2 [DTR, 输出, 输出低]",
+            "uuid": "cda03165-0b89-4df4-a9fa-b375d74ae703",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.1778
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 22 [CBUS1, 双向, 图线]",
+            "uuid": "4e5e2bab-b771-49b6-a091-ac2587247c5f",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.3556
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 3 [RTS, 输出, 输出低]",
+            "uuid": "d9735a77-a0a9-4dbb-b7a9-81f207269f26",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.127
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 19 [PB5, 双向, 图线]",
+            "uuid": "f88709aa-b013-407b-b42b-1d4784327aae",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.0762
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 19 [~{RESET}, 输入, 图线]",
+            "uuid": "330c7462-b5fa-4d9b-9cbe-75cef42446fb",
+            "pos": {
+              "x": 0.3048,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 20 [AVCC, 电源输入, 图线]",
+            "uuid": "91777f45-dd96-4f6c-a662-0ebc54f72675",
+            "pos": {
+              "x": 0.2794,
+              "y": -0.127
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 7 [VCC, 电源输入, 图线]",
+            "uuid": "9fe1ccc0-a773-422b-aa02-d9b2f95b4e61",
+            "pos": {
+              "x": 0.254,
+              "y": -0.127
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 20 [AVCC, 电源输入, 图线]",
+            "uuid": "91777f45-dd96-4f6c-a662-0ebc54f72675",
+            "pos": {
+              "x": 0.2794,
+              "y": -0.127
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 7 [VCC, 电源输入, 图线]",
+            "uuid": "9fe1ccc0-a773-422b-aa02-d9b2f95b4e61",
+            "pos": {
+              "x": 0.254,
+              "y": -0.127
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 20 [VCC, 电源输入, 图线]",
+            "uuid": "b0400527-2576-4d65-af29-66587ae559c1",
+            "pos": {
+              "x": 0.5334,
+              "y": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 16 [PB2, 双向, 图线]",
+            "uuid": "f38698ad-28a9-4a5e-8966-8166bb48462a",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 17 [PB3, 双向, 图线]",
+            "uuid": "4b5294bc-b52a-403b-aa98-b9ae595e5797",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.0254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 18 [PB4, 双向, 图线]",
+            "uuid": "f3680597-acc1-4d22-b33d-4f6061072c4d",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.0508
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]",
+            "uuid": "b31c6c9a-08b6-4c37-a2e9-d22a0c21fa64",
+            "pos": {
+              "x": 0.4826,
+              "y": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 20 [VCC, 电源输入, 图线]",
+            "uuid": "b0400527-2576-4d65-af29-66587ae559c1",
+            "pos": {
+              "x": 0.5334,
+              "y": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 17 [3V3OUT, 电源输出, 图线]",
+            "uuid": "8999a6f5-1ac8-485c-84a2-5c419e57d76b",
+            "pos": {
+              "x": 0.3048,
+              "y": 0.0762
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 4 [VCCIO, 电源输入, 图线]",
+            "uuid": "b31c6c9a-08b6-4c37-a2e9-d22a0c21fa64",
+            "pos": {
+              "x": 0.4826,
+              "y": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 14 [PB0, 双向, 图线]",
+            "uuid": "c398d3aa-f053-4997-a2ee-b9a05da479a5",
+            "pos": {
+              "x": 0.4064,
+              "y": -0.0508
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 15 [PB1, 双向, 图线]",
+            "uuid": "065c2c57-f4e6-4536-b4a6-d3e572b77b13",
+            "pos": {
+              "x": 0.4064,
+              "y": -0.0254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U3 引脚 1 [GND, 电源输入, 图线]",
+            "uuid": "f3da2962-c8df-404c-bfb1-5580bae42a2d",
+            "pos": {
+              "x": 0.762,
+              "y": 0.3302
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C2 引脚 1 [无源, 图线]",
+            "uuid": "d8612eb6-a32d-46bd-8e54-c1d391a44e82",
+            "pos": {
+              "x": 1.27,
+              "y": 0.4699
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C2 引脚 2 [无源, 图线]",
+            "uuid": "507d1519-f254-4638-8afa-cc06ceb0e4a2",
+            "pos": {
+              "x": 1.27,
+              "y": 0.5461
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U3 引脚 1 [GND, 电源输入, 图线]",
+            "uuid": "f3da2962-c8df-404c-bfb1-5580bae42a2d",
+            "pos": {
+              "x": 0.762,
+              "y": 0.3302
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 23 [PC0, 双向, 图线]",
+            "uuid": "0ca4d2ba-1693-4b6c-9744-6b5e5d21449b",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.1778
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 24 [PC1, 双向, 图线]",
+            "uuid": "3e43d181-1cc2-4ddb-8a3b-55c19231302e",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.2032
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 25 [PC2, 双向, 图线]",
+            "uuid": "9429f5ec-8a1e-4348-8edd-10b721698463",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.2286
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 26 [PC3, 双向, 图线]",
+            "uuid": "57db4f77-2459-450a-9a08-971201a5706e",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 26 [TEST, 输入, 图线]",
+            "uuid": "289e3284-b81e-46ac-85c1-893b685a5e76",
+            "pos": {
+              "x": 0.3048,
+              "y": 0.4318
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 11 [PD5, 双向, 图线]",
+            "uuid": "4b591501-6cca-469d-837d-9e700e6773e4",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 12 [PD6, 双向, 图线]",
+            "uuid": "3870a3ca-bd04-411d-836a-b84ddc404e98",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.5334
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 13 [PD7, 双向, 图线]",
+            "uuid": "b4ffc8fd-4bca-4b21-affa-7f16c856218f",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.5588
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 4 [PD2, 双向, 图线]",
+            "uuid": "c98f5589-aa9e-4627-bdee-86a14413339c",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.4318
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 5 [PD3, 双向, 图线]",
+            "uuid": "7a54a6b8-1792-43b4-8c9d-cea6b9e6d243",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.4572
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U1 引脚 6 [PD4, 双向, 图线]",
+            "uuid": "9b7f624f-2c9b-4c66-9bf1-dc1381b22048",
+            "pos": {
+              "x": 0.4064,
+              "y": 0.4826
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_driven",
+        "severity": "error",
+        "description": "输入引脚不受任何输出引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 26 [TEST, 输入, 图线]",
+            "uuid": "289e3284-b81e-46ac-85c1-893b685a5e76",
+            "pos": {
+              "x": 0.3048,
+              "y": 0.4318
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 6 [RI, 输入, 输入低]",
+            "uuid": "c8bf6dd0-1bed-49a6-bdc5-dc474002077a",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 9 [DCR, 输入, 输入低]",
+            "uuid": "618cd310-8390-4e81-9796-fdc86ee07dc7",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.2032
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U3 引脚 3 [VI, 电源输入, 图线]",
+            "uuid": "ba66f4cc-6e6c-4d0a-ace4-c6983c50ba6e",
+            "pos": {
+              "x": 0.6858,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_driven",
+        "severity": "error",
+        "description": "输入引脚不受任何输出引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 10 [DCD, 输入, 输入低]",
+            "uuid": "7242f70a-f40d-4d90-bea0-53d33d365bd8",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.2286
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_driven",
+        "severity": "error",
+        "description": "输入引脚不受任何输出引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 11 [CTS, 输入, 输入低]",
+            "uuid": "aa403494-5051-4357-bc52-56b03b151d3a",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.1524
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_driven",
+        "severity": "error",
+        "description": "输入引脚不受任何输出引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 6 [RI, 输入, 输入低]",
+            "uuid": "c8bf6dd0-1bed-49a6-bdc5-dc474002077a",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U3 引脚 3 [VI, 电源输入, 图线]",
+            "uuid": "ba66f4cc-6e6c-4d0a-ace4-c6983c50ba6e",
+            "pos": {
+              "x": 0.6858,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 23 [CBUS0, 双向, 图线]",
+            "uuid": "2eb71f0e-341f-420d-b601-f04af736ac2d",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.3302
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 25 [AGND, 电源输入, 图线]",
+            "uuid": "9f84fb74-7653-421d-a324-fcc585944ebb",
+            "pos": {
+              "x": 0.4572,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 7 [GND, 电源输入, 图线]",
+            "uuid": "cc11ffaa-10ac-4b13-afe6-02632db4c4ae",
+            "pos": {
+              "x": 0.508,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 25 [AGND, 电源输入, 图线]",
+            "uuid": "9f84fb74-7653-421d-a324-fcc585944ebb",
+            "pos": {
+              "x": 0.4572,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 21 [GND, 电源输入, 图线]",
+            "uuid": "537b4f19-595e-4658-92ec-c26fa5b16da4",
+            "pos": {
+              "x": 0.5588,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 18 [GND, 电源输入, 图线]",
+            "uuid": "53c62fc0-56d0-4f4d-9960-f6310dedd593",
+            "pos": {
+              "x": 0.5334,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "power_pin_not_driven",
+        "severity": "error",
+        "description": "输入电源引脚不受任何输出电源引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 7 [GND, 电源输入, 图线]",
+            "uuid": "cc11ffaa-10ac-4b13-afe6-02632db4c4ae",
+            "pos": {
+              "x": 0.508,
+              "y": 0.508
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol U3 引脚 2 [VO, 电源输出, 图线]",
+            "uuid": "e1978fa7-ec8e-4250-8310-7acb2b516b42",
+            "pos": {
+              "x": 0.8382,
+              "y": 0.254
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_connected",
+        "severity": "error",
+        "description": "引脚未连接",
+        "items": [
+          {
+            "description": "Symbol C1 引脚 1 [无源, 图线]",
+            "uuid": "69b08e3b-36b3-4730-89fe-c48eac7ce61f",
+            "pos": {
+              "x": 1.27,
+              "y": 0.2159
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_driven",
+        "severity": "error",
+        "description": "输入引脚不受任何输出引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 9 [DCR, 输入, 输入低]",
+            "uuid": "618cd310-8390-4e81-9796-fdc86ee07dc7",
+            "pos": {
+              "x": 0.7112,
+              "y": 0.2032
+            }
+          }
+        ]
+      },
+      {
+        "type": "pin_not_driven",
+        "severity": "error",
+        "description": "输入引脚不受任何输出引脚驱动",
+        "items": [
+          {
+            "description": "Symbol U2 引脚 19 [~{RESET}, 输入, 图线]",
+            "uuid": "330c7462-b5fa-4d9b-9cbe-75cef42446fb",
+            "pos": {
+              "x": 0.3048,
+              "y": 0.254
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "netlist_export": {
+    "exit_code": 0,
+    "net_count": 83,
+    "nets": [
+      {
+        "name": "Net-(J1-D+)",
+        "nodes": [
+          [
+            "J1",
+            "3"
+          ],
+          [
+            "U2",
+            "15"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(J1-D-)",
+        "nodes": [
+          [
+            "J1",
+            "2"
+          ],
+          [
+            "U2",
+            "16"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(LED1-A)",
+        "nodes": [
+          [
+            "LED1",
+            "2"
+          ],
+          [
+            "R2",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U1-AREF)",
+        "nodes": [
+          [
+            "C11",
+            "1"
+          ],
+          [
+            "U1",
+            "21"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U1-GND-Pad22)",
+        "nodes": [
+          [
+            "U1",
+            "22"
+          ],
+          [
+            "U1",
+            "8"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U1-PD0)",
+        "nodes": [
+          [
+            "U1",
+            "2"
+          ],
+          [
+            "U2",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U1-PD1)",
+        "nodes": [
+          [
+            "U1",
+            "3"
+          ],
+          [
+            "U2",
+            "5"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U1-XTAL1{slash}PB6)",
+        "nodes": [
+          [
+            "C5",
+            "1"
+          ],
+          [
+            "U1",
+            "9"
+          ],
+          [
+            "Y1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U1-XTAL2{slash}PB7)",
+        "nodes": [
+          [
+            "C6",
+            "1"
+          ],
+          [
+            "U1",
+            "10"
+          ],
+          [
+            "Y1",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U1-~{RESET}{slash}PC6)",
+        "nodes": [
+          [
+            "R1",
+            "1"
+          ],
+          [
+            "SW1",
+            "1"
+          ],
+          [
+            "U1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U2-OSCI)",
+        "nodes": [
+          [
+            "C7",
+            "1"
+          ],
+          [
+            "U2",
+            "27"
+          ],
+          [
+            "Y2",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "Net-(U2-OSCO)",
+        "nodes": [
+          [
+            "C8",
+            "1"
+          ],
+          [
+            "U2",
+            "28"
+          ],
+          [
+            "Y2",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C1-Pad1)",
+        "nodes": [
+          [
+            "C1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C1-Pad2)",
+        "nodes": [
+          [
+            "C1",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C2-Pad1)",
+        "nodes": [
+          [
+            "C2",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C2-Pad2)",
+        "nodes": [
+          [
+            "C2",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C3-Pad1)",
+        "nodes": [
+          [
+            "C3",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C3-Pad2)",
+        "nodes": [
+          [
+            "C3",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C4-Pad1)",
+        "nodes": [
+          [
+            "C4",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C4-Pad2)",
+        "nodes": [
+          [
+            "C4",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C5-Pad2)",
+        "nodes": [
+          [
+            "C5",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C6-Pad2)",
+        "nodes": [
+          [
+            "C6",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C7-Pad2)",
+        "nodes": [
+          [
+            "C7",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C8-Pad2)",
+        "nodes": [
+          [
+            "C8",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C9-Pad1)",
+        "nodes": [
+          [
+            "C9",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C9-Pad2)",
+        "nodes": [
+          [
+            "C9",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C10-Pad1)",
+        "nodes": [
+          [
+            "C10",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C10-Pad2)",
+        "nodes": [
+          [
+            "C10",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C11-Pad2)",
+        "nodes": [
+          [
+            "C11",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C12-Pad1)",
+        "nodes": [
+          [
+            "C12",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(C12-Pad2)",
+        "nodes": [
+          [
+            "C12",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(FB1-Pad1)",
+        "nodes": [
+          [
+            "FB1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(FB1-Pad2)",
+        "nodes": [
+          [
+            "FB1",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(J1-GND-Pad4)",
+        "nodes": [
+          [
+            "J1",
+            "4"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(J1-Shield-Pad5)",
+        "nodes": [
+          [
+            "J1",
+            "5"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(J1-VBUS-Pad1)",
+        "nodes": [
+          [
+            "J1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(LED1-K-Pad1)",
+        "nodes": [
+          [
+            "LED1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(R1-Pad2)",
+        "nodes": [
+          [
+            "R1",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(R2-Pad2)",
+        "nodes": [
+          [
+            "R2",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(SW1-Pad2)",
+        "nodes": [
+          [
+            "SW1",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-AVCC-Pad20)",
+        "nodes": [
+          [
+            "U1",
+            "20"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PB0-Pad14)",
+        "nodes": [
+          [
+            "U1",
+            "14"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PB1-Pad15)",
+        "nodes": [
+          [
+            "U1",
+            "15"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PB2-Pad16)",
+        "nodes": [
+          [
+            "U1",
+            "16"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PB3-Pad17)",
+        "nodes": [
+          [
+            "U1",
+            "17"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PB4-Pad18)",
+        "nodes": [
+          [
+            "U1",
+            "18"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PB5-Pad19)",
+        "nodes": [
+          [
+            "U1",
+            "19"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PC0-Pad23)",
+        "nodes": [
+          [
+            "U1",
+            "23"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PC1-Pad24)",
+        "nodes": [
+          [
+            "U1",
+            "24"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PC2-Pad25)",
+        "nodes": [
+          [
+            "U1",
+            "25"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PC3-Pad26)",
+        "nodes": [
+          [
+            "U1",
+            "26"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PC4-Pad27)",
+        "nodes": [
+          [
+            "U1",
+            "27"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PC5-Pad28)",
+        "nodes": [
+          [
+            "U1",
+            "28"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PD2-Pad4)",
+        "nodes": [
+          [
+            "U1",
+            "4"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PD3-Pad5)",
+        "nodes": [
+          [
+            "U1",
+            "5"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PD4-Pad6)",
+        "nodes": [
+          [
+            "U1",
+            "6"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PD5-Pad11)",
+        "nodes": [
+          [
+            "U1",
+            "11"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PD6-Pad12)",
+        "nodes": [
+          [
+            "U1",
+            "12"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-PD7-Pad13)",
+        "nodes": [
+          [
+            "U1",
+            "13"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U1-VCC-Pad7)",
+        "nodes": [
+          [
+            "U1",
+            "7"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-3V3OUT-Pad17)",
+        "nodes": [
+          [
+            "U2",
+            "17"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-AGND-Pad25)",
+        "nodes": [
+          [
+            "U2",
+            "25"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-CBUS0-Pad23)",
+        "nodes": [
+          [
+            "U2",
+            "23"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-CBUS1-Pad22)",
+        "nodes": [
+          [
+            "U2",
+            "22"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-CBUS2-Pad13)",
+        "nodes": [
+          [
+            "U2",
+            "13"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-CBUS3-Pad14)",
+        "nodes": [
+          [
+            "U2",
+            "14"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-CBUS4-Pad12)",
+        "nodes": [
+          [
+            "U2",
+            "12"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-CTS-Pad11)",
+        "nodes": [
+          [
+            "U2",
+            "11"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-DCD-Pad10)",
+        "nodes": [
+          [
+            "U2",
+            "10"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-DCR-Pad9)",
+        "nodes": [
+          [
+            "U2",
+            "9"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-DTR-Pad2)",
+        "nodes": [
+          [
+            "U2",
+            "2"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-GND-Pad7)",
+        "nodes": [
+          [
+            "U2",
+            "7"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-GND-Pad18)",
+        "nodes": [
+          [
+            "U2",
+            "18"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-GND-Pad21)",
+        "nodes": [
+          [
+            "U2",
+            "21"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-RI-Pad6)",
+        "nodes": [
+          [
+            "U2",
+            "6"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-RTS-Pad3)",
+        "nodes": [
+          [
+            "U2",
+            "3"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-TEST-Pad26)",
+        "nodes": [
+          [
+            "U2",
+            "26"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-VCC-Pad20)",
+        "nodes": [
+          [
+            "U2",
+            "20"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-VCCIO-Pad4)",
+        "nodes": [
+          [
+            "U2",
+            "4"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U2-~{RESET}-Pad19)",
+        "nodes": [
+          [
+            "U2",
+            "19"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U3-GND-Pad1)",
+        "nodes": [
+          [
+            "U3",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U3-VI-Pad3)",
+        "nodes": [
+          [
+            "U3",
+            "3"
+          ]
+        ]
+      },
+      {
+        "name": "unconnected-(U3-VO-Pad2)",
+        "nodes": [
+          [
+            "U3",
+            "2"
+          ]
+        ]
+      }
+    ]
+  }
+}

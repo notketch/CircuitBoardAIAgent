@@ -1,0 +1,1343 @@
+{
+  "matched": [
+    {
+      "source_net": "USBDP",
+      "class": "usb",
+      "product_net": "Net-(J1-D+)",
+      "points": [
+        [
+          "J1",
+          "3"
+        ],
+        [
+          "U2",
+          "15"
+        ]
+      ]
+    },
+    {
+      "source_net": "USBDM",
+      "class": "usb",
+      "product_net": "Net-(J1-D-)",
+      "points": [
+        [
+          "J1",
+          "2"
+        ],
+        [
+          "U2",
+          "16"
+        ]
+      ]
+    },
+    {
+      "source_net": "NET_U1_XTAL1",
+      "class": "clock",
+      "product_net": "Net-(U1-XTAL1{slash}PB6)",
+      "points": [
+        [
+          "C5",
+          "1"
+        ],
+        [
+          "U1",
+          "9"
+        ],
+        [
+          "Y1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "source_net": "NET_U1_XTAL2",
+      "class": "clock",
+      "product_net": "Net-(U1-XTAL2{slash}PB7)",
+      "points": [
+        [
+          "C6",
+          "1"
+        ],
+        [
+          "U1",
+          "10"
+        ],
+        [
+          "Y1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "source_net": "NET_U2_XTAL1",
+      "class": "clock",
+      "product_net": "Net-(U2-OSCI)",
+      "points": [
+        [
+          "C7",
+          "1"
+        ],
+        [
+          "U2",
+          "27"
+        ],
+        [
+          "Y2",
+          "1"
+        ]
+      ]
+    },
+    {
+      "source_net": "NET_U2_XTAL2",
+      "class": "clock",
+      "product_net": "Net-(U2-OSCO)",
+      "points": [
+        [
+          "C8",
+          "1"
+        ],
+        [
+          "U2",
+          "28"
+        ],
+        [
+          "Y2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "source_net": "RESET",
+      "class": "reset",
+      "product_net": "Net-(U1-~{RESET}{slash}PC6)",
+      "points": [
+        [
+          "R1",
+          "1"
+        ],
+        [
+          "SW1",
+          "1"
+        ],
+        [
+          "U1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "source_net": "NET_U1_PD0",
+      "class": "signal",
+      "product_net": "Net-(U1-PD0)",
+      "points": [
+        [
+          "U1",
+          "2"
+        ],
+        [
+          "U2",
+          "1"
+        ]
+      ]
+    },
+    {
+      "source_net": "NET_U1_PD1",
+      "class": "signal",
+      "product_net": "Net-(U1-PD1)",
+      "points": [
+        [
+          "U1",
+          "3"
+        ],
+        [
+          "U2",
+          "5"
+        ]
+      ]
+    },
+    {
+      "source_net": "NET_LED1_A",
+      "class": "signal",
+      "product_net": "Net-(LED1-A)",
+      "points": [
+        [
+          "LED1",
+          "2"
+        ],
+        [
+          "R2",
+          "1"
+        ]
+      ]
+    },
+    {
+      "source_net": "NET_U1_AREF",
+      "class": "signal",
+      "product_net": "Net-(U1-AREF)",
+      "points": [
+        [
+          "C11",
+          "1"
+        ],
+        [
+          "U1",
+          "21"
+        ]
+      ]
+    }
+  ],
+  "lost": [
+    {
+      "source_net": "VCC",
+      "class": "power",
+      "point_count": 13,
+      "covered_points": [],
+      "partially_covered": false,
+      "points": [
+        [
+          "C1",
+          "1"
+        ],
+        [
+          "C3",
+          "1"
+        ],
+        [
+          "C4",
+          "1"
+        ],
+        [
+          "C9",
+          "1"
+        ],
+        [
+          "FB1",
+          "2"
+        ],
+        [
+          "J1",
+          "1"
+        ],
+        [
+          "R1",
+          "2"
+        ],
+        [
+          "R2",
+          "2"
+        ],
+        [
+          "U1",
+          "7"
+        ],
+        [
+          "U2",
+          "19"
+        ],
+        [
+          "U2",
+          "20"
+        ],
+        [
+          "U2",
+          "4"
+        ],
+        [
+          "U3",
+          "3"
+        ]
+      ]
+    },
+    {
+      "source_net": "GND",
+      "class": "ground",
+      "point_count": 21,
+      "covered_points": [
+        [
+          "U1",
+          "8"
+        ]
+      ],
+      "partially_covered": true,
+      "points": [
+        [
+          "C1",
+          "2"
+        ],
+        [
+          "C10",
+          "2"
+        ],
+        [
+          "C11",
+          "2"
+        ],
+        [
+          "C12",
+          "2"
+        ],
+        [
+          "C2",
+          "2"
+        ],
+        [
+          "C3",
+          "2"
+        ],
+        [
+          "C4",
+          "2"
+        ],
+        [
+          "C5",
+          "2"
+        ],
+        [
+          "C6",
+          "2"
+        ],
+        [
+          "C7",
+          "2"
+        ],
+        [
+          "C8",
+          "2"
+        ],
+        [
+          "C9",
+          "2"
+        ],
+        [
+          "J1",
+          "4"
+        ],
+        [
+          "J1",
+          "5"
+        ],
+        [
+          "LED1",
+          "1"
+        ],
+        [
+          "SW1",
+          "2"
+        ],
+        [
+          "U1",
+          "8"
+        ],
+        [
+          "U2",
+          "25"
+        ],
+        [
+          "U2",
+          "26"
+        ],
+        [
+          "U2",
+          "7"
+        ],
+        [
+          "U3",
+          "1"
+        ]
+      ]
+    },
+    {
+      "source_net": "AVCC",
+      "class": "power",
+      "point_count": 3,
+      "covered_points": [],
+      "partially_covered": false,
+      "points": [
+        [
+          "C2",
+          "1"
+        ],
+        [
+          "FB1",
+          "1"
+        ],
+        [
+          "U1",
+          "20"
+        ]
+      ]
+    },
+    {
+      "source_net": "+3V3",
+      "class": "power",
+      "point_count": 2,
+      "covered_points": [],
+      "partially_covered": false,
+      "points": [
+        [
+          "C10",
+          "1"
+        ],
+        [
+          "U3",
+          "2"
+        ]
+      ]
+    },
+    {
+      "source_net": "3V3OUT",
+      "class": "power",
+      "point_count": 2,
+      "covered_points": [],
+      "partially_covered": false,
+      "points": [
+        [
+          "C12",
+          "1"
+        ],
+        [
+          "U2",
+          "17"
+        ]
+      ]
+    }
+  ],
+  "extra_misconnect": [],
+  "extra_geometry": [
+    {
+      "product_net": "Net-(U1-GND-Pad22)",
+      "undeclared_points": [
+        [
+          "U1",
+          "22"
+        ]
+      ],
+      "common_points": [
+        [
+          "U1",
+          "8"
+        ]
+      ],
+      "source_nets_involved": [
+        "GND"
+      ],
+      "refs": [
+        "U1"
+      ],
+      "verdict": "符号几何副作用（同名/同址引脚被 KiCad 合并），非生成器误连"
+    }
+  ],
+  "dangling": [
+    {
+      "product_net": "unconnected-(C1-Pad1)",
+      "points": [
+        [
+          "C1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C1-Pad2)",
+      "points": [
+        [
+          "C1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C2-Pad1)",
+      "points": [
+        [
+          "C2",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C2-Pad2)",
+      "points": [
+        [
+          "C2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C3-Pad1)",
+      "points": [
+        [
+          "C3",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C3-Pad2)",
+      "points": [
+        [
+          "C3",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C4-Pad1)",
+      "points": [
+        [
+          "C4",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C4-Pad2)",
+      "points": [
+        [
+          "C4",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C5-Pad2)",
+      "points": [
+        [
+          "C5",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C6-Pad2)",
+      "points": [
+        [
+          "C6",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C7-Pad2)",
+      "points": [
+        [
+          "C7",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C8-Pad2)",
+      "points": [
+        [
+          "C8",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C9-Pad1)",
+      "points": [
+        [
+          "C9",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C9-Pad2)",
+      "points": [
+        [
+          "C9",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C10-Pad1)",
+      "points": [
+        [
+          "C10",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C10-Pad2)",
+      "points": [
+        [
+          "C10",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C11-Pad2)",
+      "points": [
+        [
+          "C11",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C12-Pad1)",
+      "points": [
+        [
+          "C12",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(C12-Pad2)",
+      "points": [
+        [
+          "C12",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(FB1-Pad1)",
+      "points": [
+        [
+          "FB1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(FB1-Pad2)",
+      "points": [
+        [
+          "FB1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(J1-GND-Pad4)",
+      "points": [
+        [
+          "J1",
+          "4"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(J1-Shield-Pad5)",
+      "points": [
+        [
+          "J1",
+          "5"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(J1-VBUS-Pad1)",
+      "points": [
+        [
+          "J1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(LED1-K-Pad1)",
+      "points": [
+        [
+          "LED1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(R1-Pad2)",
+      "points": [
+        [
+          "R1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(R2-Pad2)",
+      "points": [
+        [
+          "R2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(SW1-Pad2)",
+      "points": [
+        [
+          "SW1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-AVCC-Pad20)",
+      "points": [
+        [
+          "U1",
+          "20"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PB0-Pad14)",
+      "points": [
+        [
+          "U1",
+          "14"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PB1-Pad15)",
+      "points": [
+        [
+          "U1",
+          "15"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PB2-Pad16)",
+      "points": [
+        [
+          "U1",
+          "16"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PB3-Pad17)",
+      "points": [
+        [
+          "U1",
+          "17"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PB4-Pad18)",
+      "points": [
+        [
+          "U1",
+          "18"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PB5-Pad19)",
+      "points": [
+        [
+          "U1",
+          "19"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PC0-Pad23)",
+      "points": [
+        [
+          "U1",
+          "23"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PC1-Pad24)",
+      "points": [
+        [
+          "U1",
+          "24"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PC2-Pad25)",
+      "points": [
+        [
+          "U1",
+          "25"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PC3-Pad26)",
+      "points": [
+        [
+          "U1",
+          "26"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PC4-Pad27)",
+      "points": [
+        [
+          "U1",
+          "27"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PC5-Pad28)",
+      "points": [
+        [
+          "U1",
+          "28"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PD2-Pad4)",
+      "points": [
+        [
+          "U1",
+          "4"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PD3-Pad5)",
+      "points": [
+        [
+          "U1",
+          "5"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PD4-Pad6)",
+      "points": [
+        [
+          "U1",
+          "6"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PD5-Pad11)",
+      "points": [
+        [
+          "U1",
+          "11"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PD6-Pad12)",
+      "points": [
+        [
+          "U1",
+          "12"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-PD7-Pad13)",
+      "points": [
+        [
+          "U1",
+          "13"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U1-VCC-Pad7)",
+      "points": [
+        [
+          "U1",
+          "7"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-3V3OUT-Pad17)",
+      "points": [
+        [
+          "U2",
+          "17"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-AGND-Pad25)",
+      "points": [
+        [
+          "U2",
+          "25"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-CBUS0-Pad23)",
+      "points": [
+        [
+          "U2",
+          "23"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-CBUS1-Pad22)",
+      "points": [
+        [
+          "U2",
+          "22"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-CBUS2-Pad13)",
+      "points": [
+        [
+          "U2",
+          "13"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-CBUS3-Pad14)",
+      "points": [
+        [
+          "U2",
+          "14"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-CBUS4-Pad12)",
+      "points": [
+        [
+          "U2",
+          "12"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-CTS-Pad11)",
+      "points": [
+        [
+          "U2",
+          "11"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-DCD-Pad10)",
+      "points": [
+        [
+          "U2",
+          "10"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-DCR-Pad9)",
+      "points": [
+        [
+          "U2",
+          "9"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-DTR-Pad2)",
+      "points": [
+        [
+          "U2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-GND-Pad7)",
+      "points": [
+        [
+          "U2",
+          "7"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-GND-Pad18)",
+      "points": [
+        [
+          "U2",
+          "18"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-GND-Pad21)",
+      "points": [
+        [
+          "U2",
+          "21"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-RI-Pad6)",
+      "points": [
+        [
+          "U2",
+          "6"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-RTS-Pad3)",
+      "points": [
+        [
+          "U2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-TEST-Pad26)",
+      "points": [
+        [
+          "U2",
+          "26"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-VCC-Pad20)",
+      "points": [
+        [
+          "U2",
+          "20"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-VCCIO-Pad4)",
+      "points": [
+        [
+          "U2",
+          "4"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U2-~{RESET}-Pad19)",
+      "points": [
+        [
+          "U2",
+          "19"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U3-GND-Pad1)",
+      "points": [
+        [
+          "U3",
+          "1"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U3-VI-Pad3)",
+      "points": [
+        [
+          "U3",
+          "3"
+        ]
+      ]
+    },
+    {
+      "product_net": "unconnected-(U3-VO-Pad2)",
+      "points": [
+        [
+          "U3",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "coverage": {
+    "source_connection_points": 68,
+    "covered_points": 28,
+    "coverage_ratio": 0.4118,
+    "uncovered_points": [
+      [
+        "C1",
+        "1"
+      ],
+      [
+        "C1",
+        "2"
+      ],
+      [
+        "C10",
+        "1"
+      ],
+      [
+        "C10",
+        "2"
+      ],
+      [
+        "C11",
+        "2"
+      ],
+      [
+        "C12",
+        "1"
+      ],
+      [
+        "C12",
+        "2"
+      ],
+      [
+        "C2",
+        "1"
+      ],
+      [
+        "C2",
+        "2"
+      ],
+      [
+        "C3",
+        "1"
+      ],
+      [
+        "C3",
+        "2"
+      ],
+      [
+        "C4",
+        "1"
+      ],
+      [
+        "C4",
+        "2"
+      ],
+      [
+        "C5",
+        "2"
+      ],
+      [
+        "C6",
+        "2"
+      ],
+      [
+        "C7",
+        "2"
+      ],
+      [
+        "C8",
+        "2"
+      ],
+      [
+        "C9",
+        "1"
+      ],
+      [
+        "C9",
+        "2"
+      ],
+      [
+        "FB1",
+        "1"
+      ],
+      [
+        "FB1",
+        "2"
+      ],
+      [
+        "J1",
+        "1"
+      ],
+      [
+        "J1",
+        "4"
+      ],
+      [
+        "J1",
+        "5"
+      ],
+      [
+        "LED1",
+        "1"
+      ],
+      [
+        "R1",
+        "2"
+      ],
+      [
+        "R2",
+        "2"
+      ],
+      [
+        "SW1",
+        "2"
+      ],
+      [
+        "U1",
+        "20"
+      ],
+      [
+        "U1",
+        "7"
+      ],
+      [
+        "U2",
+        "17"
+      ],
+      [
+        "U2",
+        "19"
+      ],
+      [
+        "U2",
+        "20"
+      ],
+      [
+        "U2",
+        "25"
+      ],
+      [
+        "U2",
+        "26"
+      ],
+      [
+        "U2",
+        "4"
+      ],
+      [
+        "U2",
+        "7"
+      ],
+      [
+        "U3",
+        "1"
+      ],
+      [
+        "U3",
+        "2"
+      ],
+      [
+        "U3",
+        "3"
+      ]
+    ],
+    "geometry_effective_points": [
+      [
+        "U1",
+        "22"
+      ]
+    ],
+    "covered_points_with_geometry": 29,
+    "coverage_ratio_with_geometry": 0.4265,
+    "definition_note": "coverage_ratio = 源 JSON 声明的连接点中、落在产物多点网络里的比例（严格口径）；coverage_ratio_with_geometry 额外把几何同址的未声明脚计为已连（宽松口径，与 B2 计划 / 任务清单的 29/68=42.6% 同口径）"
+  },
+  "summary": {
+    "source_nets": 16,
+    "product_multi_nets": 12,
+    "product_single_nets": 71,
+    "matched": 11,
+    "lost": 5,
+    "extra_misconnect": 0,
+    "extra_geometry": 1,
+    "dangling": 71
+  },
+  "inputs": {
+    "schematic": "experiments\\m3_artifacts\\golden_v11.kicad_sch",
+    "source_netlist": "examples\\netlist_arduino_minimal.json"
+  },
+  "source_nets_detail": [
+    {
+      "name": "VCC",
+      "class": "power",
+      "point_count": 13
+    },
+    {
+      "name": "GND",
+      "class": "ground",
+      "point_count": 21
+    },
+    {
+      "name": "AVCC",
+      "class": "power",
+      "point_count": 3
+    },
+    {
+      "name": "+3V3",
+      "class": "power",
+      "point_count": 2
+    },
+    {
+      "name": "USBDP",
+      "class": "usb",
+      "point_count": 2
+    },
+    {
+      "name": "USBDM",
+      "class": "usb",
+      "point_count": 2
+    },
+    {
+      "name": "NET_U1_XTAL1",
+      "class": "clock",
+      "point_count": 3
+    },
+    {
+      "name": "NET_U1_XTAL2",
+      "class": "clock",
+      "point_count": 3
+    },
+    {
+      "name": "NET_U2_XTAL1",
+      "class": "clock",
+      "point_count": 3
+    },
+    {
+      "name": "NET_U2_XTAL2",
+      "class": "clock",
+      "point_count": 3
+    },
+    {
+      "name": "RESET",
+      "class": "reset",
+      "point_count": 3
+    },
+    {
+      "name": "NET_U1_PD0",
+      "class": "signal",
+      "point_count": 2
+    },
+    {
+      "name": "NET_U1_PD1",
+      "class": "signal",
+      "point_count": 2
+    },
+    {
+      "name": "NET_LED1_A",
+      "class": "signal",
+      "point_count": 2
+    },
+    {
+      "name": "NET_U1_AREF",
+      "class": "signal",
+      "point_count": 2
+    },
+    {
+      "name": "3V3OUT",
+      "class": "power",
+      "point_count": 2
+    }
+  ]
+}

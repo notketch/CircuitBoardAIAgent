@@ -1,0 +1,25 @@
+{
+  "case": "negative_control: 原理图 ↔ 自身反推源网表",
+  "schematic": "experiments\\b1\\clean\\pipeline_wired_k8.kicad_sch",
+  "summary": {
+    "source_nets": 2,
+    "product_multi_nets": 2,
+    "product_single_nets": 0,
+    "matched": 2,
+    "lost": 0,
+    "extra_misconnect": 0,
+    "extra_geometry": 0,
+    "dangling": 0
+  },
+  "coverage": {
+    "source_connection_points": 4,
+    "covered_points": 4,
+    "coverage_ratio": 1.0,
+    "uncovered_points": [],
+    "geometry_effective_points": [],
+    "covered_points_with_geometry": 4,
+    "coverage_ratio_with_geometry": 1.0,
+    "definition_note": "coverage_ratio = 源 JSON 声明的连接点中、落在产物多点网络里的比例（严格口径）；coverage_ratio_with_geometry 额外把几何同址的未声明脚计为已连（宽松口径，与 B2 计划 / 任务清单的 29/68=42.6% 同口径）"
+  },
+  "pass": true
+}
