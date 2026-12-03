@@ -1,0 +1,45 @@
+{
+  "D1_disconnect_decoupling": {
+    "desc": "删掉 C11.1 与 NET_U1_AREF 的连接（断开去耦电容一端）",
+    "gen_exit": 4,
+    "gen_stderr": "[E-CONFLICT] 引脚 C12.1 同时出现在网络 NET_U1_AREF 与 3V3OUT\n    短路错误，必须中止（违反网表不变量 I5）\n"
+  },
+  "D2_input_loop": {
+    "desc": "新造 NET_U2_INPUT_LOOP：U2.RXD(input) ↔ U2.TEST(input)，无输出驱动",
+    "gen_exit": 4,
+    "gen_stderr": "[E-CONFLICT] 引脚 U2.5 同时出现在网络 NET_U1_PD1 与 NET_U2_INPUT_LOOP\n    短路错误，必须中止（违反网表不变量 I5）\n"
+  },
+  "D3_duplicate_ref": {
+    "desc": "把 C12 的位号改成 C1（与已存在的 C1 重复）",
+    "gen_exit": 4,
+    "gen_stderr": "[E-CONFLICT] 引脚 C1.1 同时出现在网络 VCC 与 3V3OUT\n    短路错误，必须中止（违反网表不变量 I5）\n"
+  },
+  "D4_power_class_signal": {
+    "desc": "把 AVCC 网 class 改成 signal（并改名），使 power_in 脚失去 power_out 驱动",
+    "gen_exit": 0,
+    "erc_exit": 0,
+    "erc_total": 1,
+    "erc_by_type": {
+      "power_pin_not_driven": 1
+    },
+    "erc_by_severity": {
+      "error": 1
+    }
+  },
+  "D5_similar_labels": {
+    "desc": "把 USBDP 网改名为 USBOP（与 USBDM 形近）",
+    "gen_exit": 0,
+    "erc_exit": 0,
+    "erc_total": 0,
+    "erc_by_type": {},
+    "erc_by_severity": {}
+  },
+  "D6_uart_loopback": {
+    "desc": "对调 U2.TXD / U2.RXD 的连接（UART 回环，非交叉）",
+    "gen_exit": 0,
+    "erc_exit": 0,
+    "erc_total": 0,
+    "erc_by_type": {},
+    "erc_by_severity": {}
+  }
+}

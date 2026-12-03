@@ -1,0 +1,17 @@
+{
+  "board": {},
+  "meta": {
+    "filename": "arduino_minimal.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {},
+  "pcbnew": {},
+  "schematic": {},
+  "sheets": [],
+  "text_variables": {},
+  "erc": {
+    "rule_severities": {
+      "lib_symbol_issues": "ignore"
+    }
+  }
+}

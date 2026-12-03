@@ -1,0 +1,10 @@
+{
+  "base_netlist": "C:\\Users\\15224\\Desktop\\人工智能基础\\AIagent作业\\examples\\netlist_arduino_minimal.json",
+  "netlist_defect": "power_class_to_signal",
+  "sch_defect": "",
+  "injected_netlist": "C:\\Users\\15224\\Desktop\\人工智能基础\\AIagent作业\\experiments\\b2\\injected\\L2_power\\injected_netlist.json",
+  "injected_sch": "",
+  "notes": [
+    "[网表层] 把 AVCC 网 class: power → signal"
+  ]
+}

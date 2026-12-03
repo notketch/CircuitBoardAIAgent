@@ -1,0 +1,55 @@
+{
+  "_baseline": {
+    "erc_exit": 0,
+    "erc_total": 0,
+    "erc_by_type": {},
+    "desc": "未注入任何缺陷"
+  },
+  "L1_stray_wire": {
+    "desc": "在原理图中插入一段悬空线（两端都不在引脚上）",
+    "erc_exit": 0,
+    "erc_total": 1,
+    "erc_by_type": {
+      "wire_dangling": 1
+    },
+    "erc_by_severity": {
+      "error": 1
+    }
+  },
+  "L1_offgrid_wire": {
+    "desc": "把第一根线的起点从 x=49.53 挪到 x=49.54（脱离 1.27mm 栅格）",
+    "erc_exit": 0,
+    "erc_total": 2,
+    "erc_by_type": {
+      "pin_not_connected": 1,
+      "endpoint_off_grid": 1
+    },
+    "erc_by_severity": {
+      "error": 1,
+      "warning": 1
+    }
+  },
+  "L3_break_connection": {
+    "desc": "删掉原理图中的第一根连线（制造 lost 连接）",
+    "erc_exit": 0,
+    "erc_total": 2,
+    "erc_by_type": {
+      "pin_not_connected": 2
+    },
+    "erc_by_severity": {
+      "error": 2
+    }
+  },
+  "L3_label_move": {
+    "desc": "把 USBDP 的一个 label 从 (193.04, 185.42) 挪到 x+50.8",
+    "erc_exit": 0,
+    "erc_total": 2,
+    "erc_by_type": {
+      "pin_not_connected": 1,
+      "label_dangling": 1
+    },
+    "erc_by_severity": {
+      "error": 2
+    }
+  }
+}
