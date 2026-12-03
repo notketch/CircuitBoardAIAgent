@@ -127,7 +127,20 @@ def _pin_key(ref: str, pin: str) -> tuple[str, str]:
     return ref, str(pin)
 
 
-def _expected_components(netlist: dict) -> tuple[set[frozenset[tuple[str, str]]], set[tuple[str, str]], dict]:
+def _expected_components(
+    netlist: dict,
+) -> tuple[set[frozenset[tuple[str, str]]], set[tuple[str, str]], dict, set[tuple[str, str]]]:
+    """展开源网表的连接点。
+
+    ⚠️ **同名多引脚必须展开**（M2 决策 A 规则 2）：
+    源 JSON 里 `U1.GND` 只写一个 `pin_number`，但 ATmega328P-P 的 GND 是 **8 和 22 两个脚**
+    （库坐标相同），按名连接即两脚全部接地。产物侧 KiCad 导出的是 2 个引脚点，
+    源侧不展开就会误判 `lost`/`extra`。
+    → 用 `scripts/pin_resolver.py` 的三级解析把功能引脚名展开成全部引脚号。
+
+    展开失败（引脚名查不到）时回退到 JSON 的 `pin_number` 字段，
+    保证在 pin_resolver 不可用时仍能给出诊断信息而不是直接崩。
+    """
     components = {c["id"]: c for c in netlist.get("components", [])}
     pin_numbers: dict[tuple[str, str], str] = {}
     for ref, comp in components.items():
@@ -135,8 +148,36 @@ def _expected_components(netlist: dict) -> tuple[set[frozenset[tuple[str, str]]]
             name = pin.get("name")
             if name is not None:
                 pin_numbers[(ref, str(name))] = str(pin.get("number") or name)
+
+    # 功能引脚名 → 全部引脚号（同名多引脚全返回）
+    try:
+        from pin_resolver import resolve_pin_numbers
+    except ImportError:  # pragma: no cover - 仅在脱离仓库运行时发生
+        resolve_pin_numbers = None  # type: ignore[assignment]
+
+    expanded: dict[tuple[str, str], list[str]] = {}
+    for ref, comp in components.items():
+        symbol = comp.get("symbol", "")
+        for pin in comp.get("pins", []):
+            name = pin.get("name")
+            if name is None:
+                continue
+            numbers: list[str] = []
+            if resolve_pin_numbers is not None:
+                try:
+                    numbers = resolve_pin_numbers(symbol, str(name))
+                except Exception:
+                    numbers = []
+            if not numbers:
+                numbers = [pin_numbers.get((ref, str(name)), str(pin.get("number") or name))]
+            expanded[(ref, str(name))] = [str(n) for n in numbers]
+
     expected: set[frozenset[tuple[str, str]]] = set()
     all_expected: set[tuple[str, str]] = set()
+    # ⚠️ 「源 JSON 显式声明的」与「按同名多引脚展开得到的」必须分开。
+    #    U1.22 是展开得到的（GND = 8/22），源 JSON 里只写了 pin_number=8 ——
+    #    它在产物侧出现属于符号几何副作用（extra-geometry），不是误连。
+    declared_expected: set[tuple[str, str]] = set()
     for net in netlist.get("nets", []):
         keys = set()
         for conn in net.get("connections", []):
@@ -144,11 +185,13 @@ def _expected_components(netlist: dict) -> tuple[set[frozenset[tuple[str, str]]]
             name = conn.get("pin")
             if ref is None or name is None:
                 continue
-            keys.add(_pin_key(ref, pin_numbers.get((ref, str(name)), str(name))))
+            declared_expected.add(_pin_key(ref, pin_numbers.get((ref, str(name)), str(name))))
+            for number in expanded.get((ref, str(name)), [pin_numbers.get((ref, str(name)), str(name))]):
+                keys.add(_pin_key(ref, number))
         if len(keys) > 1:
             expected.add(frozenset(keys))
             all_expected.update(keys)
-    return expected, all_expected, pin_numbers
+    return expected, all_expected, pin_numbers, declared_expected
 
 
 def parity_report(netlist: dict, kicadxml: Path) -> dict[str, Any]:
@@ -171,14 +214,39 @@ def parity_report(netlist: dict, kicadxml: Path) -> dict[str, Any]:
         all_actual.update(keys)
         if len(keys) > 1:
             actual.add(frozenset(keys))
-    expected, all_expected, pin_numbers = _expected_components(netlist)
+    expected, all_expected, pin_numbers, declared_expected = _expected_components(netlist)
     actual_multi_pins = set().union(*actual) if actual else set()
     lost = expected - actual
     extra = actual - expected
     matched_expected = all_expected & actual_multi_pins
     denominator = len(all_expected)
+
+    # ---- extra 分两档（与支线 B 的 scripts/parity_probe.py 口径一致）----
+    #   extra-misconnect : 产物侧某网络里 ≥2 个**源侧已声明**的引脚同处一网，
+    #                       但源侧它们不在同一网络 → 真误连 → 生成器缺陷
+    #   extra-geometry   : 产物侧某网络含**源侧未声明**的引脚
+    #                       （如 U1.22[GND] 与 U1.8[GND] 在符号里坐标完全相同，
+    #                        KiCad 导出器同址合并所致）→ **证据项，不是生成器缺陷**
+    # 不区分两档，就会把一个生成器修不了、也不该修的问题记成「生成器缺陷」。
+    extra_misconnect: list[list[tuple[str, str]]] = []
+    extra_geometry: list[list[tuple[str, str]]] = []
+    for component in sorted(extra, key=lambda x: sorted(x)):
+        # 判定用「源 JSON 显式声明的」集合，不是展开后的集合
+        declared_here = {p for p in component if p in declared_expected}
+        undeclared_here = {p for p in component if p not in declared_expected}
+        if len(declared_here) >= 2:
+            extra_misconnect.append(sorted(component))
+        elif undeclared_here:
+            extra_geometry.append(sorted(component))
+        else:
+            extra_geometry.append(sorted(component))
+
+    # PASS 判定只看「真差异」：lost 与 extra-misconnect
+    # extra-geometry 不阻断（它是符号几何副作用，A 支线修不了也不该修）
+    status = "PASS" if not lost and not extra_misconnect else "DIFF"
+
     return {
-        "status": "PASS" if not lost and not extra else "DIFF",
+        "status": status,
         "expected_multi_nets": len(expected),
         "actual_multi_nets": len(actual),
         "expected_pin_points": denominator,
@@ -187,12 +255,21 @@ def parity_report(netlist: dict, kicadxml: Path) -> dict[str, Any]:
         "matched_expected_pin_points": len(matched_expected),
         "lost": len(lost),
         "extra": len(extra),
+        "extra_misconnect": len(extra_misconnect),
+        "extra_geometry": len(extra_geometry),
         "dangling": len(all_actual - actual_multi_pins),
         "coverage_geometry": round(len(actual_multi_pins) / denominator, 6) if denominator else 1.0,
         "coverage_expected": round(len(matched_expected) / denominator, 6) if denominator else 1.0,
         "lost_components": [sorted(component) for component in sorted(lost, key=lambda x: sorted(x))],
         "extra_components": [sorted(component) for component in sorted(extra, key=lambda x: sorted(x))],
-        "note": "net names are ignored; connectivity equivalence classes are compared",
+        "extra_misconnect_components": extra_misconnect,
+        "extra_geometry_components": extra_geometry,
+        "note": (
+            "net names are ignored; connectivity equivalence classes are compared. "
+            "source side expands same-name multi-pin (e.g. U1.GND -> 8,22). "
+            "extra is split into extra-misconnect (real defect, blocks PASS) and "
+            "extra-geometry (symbol geometry side effect, does not block PASS)."
+        ),
     }
 
 

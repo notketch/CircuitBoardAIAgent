@@ -67,7 +67,30 @@ class M4PipelineTest(unittest.TestCase):
             self.assertEqual(parity["status"], "DIFF")
             self.assertEqual((parity["lost"], parity["extra"], parity["dangling"]), (5, 1, 71))
             self.assertEqual(parity["actual_multi_pin_points"], 29)
-            self.assertEqual(parity["expected_pin_points"], 68)
+            # 源侧已按同名多引脚展开（M2 决策 A 规则 2）：
+            # U1.GND → 8+22、U2.GND → 7+18+21，68 个 JSON 连接点展开后 = 71 个引脚级连接点。
+            self.assertEqual(parity["expected_pin_points"], 71)
+
+    def test_parity_extra_is_split_into_two_buckets(self):
+        """extra 必须分两档：extra-misconnect（真缺陷，阻断 PASS）与 extra-geometry（几何副作用，不阻断）。
+
+        黄金图的 `Net-(U1-GND-Pad22)` 属 extra-geometry ——
+        U1.22[GND] 与 U1.8[GND] 在 ATmega328P-P 符号里坐标完全相同 (25.40, 63.50)，
+        KiCad 导出器同址合并所致，**不是生成器误连**，A 支线修不了也不该修。
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            sch = tmp_path / "golden.kicad_sch"
+            shutil.copy2(GOLDEN_SCH, sch)
+            ensure_project_file(sch)
+            result = run_fallback_check(self.golden, sch, tmp_path)
+            parity = result["parity"]
+            self.assertIn("extra_misconnect", parity)
+            self.assertIn("extra_geometry", parity)
+            self.assertEqual(parity["extra"], parity["extra_misconnect"] + parity["extra_geometry"])
+            # 黄金图唯一的 extra 是几何副作用，不是误连
+            self.assertEqual(parity["extra_misconnect"], 0)
+            self.assertEqual(parity["extra_geometry"], 1)
 
     def test_clean_fixture_passes_erc_and_parity(self):
         try:

@@ -246,7 +246,10 @@ def generate_schematic(netlist: dict, run_dir: Path, args, modified: bool = Fals
     out_sch = sch_dir / f"{project}.kicad_sch"
     generator = find_external_generator()
     if generator:
-        cmd = [sys.executable, str(generator), "--netlist", str(run_dir / "netlist.json"), "--out", str(out_sch)]
+        # ⚠️ 必须带 --format all：否则 json_to_sch 只出 .kicad_sch，
+        # 缺 .kicad_pro + sym-lib-table → ERC 会冒出 N 条 lib_symbol_issues 假告警。
+        cmd = [sys.executable, str(generator), "--netlist", str(run_dir / "netlist.json"),
+               "--out", str(out_sch), "--format", "all"]
         proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         (run_dir / "sch_generator.log").write_text(
             f"command: {cmd}\nexit: {proc.returncode}\nstdout:\n{proc.stdout}\nstderr:\n{proc.stderr}",
