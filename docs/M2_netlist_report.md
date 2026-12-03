@@ -1,6 +1,6 @@
 # M2 执行报告 · 连接关系提示词 + 网表 JSON Schema 定稿
 
-> 负责人：主线 ｜ 周期：2026-11-23（W2 D1–D3 计划内）+ W3 部分 ｜ 状态：**schema 与工具链全部定稿；四批提示词实验全部完成（151 次调用）；v3 达 L5=60%（T=0.2）/ 100%（C1@T=0.7）**
+> 负责人：主线 ｜ 周期：2026-11-23（W2 D1–D3 计划内）+ W3 部分 ｜ 状态：**schema 与工具链全部定稿；四批提示词实验全部完成（211 次调用）；v3 达 L5=60%（T=0.2）/ 100%（C1@T=0.7）**
 > 模型：`ByteDance-volcengine/Doubao-Seed-2.0-pro`（与 M1 同一模型 id，保证数据可横向比较）
 
 ---
@@ -35,7 +35,7 @@
 | `prompts/netlist_prompt_v2.md` | ✅ | 结构类约束（只治 N1–N5） |
 | `prompts/netlist_prompt_v3.md` | ✅ | 内容类约束 + 黄金样例 few-shot |
 | `prompts/netlist_prompt_v31.md` | ✅ | 边际收益实验版（v2 + 仅 checklist） |
-| `experiments/netlist_validity_report.csv` | ✅ | v1/v2/v31/v3 四批 151 行（含冒烟与稳定性 tag） |
+| `experiments/netlist_validity_report.csv` | ✅ | v1/v2/v31/v3 四批 211 行（含冒烟与稳定性 tag） |
 | `experiments/netlist_boms.json` | ✅ | 6 样例 BOM 输入（C1 黄金 BOM，其余 M1 v4 代表输出） |
 | `docs/M2_netlist_report.md` | ✅ | 本报告 |
 | `docs/M2_schema_release.md` | ✅ | 发布包 + 给支线 A/B 的话 + 盲测三连 |
@@ -77,7 +77,8 @@
 | v3 = v2 + checklist + 黄金样例 few-shot（T=0.2） | 60 | 100% | 100% | 98.3% | 46.7% | **60%** | 5476 |
 | v3 稳定性对照（T=0.7，仅 C1） | 10 | 100% | 100% | 100% | 100% | **100%** | — |
 
-四批共 151 次调用（v1 61 + v2 60 + v31 20 + v3 70 含稳定性 10），API 失败 0，截断 0。
+四批共 **211 次**调用（v1 61 + v2 60 + v31 20 + v3 70 含稳定性 10），API 失败 0，截断 0。
+> ⚠️ 勘误（2026-11-27）：原文此处误写「151 次」，按各版本实际行数核算应为 **211 次**（61+60+20+70=211），已更正。
 
 **失败模式分布（版本 × N1–N9，OK/总数）**：
 
@@ -181,7 +182,7 @@ M2 的五层漏斗比 M1 的四层多出来的 L4/L5 不是摆设。
 
 - 执行记录：v2 批次经 `run_netlist_batches.sh` 完成 60 次（脚本在运行中被编辑导致 bash 按偏移续读错乱，
   已改为直接串行命令跑完后续三批，v2 数据无损）；v31/v3/稳定性共 90 次续跑完成。
-- 原始输出 151 份在 `experiments/netlist_runs/`，判定明细在 `experiments/netlist_validity_report.csv`。
+- 原始输出 211 份在 `experiments/netlist_runs/`，判定明细在 `experiments/netlist_validity_report.csv`。
 - 历史命令存档（供复现）：
 
 ```bash
@@ -237,7 +238,7 @@ python scripts/eval_netlist.py --version 3 --reps 10 --temperature 0.7 --cases C
 
 ## 8. 遗留事项（按优先级）
 
-1. **【已完成】批次补跑**：四批 151 次调用全部完成（见 §4.0）。v3 的 L5=60%（T=0.2）已达发布线，
+1. **【已完成】批次补跑**：四批 211 次调用全部完成（见 §4.0）。v3 的 L5=60%（T=0.2）已达发布线，
    C1 同题 100% 且 T=0.7 下十连全绿；残余失败以 N9（引脚号）为主，属决策 A 预设的"仅校验"维度。
 2. **盲测三连**：把 `docs/M2_schema_release.md` 发给支线 A/B，记录三个边界问题的回答（答不上来 = 补文档）。
 3. **发布**：预算恢复、v3 数据达标后，按计划 §步骤 11 正式发布 schema v1.0 给支线 A/B（当前 schema 本身已定稿，可先行分发）。
@@ -256,6 +257,10 @@ python scripts/eval_netlist.py --version 3 --reps 10 --temperature 0.7 --cases C
   覆盖 C-Lint 的结构性盲区——**极性/方向、参数取值、器件规格**三类（详见 `docs/circuit_review.md`）。
 
 ### 9.2 关键数字（M3 交叉分析，样本 = 本报告全部 211 份真实输出）
+
+> ⚠️ **口径说明（2026-11-27）**：本节为 **M2 提示词迭代期子集（211 份）** 口径，
+> 故此处漏检率记为 **23.7%（50/211）**。计入 v4 重跑批次后全集为 **232 份 / 24.1%（56/232）**，
+> 为现行引用口径（见 `docs/M3_report.md` §4）。引用时须注明口径，两者不可混用。
 
 | 象限 | C-Lint（机器） | H-Lint（人工） | 数量 | 占比 |
 |---|---|---|---|---|

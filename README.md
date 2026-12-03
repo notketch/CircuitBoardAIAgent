@@ -155,7 +155,8 @@ ERC: 89 条；parity: DIFF
 ```
 
 退出码 `5`，这是**正确的拦截结果，不是程序崩溃**。
-`parity.json` 应为 `lost=5`、`extra=1`、`dangling=71`。
+`parity.json` 应为 `lost=5`、`dangling=71`；`extra` 需分两档看：
+`extra-misconnect=0`（真误连）/ `extra-geometry=1`（`U1.22` 与 `U1.8` 符号同址被 KiCad 合并所致，**不是生成器缺陷**）。
 
 > 黄金图的 89 条 ERC 违规**全部是布线/连接层产物**（`pin_not_connected` 72 条等），
 > **没有一条是网表语义错误**——这正是 B1 论证「必须加 parity 第二闸门、不能只靠 ERC」的实证。

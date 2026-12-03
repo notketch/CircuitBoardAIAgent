@@ -132,16 +132,30 @@ runs/<run_id>/
 
 ### 3.2 ERC 修正前后对照（已复现）
 
-| 版本 | 裸跑总数 | error/warning | 补工程文件后 | error/warning |
-|---|---:|---:|---:|---:|
-| `golden_before_fix` | **105** | 85/20 | 85 | 85/0 |
-| `golden_v11` | **112** | 89/23 | 89 | 89/0 |
+| 版本 | ① 裸跑 | error/warning | ② 补工程文件 | error/warning | ③ 再 ignore `lib_symbol_issues` |
+|---|---:|---:|---:|---:|---:|
+| `golden_before_fix` | **105** | 85/20 | 85 | 85/0 | 85 |
+| `golden_v11` | **112** | 89/23 | **90** | **89/1** | **89** |
+
+> ⚠️ **② 不归零**：补齐 `.kicad_pro` + `sym-lib-table` 后，23 条 `lib_symbol_issues` 里消除了 22 条，
+> **仍剩 1 条**「符号 `ATmega328P-P` 在库 `MCU_Microchip_ATmega` 中已被更改」——这是符号版本变更提示，
+> 不是工程文件缺失造成的。**必须再执行 ③** 才能到 89 条全 error。
+> ⚠️ **`erc.rule_severities` 的位置**：必须写在 `.kicad_pro` 的**顶层** `"erc"` 节点下；
+> 写进 `"schematic": {"erc": {...}}` **不生效**（实测仍 90 条）。
+> 本仓库 `scripts/pipeline/gates.py:ensure_project_file()` 写的就是顶层形式，故 ③ 一步到位。
 
 裸跑 105 vs 112 复现了 M3 的历史口径；补 `.kicad_pro` 并忽略 `lib_symbol_issues` 后，黄金图为 **89 条全 error**，其中 `pin_not_connected=72`、`power_pin_not_driven=11`、`pin_not_driven=6`，全部是 L1 布线/连接层问题。
 
 ### 3.3 parity 正负对照
 
-- 黄金图：`expected_multi_nets=16`、`actual_multi_nets=12`、`lost=5`、`extra=1`、`dangling=71`。
+- 黄金图：`expected_multi_nets=16`、`actual_multi_nets=12`、`lost=5`、`dangling=71`。
+  **`extra` 必须分两档**：`extra-misconnect=0` / `extra-geometry=1`。
+  那 1 条 `Net-(U1-GND-Pad22)` 是 `U1.22[GND]` 与 `U1.8[GND]` 在 ATmega328P-P **符号定义里坐标完全相同**
+  （绝对坐标同为 (25.40, 63.50)）被 KiCad 导出器同址合并所致，**不是生成器误连**；
+  `U1.22` 在源 JSON 里根本没有声明，16 条 wire 的 32 个端点无一落在它附近。
+  **不区分两档，就会把一个 A 支线修不了、也不该修的问题记成「生成器缺陷」。**
+  ⚠️ **本仓库当前不一致**：`scripts/pipeline/gates.py` 的 parity 实现只输出单一 `extra`，
+  而支线 B 的 `scripts/parity_probe.py` 已实现两档分档 —— **这是 M4 收尾必须修的第一项**（见 §6.4）。
 - 几何覆盖率复现计划口径：`29/68 = 42.6%`。
 - 更严格的“源 JSON 已声明引脚覆盖率”为 `28/68 = 41.2%`；差的 1 个点是黄金图多连的未声明引脚 `U1.22`。
 - ERC-clean 固定件：`lost=0`、`extra=0`、`dangling=0`，parity PASS，证明引擎本身没有坏。
