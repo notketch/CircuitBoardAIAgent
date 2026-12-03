@@ -174,14 +174,35 @@ ERC: 89 条；parity: DIFF
 > **没有一条是网表语义错误**——这正是 B1 论证「必须加 parity 第二闸门、不能只靠 ERC」的实证。
 > 详见 `docs/M4_report.md` §3；ERC≠DRC 的术语澄清见 `docs/drc_notes.md`（随支线 B 交付入库）。
 
-### 2.4 Tier 3 · 回归测试（< 15 秒）
+### 2.4 Tier 3 · 回归测试（< 20 秒）
 
 ```bash
 .venv/Scripts/python scripts/test_m4_pipeline.py
 .venv/Scripts/python scripts/test_json_to_sch.py
+.venv/Scripts/python scripts/test_drc_loop.py
 ```
 
-预期：`Ran 7 tests ... OK` 与 `Ran 12 tests ... OK`。
+预期：`Ran 7 tests ... OK`、`Ran 12 tests ... OK`、`Ran 34 tests ... OK`。
+
+### 2.5 Tier 4 · B2 闭环自检（干跑，< 20 秒，不需要 API Key）
+
+```bash
+# 正对照：干净基线应 PASS（退出码 0，LLM 调用 0）
+.venv/Scripts/python scripts/drc_loop.py \
+  --netlist examples/netlist_arduino_minimal.json \
+  --sch experiments/b2/probe/base.kicad_sch --dry-run
+
+# 负对照：布线层缺陷应挂起（退出码 4，LLM 调用 0 —— 证明不把改不动的活喂给 LLM）
+.venv/Scripts/python scripts/drc_loop.py \
+  --netlist examples/netlist_arduino_minimal.json \
+  --sch experiments/b2/injected/L1_stray/injected.kicad_sch --dry-run
+```
+
+预期：正对照 `终止原因=PASS 退出码=0`；负对照 `终止原因=SUSPEND_L1 退出码=4`，
+且两者的 `LLM 调用=0`。
+
+> 完整闭环（含真实 LLM 调用）见 `experiments/b2/README.md`：
+> `python scripts/run_b2_experiments.py`（5 个验收用例，约 4 分钟）。
 
 ---
 
@@ -358,7 +379,7 @@ ERC 计数统一口径：裸跑 `112 = 89 error + 23 warning`；补 `.kicad_pro`
 | # | 限制 | 影响 | 状态 |
 |---|---|---|---|
 | L1 | ~~端到端自动生成未通~~ | ✅ 已解决：`json_to_sch.py` 已交付，ERC 0 + parity PASS | — |
-| L2 | DRC 自动修复闭环未通（`drc_loop.py` 缺失） | 当前只有单轮 ERC+parity | 等支线 B（B2） |
+| L2 | ~~DRC 自动修复闭环未通（`drc_loop.py` 缺失）~~ | ✅ 已解决：B2 已交付闭环，5 个受控缺陷注入实验全绿（2 例 LLM 自动修好收敛，2 例正确挂起） | — |
 | L3 | 任务书写「DRC」，实际 KiCad 的 `drc` 只管 PCB；本项目只产原理图 → 应走 `sch erc` | 术语已澄清 | 见 `docs/drc_notes.md`（随支线 B 入库） |
 | L4 | 黄金原理图 ERC 89 条违规，72+ 条为布线层产物 | 不能宣称「ERC 全绿」 | ✅ 已分层；A2 生成的新图 ERC 0 |
 | L5 | 交叉分析样本数随批次增长（211 → 232） | 引用统计数字须注明快照日期 | 主线待同步 |
@@ -378,7 +399,9 @@ ERC 计数统一口径：裸跑 `112 = 89 error + 23 warning`；补 `.kicad_pro`
 | [`docs/M2_schema_release.md`](docs/M2_schema_release.md) | 发给支线 A/B 的 schema 发布说明 |
 | [`docs/M3_report.md`](docs/M3_report.md) | M3 人工把关报告（交叉分析、v4 重跑、答辩自测题单） |
 | [`docs/circuit_review.md`](docs/circuit_review.md) | **电路正确性核对结论**：黄金样例 5 处修正、五类错误剖析、12 条关键连接「为什么」 |
-| `docs/drc_notes.md` | 支线 B 调研：ERC≠DRC、CLI 能力、35 类违规、parity 方案 ⚠️ *随支线 B 交付入库，当前仓库内暂无此文件* |
+| `docs/drc_notes.md` | 支线 B 调研：ERC≠DRC、CLI 能力、35 类违规、parity 方案 |
+| [`docs/B2_DRC闭环交付报告.md`](docs/B2_DRC闭环交付报告.md) | **B2 闭环交付报告**：分层判据、5 个缺陷注入实验、踩坑记录、与计划的偏差 |
+| [`docs/drc_iteration_log.md`](docs/drc_iteration_log.md) | **闭环迭代日志**（由 CSV 渲染）：逐轮 ERC 违规 / 分层 / 动作 / token / 耗时 |
 | [`docs/A1_环境核查报告.md`](docs/A1_环境核查报告.md) | KiCad 8 安装核查、格式兼容坑、坐标三陷阱 |
 | [`docs/kicad_integration_notes.md`](docs/kicad_integration_notes.md) | 支线 A 技术调研：JSON → 原理图的实现路径 |
 | [`experiments/README.md`](experiments/README.md) | 评测脚本用法、样例定义、故障排除 |
