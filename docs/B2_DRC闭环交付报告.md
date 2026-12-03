@@ -247,6 +247,26 @@ B1 的坑 ①：裸 `.kicad_sch` 会产生假的 `lib_symbol_issues` 告警（68
 `parse_erc.make_workspace` 每次都补齐 `.kicad_pro` + 绝对路径 `sym-lib-table`，
 实测基线 ERC = **0 条**（不是 68 条假告警）。
 
+### 坑 6 · 不要把 KiCad 的 `bin` 目录加进 `PATH`（会「吃掉」Python 依赖）
+
+**实测于独立 fresh-clone 复现时**：`python scripts/test_drc_loop.py` 报 3 个 error，
+报错是 `缺少依赖: pip install jsonschema` —— 但 `jsonschema` **明明装了**
+（`python -c "import jsonschema"` 直接成功）。
+
+根因：KiCad 8 **自带一套 Python 3.11**（`D:\KiCad8\bin\python.exe` + `Lib\site-packages`）。
+一旦把 `D:\KiCad8\bin` 加进 `PATH`，Python 的 `sys.path` 会变成：
+
+```
+['', 'D:\\KiCad8\\bin\\DLLs', 'D:\\KiCad8\\bin\\Lib', 'D:\\KiCad8\\bin\\Lib\\site-packages', ...]
+```
+
+→ 解析到你**用户级** site-packages 的路径被挤掉 → `yaml` / `jsonschema` 双双「消失」。
+
+- 修复：**只用 `KICAD_CLI` 环境变量**指向 `kicad-cli.exe`；脚本已内置
+  `D:\KiCad8\bin\kicad-cli.exe` 的自动探测，通常连这个都不用设。
+- 已在 `README.md` §1 加了警告与排查方法（`python -c "import sys; print(sys.path[:6])"`）。
+- **这条值得写进报告**：它会伪装成「依赖没装」的假象，排查方向完全相反。
+
 ---
 
 ## 7. 遗留与建议

@@ -85,6 +85,20 @@ PyYAML>=6.0        # 样例定义读取（eval_*.py / analyze_runs.py / topup_ru
 export KICAD_CLI="D:/KiCad8/bin/kicad-cli.exe"
 ```
 
+> ⚠️ **不要把 KiCad 的 `bin` 目录加进 `PATH`。**
+> KiCad 8 自带一套 Python 3.11（`D:\KiCad8\bin\python.exe` + `Lib\site-packages`），
+> 一旦 `D:\KiCad8\bin` 进了 `PATH`，Python 的 `sys.path` 会优先解析到 KiCad 的
+> `site-packages`，**你装的 `jsonschema` / `PyYAML` 会被「看不见」**，
+> 表现为 `缺少依赖: pip install jsonschema` —— 而实际上你明明装了。
+>
+> **正确做法**：只用 `KICAD_CLI` 环境变量指向 `kicad-cli.exe`（脚本已内置
+> `D:\KiCad8\bin\kicad-cli.exe` 与 `D:\KiCad\bin\kicad-cli.exe` 的自动探测，
+> 通常连这个都不用设）。
+>
+> 若已经误改过 `PATH`，症状排查：
+> `python -c "import sys; print(sys.path[:6])"` —— 若看到 `D:\KiCad8\bin\Lib\site-packages`，
+> 就是这个原因，把 `D:\KiCad8\bin` 从 `PATH` 里去掉即可。
+
 ### 配置 API 密钥（仅自然语言路径需要）
 
 ```bash
