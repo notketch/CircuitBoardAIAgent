@@ -1,0 +1,46 @@
+$ python scripts/rerun.py --op set_value:C9=100nF --workdir experiments/a3/runs/demo_c9
+[success] exit=0 workdir=C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\a3\runs\demo_c9
+  G1_c_lint: PASS
+  G2_h_lint: PASS
+  bom_value_sync: PASS
+  G3_parity: PASS
+  G4_erc: PASS
+  uuid_normalized: PASS
+报告: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\a3\runs\demo_c9\05-report.md
+exit=0
+$ python scripts/rerun.py --op set_value:C5=100nF --force --workdir experiments/a3/runs/demo_c5_fail
+[rolled_back] exit=3 workdir=C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\a3\runs\demo_c5_fail
+  G1_c_lint: PASS
+  G2_h_lint: FAIL
+  uuid_normalized: PASS
+  rollback: PASS
+报告: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\a3\runs\demo_c5_fail\05-report.md
+exit=3
+$ independent parity (C9)
+PARITY PASS: 16 nets, 71 pin-level connections, 0 diffs
+exit=0
+$ independent parity (C5 rollback baseline)
+PARITY PASS: 16 nets, 71 pin-level connections, 0 diffs
+exit=0
+$ interactive ambiguity
+[歧义] 共 12 个电容：
+    C1  100nF    MCU VCC 去耦电容 [已是目标值]
+    C2  100nF    MCU AVCC 去耦电容 [已是目标值]
+    C3  100nF    FT232RL VCC 去耦电容 [已是目标值]
+    C4  100nF    FT232RL VCCIO 去耦电容 [已是目标值]
+    C5  22pF     Y1 晶振负载电容 [晶振负载电容]
+    C6  22pF     Y1 晶振负载电容 [晶振负载电容]
+    C7  22pF     Y2 晶振负载电容 [晶振负载电容]
+    C8  22pF     Y2 晶振负载电容 [晶振负载电容]
+    C9  10uF     稳压器输入电容 [可修改]
+   C10  10uF     稳压器输出电容 [可修改]
+   C11  100nF    AREF 基准电压去耦电容 [已是目标值]
+   C12  100nF    FT232RL 3V3OUT 去耦电容 [已是目标值]
+请输入要修改的电容位号（逗号分隔）: [dry_run] exit=0 workdir=C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\a3\runs\demo_interactive
+  G1_c_lint: PASS
+  G2_h_lint: PASS
+  bom_value_sync: PASS
+  G3_parity: PASS
+  G4_erc: PASS
+报告: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\a3\runs\demo_interactive\05-report.md
+exit=0

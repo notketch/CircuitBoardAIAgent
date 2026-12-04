@@ -1,0 +1,8 @@
+[success] exit=0 workdir=C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\a3\runs\demo_c9_patch
+  G1_c_lint: PASS
+  G2_h_lint: PASS
+  bom_value_sync: PASS
+  G3_parity: PASS
+  G4_erc: PASS
+  uuid_normalized: PASS
+报告: C:\Users\15224\Desktop\人工智能基础\AIagent作业\experiments\a3\runs\demo_c9_patch\05-report.md

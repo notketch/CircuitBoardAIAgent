@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""A3 歧义消解与危险守卫独立测试入口。"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_rerun import TestGuard  # noqa: E402
+
+if __name__ == "__main__":
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestGuard)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    raise SystemExit(0 if result.wasSuccessful() else 1)

@@ -1,0 +1,2 @@
+80d34fca0b3775dac46674746341600f390301e0b2e634707b626b4454c2c454 *examples/netlist_arduino_minimal.json
+c374e126edde6cf9f85f5e04cb5f6acb4fc3f6342f785e817ec2f624f2c9101f *examples/bom_arduino_minimal.json

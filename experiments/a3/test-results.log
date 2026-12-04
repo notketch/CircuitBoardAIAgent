@@ -1,0 +1,32 @@
+test_all_ten_operators_and_bom_sync (__main__.TestChangeOps.test_all_ten_operators_and_bom_sync) ... ok
+test_batch_is_atomic (__main__.TestChangeOps.test_batch_is_atomic) ... ok
+test_c9_success_c5_rollback_and_idempotence (__main__.TestEndToEnd.test_c9_success_c5_rollback_and_idempotence) ... ok
+test_generation_failure_exit_four (__main__.TestEndToEnd.test_generation_failure_exit_four) ... {
+  "sch": "C:\\Users\\15224\\AppData\\Local\\Temp\\a3_gen_pb1w_sqn\\run\\00-before\\arduino_minimal.kicad_sch",
+  "project_dir": "C:\\Users\\15224\\AppData\\Local\\Temp\\a3_gen_pb1w_sqn\\run\\00-before",
+  "components": 23,
+  "nets": 16,
+  "warnings": [],
+  "stats": {
+    "components": 23,
+    "nets": 16,
+    "symbols_placed": 23,
+    "power_symbols": 45,
+    "pwr_flags": 1,
+    "wires": 45,
+    "labels": 27,
+    "no_connects": 29,
+    "declared_pins": 68
+  }
+}
+ok
+test_patch_preserves_all_uuids (__main__.TestEndToEnd.test_patch_preserves_all_uuids) ... ok
+test_ambiguity_noop_and_crystal_warning (__main__.TestGuard.test_ambiguity_noop_and_crystal_warning) ... ok
+test_cli_exit_codes_zero_one_two_five (__main__.TestGuard.test_cli_exit_codes_zero_one_two_five) ... ok
+test_i5_and_i7_cannot_be_forced (__main__.TestGuard.test_i5_and_i7_cannot_be_forced) ... ok
+test_snapshot_rollback_and_uuid_normalization (__main__.TestSnapshot.test_snapshot_rollback_and_uuid_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 28.144s
+
+OK
