@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "api_error": null,
+    "usage": {
+      "prompt_tokens": 4427,
+      "completion_tokens": 2930,
+      "finish_reason": "stop"
+    },
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_errors": []
+  }
+]

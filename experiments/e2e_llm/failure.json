@@ -1,0 +1,114 @@
+{
+  "stage": "NETLIST",
+  "attempts": [
+    {
+      "attempt": 1,
+      "api_error": null,
+      "usage": {
+        "prompt_tokens": 10621,
+        "completion_tokens": 4087,
+        "finish_reason": "stop"
+      },
+      "parse_ok": true,
+      "c_ok": false,
+      "h_ok": true,
+      "c_failures": [
+        {
+          "stage": "C-Lint",
+          "rule_id": "N9",
+          "ref": "LED1",
+          "pin": "K",
+          "severity": "error",
+          "message": "LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）"
+        },
+        {
+          "stage": "C-Lint",
+          "rule_id": "N9",
+          "ref": "U2",
+          "pin": "RXD",
+          "severity": "error",
+          "message": "U2.RXD 的 pin_number=5，符号库反查应为 ['3']（以引脚名为准）"
+        },
+        {
+          "stage": "C-Lint",
+          "rule_id": "N9",
+          "ref": "LED1",
+          "pin": "A",
+          "severity": "error",
+          "message": "LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）"
+        }
+      ],
+      "h_failures": []
+    },
+    {
+      "attempt": 2,
+      "api_error": null,
+      "usage": {
+        "prompt_tokens": 10756,
+        "completion_tokens": 4278,
+        "finish_reason": "stop"
+      },
+      "parse_ok": true,
+      "c_ok": false,
+      "h_ok": true,
+      "c_failures": [
+        {
+          "stage": "C-Lint",
+          "rule_id": "N9",
+          "ref": "U2",
+          "pin": "XTAL1",
+          "severity": "error",
+          "message": "U2.XTAL1 的 pin_number=5，符号库反查应为 ['7']（以引脚名为准）"
+        },
+        {
+          "stage": "C-Lint",
+          "rule_id": "N9",
+          "ref": "U2",
+          "pin": "XTAL2",
+          "severity": "error",
+          "message": "U2.XTAL2 的 pin_number=6，符号库反查应为 ['8']（以引脚名为准）"
+        }
+      ],
+      "h_failures": []
+    },
+    {
+      "attempt": 3,
+      "api_error": null,
+      "usage": {
+        "prompt_tokens": 10731,
+        "completion_tokens": 4172,
+        "finish_reason": "stop"
+      },
+      "parse_ok": true,
+      "c_ok": false,
+      "h_ok": true,
+      "c_failures": [
+        {
+          "stage": "C-Lint",
+          "rule_id": "N9",
+          "ref": "LED1",
+          "pin": "K",
+          "severity": "error",
+          "message": "LED1.K 的 pin_number=2，符号库反查应为 ['1']（以引脚名为准）"
+        },
+        {
+          "stage": "C-Lint",
+          "rule_id": "N9",
+          "ref": "U2",
+          "pin": "RXD",
+          "severity": "error",
+          "message": "U2.RXD 的 pin_number=5，符号库反查应为 ['3']（以引脚名为准）"
+        },
+        {
+          "stage": "C-Lint",
+          "rule_id": "N9",
+          "ref": "LED1",
+          "pin": "A",
+          "severity": "error",
+          "message": "LED1.A 的 pin_number=1，符号库反查应为 ['2']（以引脚名为准）"
+        }
+      ],
+      "h_failures": []
+    }
+  ]
+}
