@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实时 LLM 演示 · AI Agent 电路板设计</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-elev2: #1c2129;
+    --border: #2d333b;
+    --border-strong: #3d444d;
+    --text: #e6edf3;
+    --text-dim: #9aa4b2;
+    --text-faint: #6e7681;
+    --accent: #7f77dd;
+    --accent-2: #5dcaa5;
+    --teal: #1d9e75;
+    --amber: #ef9f27;
+    --red: #e24b4a;
+    --blue: #378add;
+    --code-bg: #0b0d12;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+  header { padding: 48px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  .kicker { font-size: 13px; color: var(--accent); letter-spacing: 2px; margin-bottom: 10px; }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+  .subtitle { font-size: 15px; color: var(--text-dim); margin-top: 8px; }
+  .back { display: inline-block; margin-top: 16px; font-size: 13px; color: var(--blue); }
+
+  .demo-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 24px;
+  }
+  .demo-label { font-size: 12px; color: var(--text-faint); margin-bottom: 10px; letter-spacing: 1px; }
+  .input-row { display: flex; gap: 10px; }
+  .input-row input {
+    flex: 1;
+    background: var(--bg-elev2);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  .input-row input:focus { border-color: var(--accent); }
+  .input-row input::placeholder { color: var(--text-faint); }
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity .15s;
+  }
+  .btn:hover { opacity: .9; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .example {
+    font-size: 12px; color: var(--accent-2);
+    background: rgba(93,202,165,.08);
+    border: 1px solid rgba(93,202,165,.25);
+    padding: 5px 12px; border-radius: 20px; cursor: pointer;
+  }
+  .example:hover { background: rgba(93,202,165,.16); }
+
+  .status-banner {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  .status-banner.running { display: block; background: rgba(239,159,39,.1); border: 1px solid rgba(239,159,39,.3); color: var(--amber); }
+  .status-banner.done { display: block; background: rgba(93,202,165,.1); border: 1px solid rgba(93,202,165,.3); color: var(--accent-2); }
+  .status-banner.error { display: block; background: rgba(226,75,74,.1); border: 1px solid rgba(226,75,74,.3); color: var(--red); }
+
+  .result-section {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .result-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .result-title::before { content: ""; width: 4px; height: 16px; background: var(--accent); border-radius: 2px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; color: var(--text-faint); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  pre.code {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    color: #b8c0d0;
+    overflow-x: auto;
+    white-space: pre;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .schematic-svg { background: #fff; border-radius: 8px; padding: 12px; overflow-x: auto; }
+  .schematic-svg svg { max-width: 100%; height: auto; }
+
+  .kv { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kv-item { font-size: 12px; background: var(--bg-elev2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; }
+  .kv-item b { color: var(--accent-2); }
+
+  .health { font-size: 12px; color: var(--text-faint); margin-bottom: 16px; }
+  .health .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .health .dot.ok { background: var(--accent-2); }
+  .health .dot.bad { background: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">实时 LLM 调用 · 真端到端</div>
+    <h1>实时 Prompt 演示</h1>
+    <div class="subtitle">输入一句自然语言，Agent 真实调用 LLM 走完「需求 → BOM → 网表 → 原理图 → ERC 检查」全流程</div>
+    <a class="back" href="index.html">← 返回项目门户</a>
+  </header>
+
+  <div class="health" id="health">正在检测后端服务…</div>
+
+  <div class="demo-box">
+    <div class="demo-label">你的需求（自然语言）</div>
+    <div class="input-row">
+      <input id="req-input" type="text" placeholder="例如：帮我设计一块 Arduino 最小系统板" />
+      <button class="btn" id="run-btn">运行 Agent</button>
+    </div>
+    <div class="examples">
+      <span class="example">帮我设计一块 Arduino 最小系统板</span>
+      <span class="example">设计一个 RC 低通滤波电路，R=10k，C=100nF</span>
+    </div>
+    <div style="font-size:12px;color:var(--text-faint);margin-top:10px">
+      提示：完整流水线（LLM 生成 + KiCad 生成原理图 + 检查）通常需 2–5 分钟。复杂电路（如 Arduino 最小系统板）成功率更高；极简电路可能因符号库边界而失败，属正常现象。
+    </div>
+  </div>
+
+  <div class="status-banner" id="banner"></div>
+  <div id="results"></div>
+</div>
+
+<script>
+const input = document.getElementById('req-input');
+const runBtn = document.getElementById('run-btn');
+const banner = document.getElementById('banner');
+const results = document.getElementById('results');
+const health = document.getElementById('health');
+
+function apiBase() {
+  return window.location.origin;
+}
+
+async function checkHealth() {
+  try {
+    const r = await fetch(apiBase() + '/api/health');
+    const d = await r.json();
+    if (d.ok && d.llm_configured) {
+      health.innerHTML = '<span class="dot ok"></span>后端已就绪 · LLM 已配置（model: ' + (d.model || '—') + '）';
+    } else if (d.ok) {
+      health.innerHTML = '<span class="dot bad"></span>后端已就绪，但 LLM 未配置（缺少 LLM_API_KEY）';
+    } else {
+      health.innerHTML = '<span class="dot bad"></span>后端异常';
+    }
+  } catch (e) {
+    health.innerHTML = '<span class="dot bad"></span>无法连接后端服务（请确认 server.py 已启动）';
+  }
+}
+
+function setBanner(type, text) {
+  banner.className = 'status-banner ' + type;
+  banner.textContent = text;
+}
+
+function hideBanner() { banner.className = 'status-banner'; }
+
+async function run() {
+  const req = input.value.trim();
+  if (!req) return;
+
+  runBtn.disabled = true;
+  results.innerHTML = '';
+  setBanner('running', 'Agent 正在执行完整流水线（调用 LLM 生成 BOM → 网表 → 生成原理图 → ERC 检查），通常需要 1–3 分钟，请稍候…');
+
+  try {
+    const r = await fetch(apiBase() + '/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requirement: req }),
+    });
+    const d = await r.json();
+
+    if (!d.ok) {
+      setBanner('error', '执行失败（退出码 ' + d.exit_code + '）：' + (d.error || '见下方诊断'));
+      if (d.stderr_tail) renderSection('后端诊断输出（stderr）', '<pre class="code"></pre>', d.stderr_tail);
+      if (d.stdout_tail) renderSection('后端输出（stdout）', '<pre class="code"></pre>', d.stdout_tail);
+      runBtn.disabled = false;
+      return;
+    }
+
+    setBanner('done', '流水线执行成功（退出码 ' + d.exit_code + '）· 耗时从 ' + d.started_at + ' 至 ' + d.finished_at);
+    render(d);
+  } catch (e) {
+    setBanner('error', '请求失败：' + e.message);
+  } finally {
+    runBtn.disabled = false;
+  }
+}
+
+function render(d) {
+  if (d.bom) {
+    const comps = d.bom.components || d.bom.items || [];
+    let html = '<div class="result-section"><div class="result-title">BOM 元器件清单</div>';
+    if (comps.length) {
+      html += '<table><thead><tr><th>ID</th><th>类型</th><th>型号/参数</th><th>封装</th><th>数量</th></tr></thead><tbody>';
+      html += comps.map(c => '<tr><td>' + (c.id || '') + '</td><td>' + (c.type || '') + '</td><td>' + (c.value || '') + '</td><td>' + (c.footprint || '') + '</td><td>' + (c.quantity || 1) + '</td></tr>').join('');
+      html += '</tbody></table>';
+    } else {
+      html += '<pre class="code"></pre>';
+    }
+    html += '</div>';
+    results.innerHTML += html;
+    if (!comps.length) {
+      results.querySelectorAll('pre.code').forEach(p => { if (!p.textContent) p.textContent = JSON.stringify(d.bom, null, 2); });
+    }
+  }
+
+  if (d.netlist) {
+    const nets = d.netlist.nets || [];
+    let html = '<div class="result-section"><div class="result-title">网表连接（' + (nets.length || 0) + ' nets）</div>';
+    html += '<pre class="code"></pre>';
+    html += '</div>';
+    results.innerHTML += html;
+    results.querySelectorAll('pre.code').forEach(p => {
+      if (!p.textContent && nets.length) p.textContent = JSON.stringify(d.netlist, null, 2);
+    });
+  }
+
+  if (d.summary) {
+    const s = d.summary;
+    const kv = [
+      ['状态', s.status || '—'],
+      ['退出码', s.exit_code],
+      ['ERC 违规', s.erc_total === null || s.erc_total === undefined ? '—' : s.erc_total],
+      ['parity', s.parity_status || '—'],
+      ['端到端', s.true_end_to_end ? '是' : '否'],
+    ];
+    let html = '<div class="result-section"><div class="result-title">流水线总结</div><div class="kv">';
+    html += kv.map(([k, v]) => '<span class="kv-item">' + k + '：<b>' + v + '</b></span>').join('');
+    html += '</div></div>';
+    results.innerHTML += html;
+  }
+
+  if (d.schematic_preview) {
+    let html = '<div class="result-section"><div class="result-title">原理图预览</div><div class="schematic-svg"></div></div>';
+    results.innerHTML += html;
+    results.querySelectorAll('.schematic-svg').forEach(el => {
+      if (!el.innerHTML) el.innerHTML = d.schematic_preview;
+    });
+  }
+
+  if (!d.bom && !d.netlist && !d.summary) {
+    renderSection('原始输出', '<pre class="code"></pre>', d.stdout_tail || '（无输出）');
+  }
+}
+
+function renderSection(title, template, content) {
+  const sec = document.createElement('div');
+  sec.className = 'result-section';
+  sec.innerHTML = '<div class="result-title">' + title + '</div>' + template;
+  sec.querySelector('pre.code').textContent = content;
+  results.appendChild(sec);
+}
+
+runBtn.addEventListener('click', run);
+input.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+document.querySelectorAll('.example').forEach(el => {
+  el.addEventListener('click', () => { input.value = el.textContent; });
+});
+
+checkHealth();
+</script>
+</body>
+</html>

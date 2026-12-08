@@ -185,6 +185,9 @@
       <span class="tag">Python 3.10+</span>
       <span class="tag">自然语言 → 原理图</span>
     </div>
+    <div style="margin-top:20px">
+      <a href="live.html" style="display:inline-block;background:var(--accent);color:#fff;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:600">实时 Prompt 演示（真调用 LLM）→</a>
+    </div>
   </header>
 
   <!-- 概览 -->
@@ -204,36 +207,31 @@
   <!-- 进度 -->
   <section>
     <h2>当前进度</h2>
-    <div class="sec-desc">数据来源：<span class="mono">docs/M1_bom_report.md</span> · 更新于 2026-11-20</div>
+    <div class="sec-desc">数据来源：<span class="mono">docs/*_report.md</span> · 更新于 2026-12-06</div>
     <div class="progress-row">
-      <span class="progress-label">W1 环境 + 骨架</span>
+      <span class="progress-label">M1 BOM 提示词</span>
       <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--accent-2)"></div></div>
       <span class="progress-val">100%</span>
     </div>
     <div class="progress-row">
-      <span class="progress-label">M1 BOM 提示词</span>
-      <div class="progress-bar"><div class="progress-fill" style="width:45%;background:var(--amber)"></div></div>
-      <span class="progress-val">45%</span>
-    </div>
-    <div class="progress-row">
       <span class="progress-label">M2 网表 schema</span>
-      <div class="progress-bar"><div class="progress-fill" style="width:10%;background:var(--text-faint)"></div></div>
-      <span class="progress-val">10%</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--accent-2)"></div></div>
+      <span class="progress-val">100%</span>
     </div>
     <div class="progress-row">
       <span class="progress-label">M3 电路把关</span>
-      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
-      <span class="progress-val">0%</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--accent-2)"></div></div>
+      <span class="progress-val">100%</span>
     </div>
     <div class="progress-row">
-      <span class="progress-label">M4 整合</span>
-      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
-      <span class="progress-val">0%</span>
+      <span class="progress-label">M4 整合（A2+B2 已交付）</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--accent-2)"></div></div>
+      <span class="progress-val">100%</span>
     </div>
     <div class="progress-row">
       <span class="progress-label">M5 视频 + 答辩</span>
-      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
-      <span class="progress-val">0%</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:70%;background:var(--amber)"></div></div>
+      <span class="progress-val">70%</span>
     </div>
   </section>
 
@@ -252,25 +250,25 @@
         <div class="idx">02</div>
         <div class="name">自然语言 → BOM</div>
         <div class="desc">设计提示词，让 LLM 从一句话需求生成元器件清单。</div>
-        <span class="badge doing">进行中</span>
+        <span class="badge done">已完成</span>
       </div>
       <div class="step">
         <div class="idx">03</div>
         <div class="name">连接关系生成</div>
         <div class="desc">让 LLM 给出引脚级连接，先输出结构化 JSON 网表。</div>
-        <span class="badge todo">待开始</span>
+        <span class="badge done">已完成</span>
       </div>
       <div class="step">
         <div class="idx">04</div>
         <div class="name">导入 KiCad</div>
         <div class="desc">用 KiCad Python 接口把 JSON 变成真实原理图。</div>
-        <span class="badge todo">待开始</span>
+        <span class="badge done">已完成</span>
       </div>
       <div class="step">
         <div class="idx">05</div>
         <div class="name">交互修正</div>
         <div class="desc">支持追问改需求并重新生成，形成闭环。</div>
-        <span class="badge todo">待开始</span>
+        <span class="badge done">已完成</span>
       </div>
     </div>
   </section>
@@ -323,18 +321,20 @@
   <!-- 实验数据 -->
   <section>
     <h2>实验数据</h2>
-    <div class="sec-desc">M1 提示词评测 · 四层有效率口径（L1–L4）· 每版 6 样例 × 10 次调用</div>
+    <div class="sec-desc">M1 BOM 提示词评测 · 四层有效率口径（L1–L4）· 每版 60 次调用（6 样例 × 10 次）</div>
     <table>
-      <thead><tr><th>层级</th><th>口径</th><th>判定</th><th>v1</th><th>v2</th><th>v3</th></tr></thead>
+      <thead><tr><th>层级</th><th>口径</th><th>判定</th><th>v1</th><th>v2</th><th>v3</th><th>v4</th></tr></thead>
       <tbody>
-        <tr><td>L1</td><td>严格 JSON 率</td><td>原始输出直接解析</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
-        <tr><td>L2</td><td>宽松解析率</td><td>剥围栏后可解析</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
-        <tr><td>L3</td><td>Schema 合格率</td><td>通过 bom_schema.json</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
-        <tr><td>L4</td><td>内容合格率</td><td>覆盖必需元件类别</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+        <tr><td>L1</td><td>严格 JSON 率</td><td>原始输出直接解析</td><td class="mono">100%</td><td class="mono">100%</td><td class="mono">100%</td><td class="mono">100%</td></tr>
+        <tr><td>L2</td><td>宽松解析率</td><td>剥围栏后可解析</td><td class="mono">100%</td><td class="mono">100%</td><td class="mono">100%</td><td class="mono">100%</td></tr>
+        <tr><td>L3</td><td>Schema 合格率</td><td>通过 bom_schema.json</td><td class="mono">1.7%</td><td class="mono">96.7%</td><td class="mono">95.0%</td><td class="mono">100%</td></tr>
+        <tr><td>L4</td><td>内容合格率</td><td>覆盖必需元件类别</td><td class="mono">1.7%</td><td class="mono">76.7%</td><td class="mono">95.0%</td><td class="mono">100%</td></tr>
       </tbody>
     </table>
-    <div class="callout warn" style="margin-top:16px">
-      <b>待启动</b>：批次实验需 LLM API 凭证（base_url / model / key）到位后按 W1/W2 日程执行。评测脚本 <span class="mono">eval_bom.py</span> 已就绪、逻辑自检全通过，凭证到位即可直接跑批次。
+    <div class="callout ok" style="margin-top:16px">
+      <b>M1 完成</b>：v4 在 T=0.2 与 T=0.7 下四层全部 100%。<br>
+      <b>A2 已交付</b>：<span class="mono">json_to_sch.py</span> 生成原理图 ERC 0 违规 + parity PASS（16 nets / 71 引脚连接点 / 0 差异），测试 12/12。<br>
+      <b>B2 已交付</b>：<span class="mono">drc_loop.py</span> DRC/ERC 自动修复闭环，5 个缺陷注入实验 5/5 通过，回归测试 34/34。
     </div>
   </section>
 
@@ -354,8 +354,8 @@
   </section>
 
   <footer>
-    AI Agent 电路板设计 · 课程大作业 · 项目门户 v1<br>
-    本页随任务推进持续更新
+    AI Agent 电路板设计 · 课程大作业 · 项目门户 v2<br>
+    本页随任务推进持续更新 · 更新于 2026-12-06
   </footer>
 </div>
 </body>
