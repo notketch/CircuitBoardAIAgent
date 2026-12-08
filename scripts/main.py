@@ -287,7 +287,7 @@ def run_check(netlist: dict, sch: Path, run_dir: Path, args) -> dict:
         external = ROOT / "src" / "drc_loop.py"
     if external.exists():
         cmd = [sys.executable, str(external), "--sch", str(sch),
-               "--netlist", str(run_dir / "netlist.json"), "--max-iters", str(args.max_iters)]
+               "--netlist", str(run_dir / "netlist.json"), "--max-rounds", str(args.max_iters)]
         proc = subprocess.run(cmd, cwd=run_dir, capture_output=True, text=True,
                               encoding="utf-8", errors="replace")
         (run_dir / "drc_loop.log").write_text(
