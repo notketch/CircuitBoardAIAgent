@@ -4,10 +4,12 @@
 
 统一入口：`scripts/main.py`（M4 交付的单一 CLI）。
 
-> **当前交付状态（2026-12-03）**
+> **当前交付状态（2026-12-08 复核）**
 >
-> M1–M3 的提示词、schema、双闸门校验器与黄金样例已就绪；M4 的统一入口与 ERC/parity 后段检查已打通并实测通过；
-> **支线 A 的 `scripts/json_to_sch.py` 已交付（A2）** —— 原理图现在**真生成**，不再依赖兜底图。
+> M1–M4 与支线 A/B/C 的计划产物均已入库：`json_to_sch.py`（A2，原理图**真生成**，不再依赖兜底图）、
+> `drc_loop.py`（B2，检查 → 分类 → 修正 → 复检闭环）均已交付；设计报告初稿已生成
+> （§3 Prompt 设计思路、§5.5 为什么这么连接、§6.4 反思三处留白待主线本人填写）。
+> GitHub `origin/main` 已推送。**课程四项提交物中，3–5 分钟演示视频尚未开始录制。**
 >
 > 实测数据（本机跑，非推断）：
 >
@@ -16,16 +18,19 @@
 > | 生成的原理图 ERC | **0 条违规**（退出码 0，且**未抑制任何 ERC 规则**） |
 > | 网表 parity | **PASS：16 nets / 71 引脚级连接点 / 0 差异** |
 > | 幂等性 | 同一输入 → **字节级完全一致** |
-> | 自动化测试 | `test_json_to_sch.py` **12/12**、`test_m4_pipeline.py` **7/7**、`test_hlint.py` **14/14** |
+> | 受控缺陷注入 | **5/5 符合预期**（clean PASS；2 例 LLM 自动修好收敛；2 例正确挂起且 LLM 调用数为 0） |
+> | 自动化测试 | `test_json_to_sch.py` **12/12**、`test_m4_pipeline.py` **7/7**、`test_hlint.py` **14/14**、`test_drc_loop.py` **34/34** |
 >
-> **仍未交付**：支线 B 的 `scripts/drc_loop.py`（**DRC 自动修复闭环**尚未验收）——
-> 当前只有**单轮** ERC + parity 检查，没有「发现问题 → 反馈 LLM → 重生成」的自动循环。
+> **支线 B 已交付**：`scripts/drc_loop.py` + `parse_erc.py` + `check_parity.py` + `drc_classify.py` +
+> `drc_feedback.py` + `drc_iterlog.py`，已具备「发现问题 → 反馈 LLM → 重生成 → 再检查」的自动循环，
+> 不再只有单轮 ERC + parity。证据见 `docs/B2_DRC闭环交付报告.md` 与 `docs/drc_iteration_log.md`。
 >
-> 本仓库当前提供 **三条诚实可跑的路径**：
+> 本仓库当前提供 **四条诚实可跑的路径**：
 >
 > 1. **真端到端**（推荐）：网表 JSON → 生成原理图 → ERC 0 → parity PASS（`--from-netlist`，无需 API Key）；
 > 2. **离线正对照**：ERC-clean 固定件 + 手写 RC 网表 → 验证统一入口、ERC、parity、SVG 导出全部 PASS；
-> 3. **黄金图负对照**：复现 ERC 89 条与 parity DIFF，证明后段检查能抓住生成器问题。
+> 3. **黄金图负对照**：复现 ERC 89 条与 parity DIFF，证明后段检查能抓住生成器问题（历史基线，非当前生成器性能）；
+> 4. **B2 闭环自检**：`scripts/drc_loop.py` 干跑 + 5 个受控缺陷注入实验（见本文 §2.5）。
 >
 > `--fallback-sch` 仍可用于「只验证后段检查」，但它**不是端到端生成证据**——
 > `summary.json` 会如实标记 `schematic_mode=golden-fallback`、`true_end_to_end=false`。
@@ -366,8 +371,9 @@ ERC 计数统一口径：裸跑 `112 = 89 error + 23 warning`；补 `.kicad_pro`
 - **分级重试**：C/H 失败反馈重生成，默认 3 轮；L1 布线错误不喂 LLM。
 - **改需求确定性修改**：自然语言到结构化操作由提示词负责，`--modify` 只做可测试的 JSON 变更。
 - **A2/B2 未交付时显式降级**：黄金图兜底和单轮 ERC+parity 都写入 `summary.json`，不冒充端到端或自动修复闭环。
-- **双闸门而非单闸门**：M3 实测 C-Lint 全绿输出仍有 23.7% 在人工标准下是错（quadrant③ 50/211），
-  而 KiCad ERC 对 5 处电气错误一条都不报——**DRC 治「连上了没有」，H-Lint 治「接对了没有」**。
+- **双闸门而非单闸门**：M3 实测 C-Lint 全绿输出仍有 24.1% 在人工标准下是错（quadrant③ 56/232；
+  迭代期子集口径为 23.7% / 50/211），而 KiCad ERC 对 5 处电气错误一条都不报——
+  **DRC 治「连上了没有」，H-Lint 治「接对了没有」**。
 
 > ⏳ **待主线补充**：「为什么这么连」（12 条关键连接的 datasheet 依据）与
 > 「为什么这么写 Prompt」（v1→v5 的迭代逻辑）两节见 `docs/circuit_review.md` §6 与
@@ -396,8 +402,8 @@ ERC 计数统一口径：裸跑 `112 = 89 error + 23 warning`；补 `.kicad_pro`
 | L2 | ~~DRC 自动修复闭环未通（`drc_loop.py` 缺失）~~ | ✅ 已解决：B2 已交付闭环，5 个受控缺陷注入实验全绿（2 例 LLM 自动修好收敛，2 例正确挂起） | — |
 | L3 | 任务书写「DRC」，实际 KiCad 的 `drc` 只管 PCB；本项目只产原理图 → 应走 `sch erc` | 术语已澄清 | 见 `docs/drc_notes.md`（随支线 B 入库） |
 | L4 | 黄金原理图 ERC 89 条违规，72+ 条为布线层产物 | 不能宣称「ERC 全绿」 | ✅ 已分层；A2 生成的新图 ERC 0 |
-| L5 | 交叉分析样本数随批次增长（211 → 232） | 引用统计数字须注明快照日期 | 主线待同步 |
-| L6 | 仓库无 git remote | 助教获取代码的方式待定 | ⚠️ 已建本地 bare 备份 `aiagent-backup.git`；**仍需配线上 remote** |
+| L5 | ~~交叉分析样本数随批次增长（211 → 232）~~ | ✅ 已同步：统一用 **n=232 / 漏检 24.1%（56/232）**（含 v4 重跑批次）；211 / 23.7% 仅为 M2 迭代期子集口径，历史对照用，勿混用 | 见 `docs/M3_report.md` §4 与 `docs/circuit_review.md` §0 |
+| L6 | ~~仓库无 git remote~~ | ✅ 已解决：`origin` = `https://github.com/notketch/CircuitBoardAIAgent.git`，67 个 commit 已推送，助教可直接 clone；本地 bare 仓库仅作备份 | — |
 | L7 | 课程模板工程代码未到手 | 未能对照模板做能力标注 | 见 `docs/A1_环境核查报告.md` §6.2 |
 | L8 | A2 布局是规则网格（5 列 × 45 mm），未做按网络分组的智能布局 | 元件数上百时连线会变长 | 23 个元件够用；后续可优化 |
 
