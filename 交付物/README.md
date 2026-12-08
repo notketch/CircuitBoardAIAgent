@@ -1,6 +1,6 @@
-# M1 · M2 · M3 · B1 工作产物总索引
+# M1 · M2 · M3 · A2 · B1 · B2 工作产物总索引
 
-> **快照日期**：2026-11-25（M1/M2/M3）｜ 2026-12-01 新增 B1 ｜ **2026-12-08 M3 数据同步至 n=232** ｜ **状态**：M1/M2/M3/B1 已完成；仓库侧 A1–A3、B2/B3、C1–C3 与 M4 真端到端均已入库，M5 演示视频待录
+> **快照日期**：2026-11-25（M1/M2/M3）｜ 2026-12-01 新增 B1 ｜ **2026-12-08 M3 数据同步至 n=232，补入 A2/B2 索引** ｜ **状态**：M1/M2/M3/A2/B1/B2 已完成；仓库侧 A1/A3、B3、C1–C3 与 M4 真端到端均已入库，M5 演示视频待录
 > **性质**：本目录是交付快照。各文件的规范源在仓库原位目录（`prompts/`、`examples/`、`schema/`、`docs/`、`scripts/`、`experiments/`），
 > 后续如有更新以原位为准；未纳入本快照的大宗数据（571 份 LLM 原始输出等）见文末「未纳入快照的内容」。
 >
@@ -19,9 +19,11 @@
 | **M3** | 电路正确性人工把关 | ✅ 主体完成（C5 答辩自测待本人） | 交叉分析 **n=232**，漏检率 **24.1%（56/232）**（C-Lint 全绿但人工判错）；黄金样例 **5 处** datasheet 级错误已修正；v4 提示词重跑：C1 漏检率 **100% → 0%** | `M3_电路正确性人工把关/M3_report.md` + `circuit_review.md` |
 | **M4** | 整合流水线 | ✅ **已完成**（真端到端跑通） | `scripts/main.py` 统一入口 + A2 `json_to_sch.py` + B2 闭环；ERC 0、parity 71/71；详见 `docs/M4_report.md` | 仓库 `docs/M4_report.md` |
 | **M5** | 交付整合 | 🔵 进行中（报告初稿已入库；演示视频待录） | 设计报告初稿 `docs/report_draft.md`；3–5 分钟演示视频尚未开始 | `M5_执行计划.md` |
+| **A2** | JSON → KiCad 原理图生成器 | ✅ **完成**（2026-12-03） | `json_to_sch.py` + 4 个配套模块；ERC 0 违规、parity 16 nets / 71 点 / 0 差异、字节级幂等；5 个坏样例退出码契约全对 | `A2_执行计划.md` + `scripts/test_json_to_sch.py` |
 | **B1** | DRC/ERC 自动化调研 | ✅ **完成**（2026-12-01） | **ERC≠DRC 已定性**（闭环走 `sch erc`，非 `pcb drc`）；ERC JSON 可机读 + 四个坑 + 退出码三态（0/3/5）；**parity 第二闸门已论证并有可复现原型**（黄金图基线：matched 11 / lost 5 / 误连 0 / 覆盖率 42.6%）；35 类违规三层归属表 | `B1_DRC-ERC自动化调研/drc_notes.md` |
+| **B2** | DRC/ERC 检查闭环 | ✅ **完成**（2026-12-03） | `drc_loop.py` + 5 个配套模块；5 个受控缺陷注入实验全符合预期（2 例 LLM 自动修好收敛、2 例正确挂起且 LLM 调用 0）；回归 34/34 | `docs/B2_DRC闭环交付报告.md` + `docs/drc_iteration_log.md` |
 
-**回归测试**：`scripts/test_hlint.py` 14/14 通过（2026-11-25）。
+**回归测试**：`scripts/test_hlint.py` 14/14（2026-11-25）、`scripts/test_json_to_sch.py` 12/12（A2）、`scripts/test_drc_loop.py` 34/34（B2）。
 **学术诚信**：提示词/schema/脚本为 AI 辅助生成；黄金样例电气正确性对照 datasheet 与 KiCad 8.0.9 核对；实验数据全部来自真实 API 调用，未修改。
 
 ---
@@ -70,6 +72,54 @@
 | | `m3_negative_cases/` | | 6 个负例（验证 H-Lint 能抓住的典型错误） |
 | | `m3_artifacts/` | | 黄金样例修正前后对照（JSON + KiCad ERC 报告 + 导出 SVG） |
 
+### 📇 A2 · KiCad 原理图生成器（索引式条目，文件在仓库原位）
+
+> 本组未复制快照；以下路径均相对仓库根目录，规范源即所列文件。
+
+| 文件 | 说明 |
+|---|---|
+| `scripts/json_to_sch.py` | **主生成器**：网表 JSON → KiCad 8 `.kicad_sch`；23 元件 / 16 网，ERC 0 违规 |
+| `scripts/pin_resolver.py` | 三级引脚解析（符号默认引脚 → `pin_map` → 引脚名），同名多引脚展开（U1.8/U1.22 等） |
+| `scripts/symbol_lib.py` | KiCad 8 符号库展平（`D:\KiCad8\share\kicad\symbols`，224 个 `.kicad_sym`） |
+| `scripts/layout.py` | 规则网格布局（5 列 × 45 mm）；未做按网络智能分组（README L8 已知限制） |
+| `scripts/kicad8_compat.py` | KiCad 9 → 8 格式转换（A1 产物，A2 依赖；`kicad-sch-api` 锁 0.5.6） |
+| `scripts/parity_check.py` | **parity 独立校验器**：16 nets / 71 引脚级连接点 / 0 差异 |
+| `scripts/test_json_to_sch.py` | A2 回归测试 **12/12**；覆盖 5 个坏样例退出码契约（1/2/3/4/1）与失败不残留半成品 |
+| `experiments/a2/badcases/` | 5 个坏样例：缺字段 / 未知符号 / 引脚冲突 / 不可解析引脚 / 单点网 |
+| `experiments/a1/pipeline_wired_k8.kicad_sch` | A2 生成的 ERC-clean 固定件，B1/B2 正对照基准（在 `experiments/a1/`，非 `experiments/b1/`） |
+| `runs/a2_full/` | 真端到端 run：`erc.json`（0 违规）、`parity.json`（PASS）、`exported.net`、`sch/`、日志 |
+| `runs/a2_c9/` | 改需求成功样例：C9 10uF → 100nF，全流程 PASS |
+| `runs/a2_c5/` | 改需求被拒样例：C5 22pF → 100nF，H-Lint H3 拦下并以 `rollback.json` 回滚 |
+| `docs/kicad_integration_notes.md` / `docs/A1_环境核查报告.md` | A1 前置调研：JSON → 原理图路径、KiCad 8 无原理图 Python API、格式兼容与坐标三陷阱 |
+| `A2_执行计划.md` | 计划 + 实测记录（§0/§4/§9 含布线层缺陷定位与配方） |
+| `docs/A2_布线层缺陷报告.md` | **已成文**（2026-12-08 补齐）：§0 72 条分解（41+31）对 B 支线的正式答复、§1 定位路径、§2 修复五动作与 ERC 112→0、§3 黄金图处置建议、§4 B2 交棒清单；关键数字已实跑复核 |
+
+### 📇 B2 · DRC/ERC 检查闭环（索引式条目，文件在仓库原位）
+
+> 本组未复制快照；以下路径均相对仓库根目录，规范源即所列文件。
+
+| 文件 | 说明 |
+|---|---|
+| `scripts/drc_loop.py` | **闭环主控 CLI**：ERC → 三层分类 → LLM 修正 → 复检；退出码 0/1/2/3/4/5 |
+| `scripts/parse_erc.py` | ERC JSON → 结构化违规列表（继承 B1 的 `parse_json_report`） |
+| `scripts/check_parity.py` | **第二闸门**：matched / lost / extra-misconnect / extra-geometry / dangling，单点网单独计数 |
+| `scripts/drc_classify.py` | L1/L2/L3 三层归属：L1 布线层不喂 LLM，L3 意图层挂起 |
+| `scripts/drc_feedback.py` | 把违规组装成 LLM 修正提示词（只让 L2 进入修正） |
+| `scripts/drc_iterlog.py` | 迭代日志：CSV 机读 + MD 人读 |
+| `scripts/inject_defect.py` / `scripts/run_b2_experiments.py` | 受控缺陷注入 + 5 用例实验执行器 |
+| `scripts/probe_sch_defects.py` / `scripts/render_b2_logs.py` | 缺陷探针 / 日志渲染 |
+| `scripts/test_drc_loop.py` | B2 回归测试 **34/34** |
+| `prompts/drc_fix_prompt.md` | LLM 修正提示词模板本体 |
+| `docs/B2_DRC闭环交付报告.md` | **交付报告**：分层判据、5 个缺陷注入实验、踩坑、与计划的偏差 |
+| `docs/drc_iteration_log.md` | **重点交付物**：迭代日志正文（由 CSV 渲染） |
+| `docs/drc_experiment.md` | B3 整理后的实验数据与统计口径（L1/L2/L3 分列） |
+| `experiments/b2/README.md` | 实验目录说明与复现入口 |
+| `experiments/b2/exp/summary.json` | 5 用例汇总（clean / L2_power / L2_uart / L1_stray / L3_break） |
+| `experiments/b2/exp/<case>/iteration_log.csv` / `.md` | 每个用例逐轮日志：报错 / 动作 / 是否通过 / token / 耗时 |
+| `experiments/b2/probe/` | 固定件 ERC/parity 基线：`base.kicad_sch`、`base_parity.json`、`defect_map.json`、`sch_defect_map.json`、`sym-lib-table` |
+| `experiments/b2/injected/L1_stray/injected.kicad_sch` | 布线层缺陷负对照固定件（README §2.5 的负对照命令用） |
+| `experiments/b2/stats_summary.py` / `.json` | B3 统计脚本与结果 |
+
 ### 📁 B1_DRC-ERC自动化调研/ — ERC/DRC 自动化调研（支线 B）
 
 | 文件 | 说明 |
@@ -115,9 +165,15 @@ python scripts/eval_netlist.py --version 4 --reps 10 --cases C1,C2 --temperature
 
 # 4. 交叉分析（样本数随已入库批次增长，引用时须注明快照日期）
 python scripts/m3_cross_analysis.py
+
+# 5. A2 真端到端（离线，不调 LLM）：ERC 0 条 + parity PASS
+python scripts/main.py --from-netlist examples/netlist_arduino_minimal.json --bom examples/bom_arduino_minimal.json --out runs/offline_e2e
+
+# 6. B2 闭环自检（干跑，不调 LLM）：正对照 PASS / 负对照 SUSPEND_L1
+python scripts/drc_loop.py --netlist examples/netlist_arduino_minimal.json --sch experiments/b2/probe/base.kicad_sch --dry-run
 ```
 
-> 完整的 5 分钟离线验收路径见**仓库根 `README.md`** §2（含统一入口 `scripts/main.py` 的 ERC/parity 正负对照）。
+> 完整的 5 分钟离线验收路径见**仓库根 `README.md`** §2；A2 生成与改需求见 §3–§4，B2 正负对照见 §2.5。
 
 ---
 
@@ -163,10 +219,10 @@ python scripts/m3_cross_analysis.py
 | 571 份 LLM 原始输出 | `experiments/netlist_runs/`（232 份）、`experiments/runs/`（339 份） | 体量大，按批次用 `version_case_rep` 命名留痕 |
 | A1 环境核查报告 | `docs/A1_环境核查报告.md` | 前置任务 |
 | 项目门户页 | `website/index.html` | 课程展示用 |
-| M1/M2/M3 执行计划 | 仓库根目录下三份执行计划 .md | 过程文档 |
+| 各任务执行计划 | 仓库根目录 `M1–M5 / A1–A3 / B1–B3 / C1–C3_执行计划.md` | 过程文档 |
 | KiCad 8 集成笔记 | `docs/kicad_integration_notes.md` | 支线 A 参考 |
 | 其余支撑脚本 | `scripts/`（analyze_*、build_pin_map、kicad8_compat 等） | 过程工具 |
 
 ---
 
-*本索引由 2026-11-25 整理生成；与仓库 git 历史（9 个 commit，每个带关键数字）一一对应。*
+*本索引由 2026-11-25 整理生成，2026-12-08 补入 A2/B2 索引并同步 M3 至 n=232；git 历史以 `git log` 为准。*
